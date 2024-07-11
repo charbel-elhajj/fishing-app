@@ -1,0 +1,56 @@
+counter:
+  title: 'Counter Screen'
+  body: 'You have pushed the button this many times'
+
+transactions:
+  title: 'Transactions'
+  
+classifiers:
+  title: 'Classifiers'
+
+settings:
+  title: 'Settings'
+
+country_selection:
+  title: 'Select Your Country'
+  submit: 'CHOOSE'
+  FR: 'France'
+  IT: 'Italy'
+  BE: 'Belgium'
+
+connection:
+  title: 'Share your fishing trips'
+  login_cta: 'Log In'
+  signup_cta: 'Sign Up'
+
+login_method_selection:
+  title: 'How would you like to sign in ?'
+  signup_question: 'Not a member yer ?'
+  by_email: 'Sign in with your email'
+  with_google: 'Sign in with Google'
+  with_facebook: 'Sign in with Facebook'
+  signup_link: 'Sign up'
+
+email_login:
+  title: 'Login'
+  email_placeholder: 'Email'
+  password_placeholder: 'Password'
+  error: 
+    validator: 'Incorrect format'
+    authentication: 'Wrong email or password'
+    password: 'Please enter your password'
+  cta: 'Login'
+  forgot_password: 'forgot your password ?'
+
+reset_password:
+  title: 'Enter the email you created your account with. We will send you an email to change your password.'
+  email_placeholder: 'Email'
+  error: 
+    validator: 'Incorrect format'
+    server: 'An error has occured'
+    unknown: 'An error has occured'
+  cta: 'Send'
+
+reset_password_sent:
+  title: "We have sent you a verification link. Please check your email."
+  cta: 'I understand'

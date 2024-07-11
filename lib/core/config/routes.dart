@@ -1,0 +1,19 @@
+import 'package:fish_mate/core/widgets/bottom_navigation_bar_container.dart';
+import 'package:fish_mate/features/connection/presentation/views/connection_view.dart';
+import 'package:fish_mate/features/login/presentation/views/email_login_view.dart';
+import 'package:fish_mate/features/country_selection/presentation/views/country_selection_view.dart';
+import 'package:fish_mate/features/login/presentation/views/login_method_selection_view.dart';
+import 'package:fish_mate/features/login/presentation/views/reset_password_sent_view.dart';
+import 'package:fish_mate/features/login/presentation/views/reset_password_view.dart';
+import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
+
+final routes = {
+  SplashView.routeName: (context) => const SplashView(),
+  CountrySelectionView.routeName: (context) => const CountrySelectionView(),
+  ConnectionView.routeName: (context) => const ConnectionView(),
+  BottomNavigationBarContainer.routeName: (context) => const BottomNavigationBarContainer(),
+  LoginMethodSelectionView.routeName: (context) => const LoginMethodSelectionView(),
+  EmailLoginView.routeName: (context) => EmailLoginView(),
+  ResetPasswordView.routeName: (context) => ResetPasswordView(),
+  ResetPasswordSentView.routeName: (context) => const ResetPasswordSentView(),
+};

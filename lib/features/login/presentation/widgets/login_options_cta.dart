@@ -1,0 +1,67 @@
+import 'package:fish_mate/core/style/colors.dart';
+import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:fish_mate/features/login/presentation/views/email_login_view.dart';
+import 'package:flutter/material.dart';
+
+class LoginOptionsCta extends StatelessWidget {
+  const LoginOptionsCta({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () => Navigator.pushNamed(context, EmailLoginView.routeName),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.email_outlined, color: Theme.of(context).primaryColor),
+                const SizedBox(width: 10),
+                Text('login_method_selection.by_email'.tr(context)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {},
+            style: ButtonStyle(
+              foregroundColor: MaterialStateProperty.all(googleForegroundColor),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset('assets/images/png/google-logo.png', height: 20.0),
+                const SizedBox(width: 10),
+                Text('login_method_selection.with_google'.tr(context)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {},
+            style: ButtonStyle(
+              backgroundColor: MaterialStateProperty.all(facebookColor),
+              foregroundColor: MaterialStateProperty.all(Theme.of(context).colorScheme.inversePrimary),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset('assets/images/png/facebook-logo.png', height: 20.0),
+                const SizedBox(width: 10),
+                Text('login_method_selection.with_facebook'.tr(context)),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

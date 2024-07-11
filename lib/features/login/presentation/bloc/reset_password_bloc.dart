@@ -1,0 +1,32 @@
+import 'dart:async';
+
+import 'package:equatable/equatable.dart';
+import 'package:fish_mate/features/login/domain/usecases/request_request_password.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+part 'reset_password_event.dart';
+part 'reset_password_state.dart';
+
+class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
+  ResetPasswordBloc({required this.requestResetPassword}) : super(ResetPasswordInitial()) {
+    on<ResetPasswordRequested>(_onResetPasswordRequested);
+  }
+
+  final RequestResetPassword requestResetPassword;
+
+  FutureOr<void> _onResetPasswordRequested(ResetPasswordRequested event, Emitter<ResetPasswordState> emit) async {
+    emit(ResetPasswordLoading());
+
+    if (event.formKey.currentState!.validate()) {
+      final response = await requestResetPassword(event.email);
+
+      response.fold(
+        (l) => emit(const ResetPasswordFailure(error: "server")),
+        (r) => r ? emit(ResetPasswordSuccess()) : emit(const ResetPasswordFailure(error: "unknown")),
+      );
+    } else {
+      emit(const ResetPasswordFailure());
+    }
+  }
+}

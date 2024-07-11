@@ -1,0 +1,33 @@
+import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:fish_mate/features/login/presentation/bloc/reset_password_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class ResetPasswordCta extends StatelessWidget {
+  const ResetPasswordCta({
+    super.key,
+    required this.formKey,
+    required this.emailController,
+  });
+
+  final GlobalKey<FormState> formKey;
+  final TextEditingController emailController;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton(
+        onPressed: () {
+          BlocProvider.of<ResetPasswordBloc>(context).add(
+            ResetPasswordRequested(
+              formKey,
+              emailController.text,
+            ),
+          );
+        },
+        child: Text('reset_password.cta'.tr(context)),
+      ),
+    );
+  }
+}

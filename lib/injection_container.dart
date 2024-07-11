@@ -1,0 +1,53 @@
+import 'package:fish_mate/core/services/coutry_detection_service.dart';
+import 'package:fish_mate/core/services/http_client_service.dart';
+import 'package:fish_mate/features/country_selection/domain/usecases/detect_country.dart';
+import 'package:fish_mate/features/login/data/data_sources/login_remote_data_source.dart';
+import 'package:fish_mate/features/login/data/repositories/login_repository_impl.dart';
+import 'package:fish_mate/features/login/domain/repositories/login_repository.dart';
+import 'package:fish_mate/features/login/domain/usecases/request_email_login.dart';
+import 'package:fish_mate/features/login/domain/usecases/request_request_password.dart';
+import 'package:fish_mate/features/login/presentation/bloc/email_login_bloc.dart';
+import 'package:fish_mate/features/login/presentation/bloc/reset_password_bloc.dart';
+import 'package:get_it/get_it.dart';
+import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
+import 'package:fish_mate/features/spalsh/presentation/bloc/splash_bloc.dart';
+
+Future<void> init() async {
+  const apiUrl = 'https://www.example.com/';
+
+  //! Features - Contact
+  // Bloc
+  GetIt.I.registerFactory(() => EmailLoginBloc(requestEmailLogin: GetIt.I()));
+  GetIt.I.registerFactory(() => ResetPasswordBloc(requestResetPassword: GetIt.I()));
+  GetIt.I.registerFactory(() => SplashBloc());
+  GetIt.I.registerFactory(() => CountrySelectionBloc(detectCountry: GetIt.I()));
+
+  // Use cases
+  GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => RequestResetPassword(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => DetectCountry(coutryDetectionService: GetIt.I()));
+
+  // Repository (Generic Contract)
+  GetIt.I.registerLazySingleton<LoginRepository>(
+    () => LoginRepositoryImpl(
+      remoteDataSource: GetIt.I(),
+    ),
+  );
+
+  // Data sources
+  GetIt.I.registerLazySingleton<LoginRemoteDataSource>(
+    () => LoginRemoteDataSourceImpl(client: GetIt.I()),
+  );
+
+  //! Core
+
+  // Services
+  GetIt.I.registerLazySingleton(
+    () => HttpClientService(
+      url: apiUrl,
+    ),
+  );
+  GetIt.I.registerLazySingleton(() => CoutryDetectionService());
+
+  //! External Dependencies
+}
