@@ -12,7 +12,8 @@ analyze-and-test:
   script:
     - flutter pub run build_runner build --delete-conflicting-outputs
     - flutter analyze
-    - flutter test
+    # TODO: Uncomment when tests are added
+    # - flutter test
   only:
     - merge_requests
 
