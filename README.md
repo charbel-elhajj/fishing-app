@@ -2,7 +2,7 @@
 
 The fishmate mobile app flutter project.
 
-[_TOC_]]
+[[_TOC_]]
 
 ## Setup
 ### Installation
