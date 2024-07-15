@@ -22,8 +22,8 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
       final response = await requestResetPassword(event.email);
 
       response.fold(
-        (l) => emit(const ResetPasswordFailure(error: "server")),
-        (r) => r ? emit(ResetPasswordSuccess()) : emit(const ResetPasswordFailure(error: "unknown")),
+        (l) => emit(const ResetPasswordFailure(error: 'server')),
+        (r) => r ? emit(ResetPasswordSuccess()) : emit(const ResetPasswordFailure(error: 'unknown')),
       );
     } else {
       emit(const ResetPasswordFailure());

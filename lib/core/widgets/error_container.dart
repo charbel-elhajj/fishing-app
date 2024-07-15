@@ -3,8 +3,8 @@ import 'package:fish_mate/core/widgets/custom_text.dart';
 
 class ErrorContainer extends StatelessWidget {
   const ErrorContainer({
-    super.key,
     required this.errorMessage,
+    super.key,
   });
 
   final String errorMessage;

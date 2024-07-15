@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 
 class CustomFloatingActionButton extends StatelessWidget {
   const CustomFloatingActionButton({
-    super.key,
     required this.onPressed,
     required this.child,
+    super.key,
   });
 
   final Callback onPressed;

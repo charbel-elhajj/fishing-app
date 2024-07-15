@@ -5,9 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ResetPasswordCta extends StatelessWidget {
   const ResetPasswordCta({
-    super.key,
     required this.formKey,
     required this.emailController,
+    super.key,
   });
 
   final GlobalKey<FormState> formKey;

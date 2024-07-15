@@ -17,7 +17,7 @@ class LoginRemoteDataSourceImpl implements LoginRemoteDataSource {
   Future<EmailLoginResponseModel> requestEmailLogin(String email, String password) async {
     await Future.delayed(const Duration(seconds: 2));
 
-    if (email == "charbel@gmail.com" && password == "1234") {
+    if (email == 'charbel@gmail.com' && password == '1234') {
       return EmailLoginResponseModel(token: 'mytoken');
     }
 
@@ -28,7 +28,7 @@ class LoginRemoteDataSourceImpl implements LoginRemoteDataSource {
   Future<bool> requestResetPassword(String email) async {
     await Future.delayed(const Duration(seconds: 2));
 
-    if (email == "charbel@gmail.com") {
+    if (email == 'charbel@gmail.com') {
       return true;
     }
 

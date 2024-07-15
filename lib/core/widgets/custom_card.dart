@@ -9,8 +9,8 @@ class CustomCard extends StatelessWidget {
   final BorderRadiusGeometry? borderRadius;
 
   const CustomCard({
-    super.key,
     required this.child,
+    super.key,
     this.margin,
     this.padding,
     this.color = Colors.white,
