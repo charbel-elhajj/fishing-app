@@ -1,0 +1,23 @@
+---
+repositoryUrl: "git@gitlab.com:moneytrack/health/front/prac.git"
+branches:
+  - name: "main"
+  - name: "develop"
+    prerelease: true
+plugins:
+  - - "@semantic-release/commit-analyzer"
+    - preset: "angular"
+      releaseRules:
+        - type: config
+          release: patch
+        - type: refactor
+          release: patch
+        - type: chore
+          release: patch
+  - '@semantic-release/release-notes-generator'
+  - - "@semantic-release/exec"
+    - prepareCmd: |
+        ./.releaserc/replace_version.sh "${nextRelease.version}"
+  - - "@semantic-release/git"
+    - assets: [pubspec.yaml]
+      message: "chore(release): ${nextRelease.version}\n\n${nextRelease.notes}"

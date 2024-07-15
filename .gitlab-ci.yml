@@ -2,12 +2,29 @@ image: cirrusci/flutter
 
 stages:
   - analyze-and-test
+  - release
 
 analyze-and-test:
   stage: analyze-and-test
   script:
-    - flutter pub run build_runner build  --delete-conflicting-outputs
+    - flutter pub run build_runner build --delete-conflicting-outputs
     - flutter analyze
     - flutter test
   only:
     - merge_requests
+
+release-develop:
+  stage: release
+  script:
+    - npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
+    - npx semantic-release --branches develop --extends .releaserc.yaml
+  only:
+    - develop
+
+release-main:
+  stage: release
+  script:
+    - npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
+    - npx semantic-release --branches main --extends .releaserc.yaml
+  only:
+    - main
