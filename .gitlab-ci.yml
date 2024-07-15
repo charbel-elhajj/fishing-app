@@ -23,8 +23,8 @@ release-develop:
     - apt-get update && apt-get install -y curl
     - sudo curl -sL https://deb.nodesource.com/setup_14.x | sudo bash -
     - sudo apt-get install -y nodejs
-    - npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
-    - npx semantic-release --branches develop --extends .releaserc.yaml
+    - sudo npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
+    - sudo npx semantic-release --branches develop --extends .releaserc.yaml
   only:
     - develop
 
@@ -34,7 +34,7 @@ release-main:
     - apt-get update && apt-get install -y curl
     - sudo curl -sL https://deb.nodesource.com/setup_14.x | sudo bash -
     - sudo apt-get install -y nodejs
-    - npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
-    - npx semantic-release --branches main --extends .releaserc.yaml
+    - sudo npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
+    - sudo npx semantic-release --branches main --extends .releaserc.yaml
   only:
     - main
