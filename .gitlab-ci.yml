@@ -1,5 +1,8 @@
 image: cirrusci/flutter
 
+before_script:
+  - flutter pub get
+
 stages:
   - analyze-and-test
   - release
