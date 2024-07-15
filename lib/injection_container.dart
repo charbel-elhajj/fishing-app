@@ -19,7 +19,7 @@ Future<void> init() async {
   // Bloc
   GetIt.I.registerFactory(() => EmailLoginBloc(requestEmailLogin: GetIt.I()));
   GetIt.I.registerFactory(() => ResetPasswordBloc(requestResetPassword: GetIt.I()));
-  GetIt.I.registerFactory(() => SplashBloc());
+  GetIt.I.registerFactory(SplashBloc.new);
   GetIt.I.registerFactory(() => CountrySelectionBloc(detectCountry: GetIt.I()));
 
   // Use cases
@@ -47,7 +47,7 @@ Future<void> init() async {
       url: apiUrl,
     ),
   );
-  GetIt.I.registerLazySingleton(() => CoutryDetectionService());
+  GetIt.I.registerLazySingleton(CoutryDetectionService.new);
 
   //! External Dependencies
 }

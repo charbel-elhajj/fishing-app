@@ -7,11 +7,11 @@ import 'package:flutter/material.dart';
 
 class EmailLoginForm extends StatelessWidget {
   const EmailLoginForm({
-    super.key,
     required this.state,
     required this.formKey,
     required this.emailController,
     required this.passwordController,
+    super.key,
   });
 
   final GlobalKey<FormState> formKey;

@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 
 class ResetPasswordForm extends StatelessWidget {
   const ResetPasswordForm({
-    super.key,
     required this.state,
     required this.formKey,
     required this.emailController,
+    super.key,
   });
 
   final GlobalKey<FormState> formKey;

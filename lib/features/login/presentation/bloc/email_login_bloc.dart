@@ -24,7 +24,7 @@ class EmailLoginBloc extends Bloc<EmailLoginEvent, EmailLoginState> {
       final response = await requestEmailLogin(request);
 
       response.fold(
-        (l) => emit(const EmailLoginFailure(error: "authentication")),
+        (l) => emit(const EmailLoginFailure(error: 'authentication')),
         (r) => emit(EmailLoginSuccess()),
       );
     } else {

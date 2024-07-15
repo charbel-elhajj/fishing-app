@@ -5,10 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class EmailLoginCta extends StatelessWidget {
   const EmailLoginCta({
-    super.key,
     required this.formKey,
     required this.emailController,
     required this.passwordController,
+    super.key,
   });
 
   final GlobalKey<FormState> formKey;
