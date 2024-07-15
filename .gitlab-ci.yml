@@ -1,4 +1,4 @@
-image: fischerscode/flutter:3.19.2
+image: fischerscode/flutter-sudo:3.19.2
 
 before_script:
   - flutter pub get
@@ -21,8 +21,8 @@ release-develop:
   stage: release
   script:
     - apt-get update && apt-get install -y curl
-    - curl -sL https://deb.nodesource.com/setup_14.x | bash -
-    - apt-get install -y nodejs
+    - sudo curl -sL https://deb.nodesource.com/setup_14.x | sudo bash -
+    - sudo apt-get install -y nodejs
     - npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
     - npx semantic-release --branches develop --extends .releaserc.yaml
   only:
@@ -32,8 +32,8 @@ release-main:
   stage: release
   script:
     - apt-get update && apt-get install -y curl
-    - curl -sL https://deb.nodesource.com/setup_14.x | bash -
-    - apt-get install -y nodejs
+    - sudo curl -sL https://deb.nodesource.com/setup_14.x | sudo bash -
+    - sudo apt-get install -y nodejs
     - npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
     - npx semantic-release --branches main --extends .releaserc.yaml
   only:
