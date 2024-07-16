@@ -25,7 +25,7 @@ release-develop:
     - sudo apt-get install -y nodejs
     - sudo npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
     - ls -a
-    - sudo npx semantic-release --branches develop --extends .releaserc.yaml
+    - sudo npx semantic-release --branches develop --extends $(pwd)/.releaserc.yaml
   only:
     - develop
 
@@ -36,6 +36,6 @@ release-main:
     - curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash - 
     - sudo apt-get install -y nodejs
     - sudo npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
-    - sudo npx semantic-release --branches main --extends .releaserc.yaml
+    - sudo npx semantic-release --branches main --extends $(pwd)/.releaserc.yaml
   only:
     - main
