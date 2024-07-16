@@ -49,6 +49,9 @@ test/**/failures
 # fvm
 .fvm/flutter_sdk
 
+# node
+node_modules
+
 # vscode
 .vscode
 generate_feature.js
