@@ -17,7 +17,7 @@ analyze-and-test:
     - merge_requests
 
 release-develop:
-  stage: release-develop
+  stage: release
   image: rampcat/semantic-release:latest
   before_script:
     - source setup-git-access
@@ -27,7 +27,7 @@ release-develop:
     - develop
 
 release-main:
-  stage: release-main
+  stage: release
   image: rampcat/semantic-release:latest
   before_script:
     - source setup-git-access
