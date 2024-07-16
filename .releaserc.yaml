@@ -1,5 +1,5 @@
 ---
-repositoryUrl: "git@gitlab.com:moneytrack/health/front/prac.git"
+repositoryUrl: "git@gitlab.com:fishmate.app.groupe/mobile.git"
 branches:
   - name: "main"
   - name: "develop"
