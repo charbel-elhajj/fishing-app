@@ -1,7 +1,4 @@
-image: fischerscode/flutter-sudo:3.19.2
-
-before_script:
-  - flutter pub get
+image: fischerscode/flutter:3.19.2
 
 stages:
   - analyze-and-test
@@ -9,6 +6,8 @@ stages:
 
 analyze-and-test:
   stage: analyze-and-test
+  before_script:
+  - flutter pub get
   script:
     - flutter pub run build_runner build --delete-conflicting-outputs
     - flutter analyze
@@ -18,25 +17,21 @@ analyze-and-test:
     - merge_requests
 
 release-develop:
-  stage: release
+  stage: release-develop
+  image: rampcat/semantic-release:latest
+  before_script:
+    - source setup-git-access
   script:
-    - apt-get update && apt-get install -y curl
-    - curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash - 
-    - sudo apt-get install -y nodejs
-    - sudo npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
-    - npm i
-    - npm run semantic-release
+    - semantic-release
   only:
     - develop
 
 release-main:
-  stage: release
+  stage: release-main
+  image: rampcat/semantic-release:latest
+  before_script:
+    - source setup-git-access
   script:
-    - apt-get update && apt-get install -y curl
-    - curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash - 
-    - sudo apt-get install -y nodejs
-    - sudo npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
-    - npm i
-    - npm run semantic-release
+    - semantic-release
   only:
     - main
