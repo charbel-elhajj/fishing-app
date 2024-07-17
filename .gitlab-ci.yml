@@ -33,5 +33,7 @@ release-main:
     - source setup-git-access
   script:
     - semantic-release
+    - terminate-release
   only:
     - main
+    
