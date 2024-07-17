@@ -18,6 +18,6 @@ RUN apk add --no-cache \
 COPY scripts/setup_git_access.sh /usr/local/bin/setup-git-access
 RUN chmod +x /usr/local/bin/setup-git-access
 
-COPY scripts/terminate_release.sh /usr/local/bin/terminate-release
-RUN chmod +x /usr/local/bin/terminate-release
+COPY scripts/merge_release.sh /usr/local/bin/merge-release
+RUN chmod +x /usr/local/bin/merge-release
 

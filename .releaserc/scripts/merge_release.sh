@@ -7,4 +7,4 @@ git checkout develop
 git merge main -m "chore(release): Merge main into develop"
 
 # push everything
-git push gitlab develop:develop  -o ci.skip
+git push origin develop:develop  -o ci.skip
