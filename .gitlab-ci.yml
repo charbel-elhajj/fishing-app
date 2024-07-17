@@ -1,14 +1,13 @@
 image: fischerscode/flutter:3.19.2
 
-before_script:
-  - flutter pub get
-
 stages:
   - analyze-and-test
   - release
 
 analyze-and-test:
   stage: analyze-and-test
+  before_script:
+  - flutter pub get
   script:
     - flutter pub run build_runner build --delete-conflicting-outputs
     - flutter analyze
@@ -19,16 +18,22 @@ analyze-and-test:
 
 release-develop:
   stage: release
+  image: rampcat/semantic-release:latest
+  before_script:
+    - source setup-git-access
   script:
-    - npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
-    - npx semantic-release --branches develop --extends .releaserc.yaml
+    - semantic-release
   only:
     - develop
 
 release-main:
   stage: release
+  image: rampcat/semantic-release:latest
+  before_script:
+    - source setup-git-access
   script:
-    - npm install -g semantic-release @semantic-release/commit-analyzer @semantic-release/release-notes-generator @semantic-release/exec @semantic-release/git
-    - npx semantic-release --branches main --extends .releaserc.yaml
+    - semantic-release
+    - terminate-release
   only:
     - main
+    

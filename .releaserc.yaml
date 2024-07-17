@@ -1,5 +1,5 @@
 ---
-repositoryUrl: "git@gitlab.com:moneytrack/health/front/prac.git"
+repositoryUrl: "git@gitlab.com:fishmate.app.groupe/mobile.git"
 branches:
   - name: "main"
   - name: "develop"
@@ -17,7 +17,7 @@ plugins:
   - '@semantic-release/release-notes-generator'
   - - "@semantic-release/exec"
     - prepareCmd: |
-        ./.releaserc/replace_version.sh "${nextRelease.version}"
+        ./.releaserc/scripts/replace_version.sh "${nextRelease.version}"
   - - "@semantic-release/git"
     - assets: [pubspec.yaml]
       message: "chore(release): ${nextRelease.version}\n\n${nextRelease.notes}"
