@@ -9,3 +9,12 @@ extension I18nString on String {
     return FlutterI18n.translate(context, this, translationParams: translationParams);
   }
 }
+
+extension EmailObfuscation on String {
+  String obfuscateEmail() {
+    final firstLetter = this[0];
+    final domain = this.split('@').last;
+
+    return '$firstLetter****@$domain';
+  }
+}

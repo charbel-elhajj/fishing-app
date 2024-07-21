@@ -45,6 +45,7 @@ final theme = ThemeData(
       enabledBorder: buildOutlineInputBorder(),
       disabledBorder: buildOutlineInputBorder(),
       border: buildOutlineInputBorder(),
+      counterStyle: bodyStyle,
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(

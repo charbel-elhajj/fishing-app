@@ -54,3 +54,12 @@ reset_password:
 reset_password_sent:
   title: "We have sent you a verification link. Please check your email."
   cta: 'I understand'
+
+reset_password_confirmation:
+  title: 'Enter the code sent to you by email.'
+  code_placeholder: '6 digits code'
+  body_text: 'We have sent an email to the following email: {email}'
+  error: 
+    validator: 'Enter 6 digits'
+    server: 'An error has occured'
+  cta: 'Send'

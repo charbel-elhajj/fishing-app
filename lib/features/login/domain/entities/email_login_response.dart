@@ -1,5 +1,5 @@
 class EmailLoginResponse {
-  final String? token;
-
   EmailLoginResponse({required this.token});
+
+  final String? token;
 }

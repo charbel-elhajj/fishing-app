@@ -1,5 +1,6 @@
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
+import 'package:fish_mate/features/login/presentation/views/reset_password_confirmation_view.dart';
 import 'package:flutter/material.dart';
 
 class ResetPasswordSentView extends StatelessWidget {
@@ -9,6 +10,8 @@ class ResetPasswordSentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)!.settings.arguments as List;
+
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.secondary,
       appBar: AppBar(backgroundColor: Theme.of(context).colorScheme.secondary),
@@ -36,7 +39,10 @@ class ResetPasswordSentView extends StatelessWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () => Navigator.of(context).pushNamed(
+                    ResetPasswordConfirmationView.routeName,
+                    arguments: args,
+                  ),
                   child: Text('reset_password_sent.cta'.tr(context)),
                 ),
               ),
