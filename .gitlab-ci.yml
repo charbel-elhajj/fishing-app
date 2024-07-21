@@ -33,6 +33,7 @@ release-main:
     - source setup-git-access
   script:
     - semantic-release
+    - git remote set-url origin git@gitlab.com:fishmate.app.groupe/mobile.git
     - merge-release
   only:
     - main
