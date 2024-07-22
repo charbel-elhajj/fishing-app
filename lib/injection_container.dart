@@ -23,7 +23,12 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => ResetPasswordBloc(requestResetPassword: GetIt.I()));
   GetIt.I.registerFactory(SplashBloc.new);
   GetIt.I.registerFactory(() => CountrySelectionBloc(detectCountry: GetIt.I()));
-  GetIt.I.registerFactory(() => ResetPasswordConfirmationBloc(sendResetPasswordConfirmation: GetIt.I()));
+  GetIt.I.registerFactory(
+    () => ResetPasswordConfirmationBloc(
+      sendResetPasswordConfirmation: GetIt.I(),
+      requestResetPassword: GetIt.I(),
+    ),
+  );
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));

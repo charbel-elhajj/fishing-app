@@ -59,7 +59,22 @@ reset_password_confirmation:
   title: 'Enter the code sent to you by email.'
   code_placeholder: '6 digits code'
   body_text: 'We have sent an email to the following email: {email}'
+  count_down_text: 'Please wait {seconds} seconds before asking for a new code.'
+  already_sent_text: 'The code has already been sent.'
+  resend_problem_text: 'A problem occured while resending the code'
+  resend_link: 'Resend code'
   error: 
     validator: 'Enter 6 digits'
     server: 'An error has occured'
   cta: 'Send'
+
+reset_password_validation:
+  title: 'Enter a new password.'
+  body_text: 'It must have 8 characters with at least 1 letter, 1 digit and 1 special character'
+  password_placeholder: 'New password'
+  password_confirmation_placeholder: 'Reenter your password'
+  error: 
+    validator: 'Incorrect format'
+    unequal_password: 'The passwords are different'
+    unknown: 'An error has occured'
+  cta: 'Reset Password'

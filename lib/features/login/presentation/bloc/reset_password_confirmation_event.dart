@@ -28,3 +28,7 @@ class PageLoaded extends ResetPasswordConfirmationEvent {
   @override
   List<Object> get props => [response];
 }
+
+class TickerTicked extends ResetPasswordConfirmationEvent {}
+
+class CodeResendRequested extends ResetPasswordConfirmationEvent {}

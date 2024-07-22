@@ -8,9 +8,26 @@ class ResetPasswordConfirmationState extends Equatable {
 }
 
 class ResetPasswordConfirmationFillingForm extends ResetPasswordConfirmationState {
-  ResetPasswordConfirmationFillingForm({required this.response});
+  ResetPasswordConfirmationFillingForm({
+    required this.response,
+    this.status = ResendCodeStatuses.waiting,
+    this.secondsCount = 20,
+  });
 
+  final ResendCodeStatuses status;
+  final int secondsCount;
   final ResetPasswordResponse response;
+
+  ResetPasswordConfirmationFillingForm copyWith({int? secondsCount, ResendCodeStatuses? status}) {
+    return ResetPasswordConfirmationFillingForm(
+      response: this.response,
+      status: status ?? this.status,
+      secondsCount: secondsCount ?? this.secondsCount,
+    );
+  }
+
+  @override
+  List<Object> get props => [status, secondsCount];
 }
 
 class ResetPasswordConfirmationLoading extends ResetPasswordConfirmationState {}
@@ -19,13 +36,26 @@ class ResetPasswordConfirmationSuccess extends ResetPasswordConfirmationState {}
 
 class ResetPasswordConfirmationFailure extends ResetPasswordConfirmationFillingForm {
   final String? error;
-  final ResetPasswordResponse response;
 
   ResetPasswordConfirmationFailure({
-    required this.response,
+    required super.response,
+    super.status = ResendCodeStatuses.waiting,
+    super.secondsCount = 20,
     this.error,
-  }) : super(response: response);
+  });
 
   @override
-  List<Object> get props => error != null ? [error!] : [''];
+  ResetPasswordConfirmationFailure copyWith({int? secondsCount, ResendCodeStatuses? status}) {
+    return ResetPasswordConfirmationFailure(
+      response: this.response,
+      status: status ?? this.status,
+      secondsCount: secondsCount ?? this.secondsCount,
+      error: this.error,
+    );
+  }
+
+  @override
+  List<Object> get props => [error ?? '', status, secondsCount];
 }
+
+enum ResendCodeStatuses { resendable, waiting, blocked, error }

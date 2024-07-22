@@ -3,6 +3,8 @@ import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/core/widgets/loader.dart';
 import 'package:fish_mate/features/login/domain/entities/reset_password_response.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_confirmation_bloc.dart';
+import 'package:fish_mate/features/login/presentation/views/reset_password_validation_view.dart';
+import 'package:fish_mate/features/login/presentation/widgets/resend_code_link.dart';
 import 'package:fish_mate/features/login/presentation/widgets/reset_password_confirmation_cta.dart';
 import 'package:fish_mate/features/login/presentation/widgets/reset_password_confirmation_form.dart';
 import 'package:fish_mate/injection_manager.dart';
@@ -28,7 +30,9 @@ class ResetPasswordConfirmationView extends StatelessWidget {
         appBar: AppBar(),
         body: BlocListener<ResetPasswordConfirmationBloc, ResetPasswordConfirmationState>(
           listener: (context, state) {
-            if (state is ResetPasswordConfirmationSuccess) {}
+            if (state is ResetPasswordConfirmationSuccess) {
+              Navigator.of(context).pushNamed(ResetPasswordValidationView.routeName);
+            }
           },
           child: BlocBuilder<ResetPasswordConfirmationBloc, ResetPasswordConfirmationState>(
             builder: (context, state) {
@@ -55,6 +59,8 @@ class ResetPasswordConfirmationView extends StatelessWidget {
                         formKey: _formKey,
                         codeController: _confirmationCodeController,
                       ),
+                      const SizedBox(height: 16.0),
+                      const ResendCodeLink(),
                       Expanded(child: Container()),
                       Padding(
                         padding: const EdgeInsets.only(bottom: 16.0),

@@ -26,7 +26,7 @@ class ResetPasswordConfirmationCta extends StatelessWidget {
             ),
           );
         },
-        child: Text('reset_password.cta'.tr(context)),
+        child: Text('reset_password_confirmation.cta'.tr(context)),
       ),
     );
   }
