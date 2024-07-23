@@ -16,6 +16,12 @@ final theme = ThemeData(
       centerTitle: true,
       shadowColor: Colors.transparent,
     ),
+    dialogBackgroundColor: backgroundColor,
+    dialogTheme: DialogTheme(
+      backgroundColor: backgroundColor,
+      contentTextStyle: bodyStyle,
+      surfaceTintColor: backgroundColor,
+    ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       selectedItemColor: primaryColor,
       unselectedItemColor: greyColor,
@@ -45,6 +51,7 @@ final theme = ThemeData(
       enabledBorder: buildOutlineInputBorder(),
       disabledBorder: buildOutlineInputBorder(),
       border: buildOutlineInputBorder(),
+      counterStyle: bodyStyle,
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(

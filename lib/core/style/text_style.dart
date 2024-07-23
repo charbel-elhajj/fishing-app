@@ -35,6 +35,11 @@ final bodyStyle = GoogleFonts.roboto().copyWith(
 );
 
 final linkStyle = GoogleFonts.roboto().copyWith(
-  fontSize: 19,
+  fontSize: 16,
   color: primaryActiveColor,
+);
+
+final errorStyle = GoogleFonts.roboto().copyWith(
+  fontSize: 16,
+  color: errorColor,
 );

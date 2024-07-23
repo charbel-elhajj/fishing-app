@@ -27,7 +27,7 @@ class EmailLoginView extends StatelessWidget {
         body: BlocListener<EmailLoginBloc, EmailLoginState>(
           listener: (context, state) {
             if (state is EmailLoginSuccess) {
-              Navigator.of(context).pushReplacementNamed(BottomNavigationBarContainer.routeName);
+              Navigator.of(context).pushNamedAndRemoveUntil(BottomNavigationBarContainer.routeName, (_) => true);
             }
           },
           child: BlocBuilder<EmailLoginBloc, EmailLoginState>(

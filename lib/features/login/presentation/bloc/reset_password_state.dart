@@ -11,7 +11,11 @@ final class ResetPasswordInitial extends ResetPasswordState {}
 
 class ResetPasswordLoading extends ResetPasswordState {}
 
-class ResetPasswordSuccess extends ResetPasswordState {}
+class ResetPasswordSuccess extends ResetPasswordState {
+  final ResetPasswordResponse resetPasswordResponse;
+
+  ResetPasswordSuccess({required this.resetPasswordResponse});
+}
 
 class ResetPasswordFailure extends ResetPasswordState {
   final String? error;

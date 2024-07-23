@@ -24,11 +24,11 @@ class SplashView extends StatelessWidget {
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
+              children: [
                 SvgPicture.asset(
                   'assets/images/svg/logo.svg',
-                  height: 100,
-                  width: 100,
+                  height: 84,
+                  width: 200,
                 ),
               ],
             ),
