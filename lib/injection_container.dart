@@ -4,12 +4,14 @@ import 'package:fish_mate/features/country_selection/domain/usecases/detect_coun
 import 'package:fish_mate/features/login/data/data_sources/login_remote_data_source.dart';
 import 'package:fish_mate/features/login/data/repositories/login_repository_impl.dart';
 import 'package:fish_mate/features/login/domain/repositories/login_repository.dart';
+import 'package:fish_mate/features/login/domain/usecases/change_password.dart';
 import 'package:fish_mate/features/login/domain/usecases/request_email_login.dart';
-import 'package:fish_mate/features/login/domain/usecases/request_request_password.dart';
+import 'package:fish_mate/features/login/domain/usecases/request_reset_password.dart';
 import 'package:fish_mate/features/login/domain/usecases/send_reset_password_confirmation.dart';
 import 'package:fish_mate/features/login/presentation/bloc/email_login_bloc.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_bloc.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_confirmation_bloc.dart';
+import 'package:fish_mate/features/login/presentation/bloc/reset_password_validation_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
 import 'package:fish_mate/features/spalsh/presentation/bloc/splash_bloc.dart';
@@ -29,12 +31,14 @@ Future<void> init() async {
       requestResetPassword: GetIt.I(),
     ),
   );
+  GetIt.I.registerFactory(() => ResetPasswordValidationBloc(changePassword: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RequestResetPassword(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => DetectCountry(coutryDetectionService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendResetPasswordConfirmation(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => ChangePassword(repository: GetIt.I()));
 
   // Repository (Generic Contract)
   GetIt.I.registerLazySingleton<LoginRepository>(() => LoginRepositoryImpl(remoteDataSource: GetIt.I()));

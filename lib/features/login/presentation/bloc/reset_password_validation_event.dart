@@ -21,3 +21,12 @@ class ResetPasswordValidationRequested extends ResetPasswordValidationEvent {
   @override
   List<Object> get props => [passwordConfirmation, password];
 }
+
+class PageLoaded extends ResetPasswordValidationEvent {
+  final ResetPasswordConfirmationResponse response;
+
+  const PageLoaded(this.response);
+
+  @override
+  List<Object> get props => [response];
+}

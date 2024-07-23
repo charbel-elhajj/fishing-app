@@ -1,9 +1,10 @@
 import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/bottom_navigation_bar_container.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/core/widgets/loader.dart';
+import 'package:fish_mate/features/login/domain/entities/reset_password_confirmation_response.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_validation_bloc.dart';
 import 'package:fish_mate/features/login/presentation/widgets/reset_password_validation_cta.dart';
+import 'package:fish_mate/features/login/presentation/widgets/reset_password_validation_dialog.dart';
 import 'package:fish_mate/features/login/presentation/widgets/reset_password_validation_form.dart';
 import 'package:fish_mate/injection_manager.dart';
 import 'package:flutter/material.dart';
@@ -20,14 +21,21 @@ class ResetPasswordValidationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)!.settings.arguments as List;
+    final response = args[0] as ResetPasswordConfirmationResponse;
+
     return BlocProvider(
-      create: (context) => getIt<ResetPasswordValidationBloc>(),
+      create: (context) => getIt<ResetPasswordValidationBloc>()..add(PageLoaded(response)),
       child: Scaffold(
         appBar: AppBar(),
         body: BlocListener<ResetPasswordValidationBloc, ResetPasswordValidationState>(
           listener: (context, state) {
             if (state is ResetPasswordValidationSuccess) {
-              Navigator.of(context).pushReplacementNamed(BottomNavigationBarContainer.routeName);
+              showDialog(
+                context: context,
+                builder: (_) => const ResetPasswordValidationDialog(),
+                barrierDismissible: false,
+              );
             }
           },
           child: BlocBuilder<ResetPasswordValidationBloc, ResetPasswordValidationState>(
@@ -41,12 +49,12 @@ class ResetPasswordValidationView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      'reset_password_confirmation.title'.tr(context),
+                      'reset_password_validation.title'.tr(context),
                       type: TextType.h1,
                     ),
                     const SizedBox(height: 16.0),
                     CustomText(
-                      'reset_password_confirmation.body_text'.tr(context),
+                      'reset_password_validation.body_text'.tr(context),
                     ),
                     const SizedBox(height: 16.0),
                     ResetPasswordValidationForm(

@@ -32,7 +32,11 @@ class ResetPasswordConfirmationFillingForm extends ResetPasswordConfirmationStat
 
 class ResetPasswordConfirmationLoading extends ResetPasswordConfirmationState {}
 
-class ResetPasswordConfirmationSuccess extends ResetPasswordConfirmationState {}
+class ResetPasswordConfirmationSuccess extends ResetPasswordConfirmationState {
+  final ResetPasswordConfirmationResponse response;
+
+  ResetPasswordConfirmationSuccess({required this.response});
+}
 
 class ResetPasswordConfirmationFailure extends ResetPasswordConfirmationFillingForm {
   final String? error;

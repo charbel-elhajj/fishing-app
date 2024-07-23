@@ -1,6 +1,7 @@
 import 'package:fish_mate/core/error/exceptions.dart';
 import 'package:fish_mate/core/services/http_client_service.dart';
 import 'package:fish_mate/features/login/data/models/email_login_response_model.dart';
+import 'package:fish_mate/features/login/data/models/reset_password_confirmation_response_model.dart';
 import 'package:fish_mate/features/login/data/models/reset_password_response_model.dart';
 
 abstract class LoginRemoteDataSource {
@@ -8,7 +9,9 @@ abstract class LoginRemoteDataSource {
 
   Future<ResetPasswordResponseModel> requestResetPassword(String email);
 
-  Future<void> sendResetPasswordConfirmation(String email, String token, String code);
+  Future<ResetPasswordConfirmationResponseModel> sendResetPasswordConfirmation(String email, String token, String code);
+
+  Future<void> changePassword(String token, String password);
 }
 
 class LoginRemoteDataSourceImpl implements LoginRemoteDataSource {
@@ -39,10 +42,25 @@ class LoginRemoteDataSourceImpl implements LoginRemoteDataSource {
   }
 
   @override
-  Future<void> sendResetPasswordConfirmation(String email, String token, String code) async {
+  Future<ResetPasswordConfirmationResponseModel> sendResetPasswordConfirmation(
+    String email,
+    String token,
+    String code,
+  ) async {
     await Future.delayed(const Duration(seconds: 2));
 
     if (code == '000000') {
+      return ResetPasswordConfirmationResponseModel(token: 'token');
+    }
+
+    throw ServerException();
+  }
+
+  @override
+  Future<void> changePassword(String token, String password) async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (password == 'P@ssw0rd') {
       return;
     }
 

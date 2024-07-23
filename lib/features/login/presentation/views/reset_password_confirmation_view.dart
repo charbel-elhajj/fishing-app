@@ -31,7 +31,10 @@ class ResetPasswordConfirmationView extends StatelessWidget {
         body: BlocListener<ResetPasswordConfirmationBloc, ResetPasswordConfirmationState>(
           listener: (context, state) {
             if (state is ResetPasswordConfirmationSuccess) {
-              Navigator.of(context).pushNamed(ResetPasswordValidationView.routeName);
+              Navigator.of(context).pushReplacementNamed(
+                ResetPasswordValidationView.routeName,
+                arguments: [state.response],
+              );
             }
           },
           child: BlocBuilder<ResetPasswordConfirmationBloc, ResetPasswordConfirmationState>(

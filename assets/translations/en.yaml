@@ -78,3 +78,6 @@ reset_password_validation:
     unequal_password: 'The passwords are different'
     unknown: 'An error has occured'
   cta: 'Reset Password'
+  dialog:
+    text: 'Your password was successfully updated.'
+    cta: 'Continue!'

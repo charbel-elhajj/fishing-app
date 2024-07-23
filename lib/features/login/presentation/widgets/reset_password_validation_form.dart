@@ -40,7 +40,7 @@ class ResetPasswordValidationForm extends StatelessWidget {
           ),
           const SizedBox(height: 28.0),
           PasswordInput(
-            controller: passwordController,
+            controller: passwordConfirmationController,
             labelText: 'reset_password_validation.password_confirmation_placeholder'.tr(context),
             errorMessage: errorMessage,
             validator: (value) => equalityValidator(

@@ -7,16 +7,20 @@ class ResetPasswordValidationState extends Equatable {
   List<Object> get props => [];
 }
 
-final class ResetPasswordValidationInitial extends ResetPasswordValidationState {}
+class ResetPasswordValidationFillingForm extends ResetPasswordValidationState {
+  final ResetPasswordConfirmationResponse response;
+
+  ResetPasswordValidationFillingForm({required this.response});
+}
 
 class ResetPasswordValidationLoading extends ResetPasswordValidationState {}
 
 class ResetPasswordValidationSuccess extends ResetPasswordValidationState {}
 
-class ResetPasswordValidationFailure extends ResetPasswordValidationState {
+class ResetPasswordValidationFailure extends ResetPasswordValidationFillingForm {
   final String? error;
 
-  const ResetPasswordValidationFailure({this.error});
+  ResetPasswordValidationFailure({required super.response, this.error});
 
   @override
   List<Object> get props => error != null ? [error!] : [''];

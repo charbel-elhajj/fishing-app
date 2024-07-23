@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ConnectionImage extends StatelessWidget {
   const ConnectionImage({super.key});
@@ -12,9 +13,19 @@ class ConnectionImage extends StatelessWidget {
       children: [
         Image.asset(
           'assets/images/png/connection-image.png',
-          width: double.infinity,
           height: imageHeight,
-          fit: BoxFit.cover,
+          fit: BoxFit.none,
+          scale: 0.8,
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 100,
+          child: SvgPicture.asset(
+            'assets/images/svg/logo.svg',
+            height: 36,
+            width: 85,
+          ),
         ),
         Positioned(
           bottom: 0,
