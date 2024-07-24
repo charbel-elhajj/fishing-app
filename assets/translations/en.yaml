@@ -25,7 +25,7 @@ connection:
 
 login_method_selection:
   title: 'How would you like to sign in ?'
-  signup_question: 'Not a member yer ?'
+  signup_question: 'Not a member yet ?'
   by_email: 'Sign in with your email'
   with_google: 'Sign in with Google'
   with_facebook: 'Sign in with Facebook'
@@ -81,3 +81,14 @@ reset_password_validation:
   dialog:
     text: 'Your password was successfully updated.'
     cta: 'Continue!'
+
+signup_method_selection:
+  title: 'How would you like to sign up ?'
+  login_question: 'Already a member ?'
+  by_email: 'Sign up with your email'
+  with_google: 'Sign up with Google'
+  with_facebook: 'Sign up with Facebook'
+  login_link: 'Log in'
+  i_have_read_and_accept: "I have read and agreed to "
+  conditions_of_use: "the terms of service"
+  personal_data_processing: "the privacy policy"

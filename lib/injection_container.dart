@@ -12,6 +12,7 @@ import 'package:fish_mate/features/login/presentation/bloc/email_login_bloc.dart
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_bloc.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_confirmation_bloc.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_validation_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
 import 'package:fish_mate/features/spalsh/presentation/bloc/splash_bloc.dart';
@@ -32,6 +33,7 @@ Future<void> init() async {
     ),
   );
   GetIt.I.registerFactory(() => ResetPasswordValidationBloc(changePassword: GetIt.I()));
+  GetIt.I.registerFactory(SignupMethodSelectionBloc.new);
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));

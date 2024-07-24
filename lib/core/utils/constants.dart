@@ -5,3 +5,6 @@ const currencies = {
   'IT': '€',
   'BE': '€',
 };
+
+const cguUrl = 'https://www.google.com';
+const privacyPolicyUrl = 'https://www.google.com';
