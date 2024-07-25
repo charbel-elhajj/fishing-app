@@ -12,3 +12,4 @@ const backgroundColor = Colors.white;
 const inversePrimaryColor = Colors.white;
 const facebookColor = Color(0xff1877F2);
 const googleForegroundColor = Color(0xff252525);
+const greyTextColor = Color(0xff858C95);

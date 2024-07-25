@@ -15,4 +15,6 @@ class UserSigningUp extends UserState {
   final UserRequest user;
 
   UserSigningUp({required this.user});
+  @override
+  List<Object> get props => [user];
 }

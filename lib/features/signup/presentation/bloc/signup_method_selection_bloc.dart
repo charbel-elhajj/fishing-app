@@ -17,6 +17,7 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
     on<EmailSignupButtonPressed>(_onEmailSignupButtonPressed);
     on<ConditionsAgreementToggled>(_onConditionsAgreementToggled);
     on<PrivacyPolicyToggled>(_onPrivacyPolicyToggled);
+    on<TransitionStarted>(_onTransitionStarted);
   }
 
   FutureOr<void> _onEmailSignupButtonPressed(
@@ -53,5 +54,14 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
   ) {
     final currentState = state as SignupMethodSelectionSubmittingChoice;
     emit(currentState.copyWith(checkedPrivacyPolicy: event.value));
+  }
+
+  FutureOr<void> _onTransitionStarted(
+    TransitionStarted event,
+    Emitter<SignupMethodSelectionState> emit,
+  ) {
+    if (state is EmailSelectionValid) {
+      emit(SignupMethodSelectionSubmittingChoice(checkedConditions: true, checkedPrivacyPolicy: true));
+    }
   }
 }

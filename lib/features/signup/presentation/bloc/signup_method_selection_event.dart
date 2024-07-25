@@ -20,3 +20,5 @@ class PrivacyPolicyToggled extends SignupMethodSelectionEvent {
 
   PrivacyPolicyToggled({required this.value});
 }
+
+class TransitionStarted extends SignupMethodSelectionEvent {}

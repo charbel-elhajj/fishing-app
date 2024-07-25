@@ -10,6 +10,16 @@ class UserCubit extends Cubit<UserState> {
   void updateUserRequest(UserRequest userRequest) {
     if (state is UserSigningUp) {
       emit(UserSigningUp(user: userRequest));
+      print((state as UserSigningUp).user.email);
+      print((state as UserSigningUp).user.hasSubscribedToNewsLetter);
     }
+  }
+
+  void startSignup() {
+    emit(UserSigningUp(user: UserRequest()));
+  }
+
+  void exitSignup() {
+    emit(UserInitial());
   }
 }

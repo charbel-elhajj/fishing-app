@@ -13,7 +13,7 @@ class LoginOptionsCta extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () => Navigator.pushReplacementNamed(context, EmailLoginView.routeName),
+            onPressed: () => Navigator.pushNamed(context, EmailLoginView.routeName),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

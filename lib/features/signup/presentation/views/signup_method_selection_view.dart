@@ -25,7 +25,8 @@ class SignupMethodSelectionView extends StatelessWidget {
           child: BlocListener<SignupMethodSelectionBloc, SignupMethodSelectionState>(
             listener: (context, state) {
               if (state is EmailSelectionValid) {
-                Navigator.of(context).pushReplacementNamed(EmailSignupView.routeName);
+                Navigator.of(context).pushNamed(EmailSignupView.routeName);
+                BlocProvider.of<SignupMethodSelectionBloc>(context).add(TransitionStarted());
               }
             },
             child: Column(

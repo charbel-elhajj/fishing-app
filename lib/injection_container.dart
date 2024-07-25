@@ -1,3 +1,4 @@
+import 'package:fish_mate/core/cubits/user_cubit.dart';
 import 'package:fish_mate/core/services/coutry_detection_service.dart';
 import 'package:fish_mate/core/services/http_client_service.dart';
 import 'package:fish_mate/features/country_selection/domain/usecases/detect_country.dart';
@@ -12,6 +13,11 @@ import 'package:fish_mate/features/login/presentation/bloc/email_login_bloc.dart
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_bloc.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_confirmation_bloc.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_validation_bloc.dart';
+import 'package:fish_mate/features/signup/data/data_sources/signup_remote_data_source.dart';
+import 'package:fish_mate/features/signup/data/repositories/signup_repository_impl.dart';
+import 'package:fish_mate/features/signup/domain/repositories/signup_repository.dart';
+import 'package:fish_mate/features/signup/domain/usecases/check_email_exists.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/email_signup_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
@@ -20,7 +26,8 @@ import 'package:fish_mate/features/spalsh/presentation/bloc/splash_bloc.dart';
 Future<void> init() async {
   const apiUrl = 'https://www.example.com/';
 
-  //! Features - Contact
+  // Cubit
+  GetIt.I.registerLazySingleton(UserCubit.new);
   // Bloc
   GetIt.I.registerFactory(() => EmailLoginBloc(requestEmailLogin: GetIt.I()));
   GetIt.I.registerFactory(() => ResetPasswordBloc(requestResetPassword: GetIt.I()));
@@ -34,6 +41,7 @@ Future<void> init() async {
   );
   GetIt.I.registerFactory(() => ResetPasswordValidationBloc(changePassword: GetIt.I()));
   GetIt.I.registerFactory(SignupMethodSelectionBloc.new);
+  GetIt.I.registerFactory(() => EmailSignupBloc(checkEmailExists: GetIt.I(), userCubit: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
@@ -41,13 +49,18 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => DetectCountry(coutryDetectionService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendResetPasswordConfirmation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => ChangePassword(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => CheckEmailExists(repository: GetIt.I()));
 
   // Repository (Generic Contract)
   GetIt.I.registerLazySingleton<LoginRepository>(() => LoginRepositoryImpl(remoteDataSource: GetIt.I()));
+  GetIt.I.registerLazySingleton<SignupRepository>(() => SignupRepositoryImpl(remoteDataSource: GetIt.I()));
 
   // Data sources
   GetIt.I.registerLazySingleton<LoginRemoteDataSource>(
     () => LoginRemoteDataSourceImpl(client: GetIt.I()),
+  );
+  GetIt.I.registerLazySingleton<SignupRemoteDataSource>(
+    () => SignupRemoteDataSourceImpl(client: GetIt.I()),
   );
 
   //! Core

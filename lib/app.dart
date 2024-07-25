@@ -1,6 +1,9 @@
 import 'package:fish_mate/core/config/routes.dart';
+import 'package:fish_mate/core/cubits/user_cubit.dart';
 import 'package:fish_mate/core/style/theme.dart';
+import 'package:fish_mate/injection_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_i18n/flutter_i18n.dart';
 // ignore: depend_on_referenced_packages
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -14,15 +17,20 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Fish Mate',
-      debugShowCheckedModeBanner: false,
-      theme: theme,
-      locale: const Locale('en'),
-      localizationsDelegates: _retrieveLocalizationDelegates(context),
-      supportedLocales: const [Locale('en')],
-      home: home ?? const SplashView(),
-      routes: routes,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<UserCubit>(create: (BuildContext context) => getIt<UserCubit>()),
+      ],
+      child: MaterialApp(
+        title: 'Fish Mate',
+        debugShowCheckedModeBanner: false,
+        theme: theme,
+        locale: const Locale('en'),
+        localizationsDelegates: _retrieveLocalizationDelegates(context),
+        supportedLocales: const [Locale('en')],
+        home: home ?? const SplashView(),
+        routes: routes,
+      ),
     );
   }
 

@@ -47,6 +47,30 @@ class UserRequest extends Equatable {
     );
   }
 
+  UserRequest deleteField({
+    bool email = false,
+    bool hasSubscribedToNewsLetter = false,
+    bool phone = false,
+    bool password = false,
+    bool firstName = false,
+    bool lastName = false,
+    bool birthdate = false,
+    bool gender = false,
+    bool level = false,
+  }) {
+    return UserRequest(
+      email: email ? null : this.email,
+      hasSubscribedToNewsLetter: hasSubscribedToNewsLetter ? null : this.hasSubscribedToNewsLetter,
+      phone: phone ? null : this.phone,
+      password: password ? null : this.password,
+      firstName: firstName ? null : this.firstName,
+      lastName: lastName ? null : this.lastName,
+      birthdate: birthdate ? null : this.birthdate,
+      gender: gender ? null : this.gender,
+      level: level ? null : this.level,
+    );
+  }
+
   @override
   List<Object?> get props => [
         this.email,
