@@ -27,7 +27,6 @@ class FishMateObserver extends BlocObserver {
   @override
   void onClose(BlocBase bloc) {
     if (bloc is SignupMethodSelectionBloc) {
-      print('test');
       getIt<UserCubit>().exitSignup();
     }
     super.onClose(bloc);

@@ -2,6 +2,7 @@ import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/core/widgets/loader.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/email_signup_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/views/phone_number_view.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/email_signup_cta.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/email_signup_form.dart';
 import 'package:fish_mate/injection_manager.dart';
@@ -24,7 +25,9 @@ class EmailSignupView extends StatelessWidget {
         appBar: AppBar(),
         body: BlocListener<EmailSignupBloc, EmailSignupState>(
           listener: (context, state) {
-            if (state is EmailSignupSuccess) {}
+            if (state is EmailSignupSuccess) {
+              Navigator.of(context).pushNamed(PhoneNumberView.routeName);
+            }
           },
           child: BlocBuilder<EmailSignupBloc, EmailSignupState>(
             builder: (context, state) {

@@ -18,4 +18,15 @@ class SignupRepositoryImpl implements SignupRepository {
       return Left(ServerFailure());
     }
   }
+
+  @override
+  Future<Either<Failure, bool>> checkPhoneExitance(String phoneNumber) async {
+    try {
+      final result = await remoteDataSource.checkPhoneExitance(phoneNumber);
+
+      return Right(result);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
 }

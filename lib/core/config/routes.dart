@@ -8,6 +8,7 @@ import 'package:fish_mate/features/login/presentation/views/reset_password_sent_
 import 'package:fish_mate/features/login/presentation/views/reset_password_validation_view.dart';
 import 'package:fish_mate/features/login/presentation/views/reset_password_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/email_signup_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/phone_number_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/signup_method_selection_view.dart';
 import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
 
@@ -24,4 +25,5 @@ final routes = {
   ResetPasswordValidationView.routeName: (context) => ResetPasswordValidationView(),
   SignupMethodSelectionView.routeName: (context) => SignupMethodSelectionView(),
   EmailSignupView.routeName: (context) => EmailSignupView(),
+  PhoneNumberView.routeName: (context) => PhoneNumberView(),
 };

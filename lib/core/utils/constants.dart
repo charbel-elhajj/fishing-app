@@ -8,3 +8,6 @@ const currencies = {
 
 const cguUrl = 'https://www.google.com';
 const privacyPolicyUrl = 'https://www.google.com';
+
+const defaultDialCode = '33';
+const defaultCountryCode = 'FR';

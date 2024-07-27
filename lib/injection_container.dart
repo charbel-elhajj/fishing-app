@@ -17,7 +17,9 @@ import 'package:fish_mate/features/signup/data/data_sources/signup_remote_data_s
 import 'package:fish_mate/features/signup/data/repositories/signup_repository_impl.dart';
 import 'package:fish_mate/features/signup/domain/repositories/signup_repository.dart';
 import 'package:fish_mate/features/signup/domain/usecases/check_email_exists.dart';
+import 'package:fish_mate/features/signup/domain/usecases/check_phone_exists.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/email_signup_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
@@ -42,6 +44,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => ResetPasswordValidationBloc(changePassword: GetIt.I()));
   GetIt.I.registerFactory(SignupMethodSelectionBloc.new);
   GetIt.I.registerFactory(() => EmailSignupBloc(checkEmailExists: GetIt.I(), userCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => PhoneNumberBloc(checkPhoneExists: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
@@ -50,6 +53,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SendResetPasswordConfirmation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => ChangePassword(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => CheckEmailExists(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => CheckPhoneExists(repository: GetIt.I()));
 
   // Repository (Generic Contract)
   GetIt.I.registerLazySingleton<LoginRepository>(() => LoginRepositoryImpl(remoteDataSource: GetIt.I()));

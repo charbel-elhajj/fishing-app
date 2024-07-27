@@ -4,6 +4,7 @@ class UserRequest extends Equatable {
   final String? email;
   final bool? hasSubscribedToNewsLetter;
   final String? phone;
+  final String? dialCode;
   final String? password;
   final String? firstName;
   final String? lastName;
@@ -15,6 +16,7 @@ class UserRequest extends Equatable {
     this.email,
     this.hasSubscribedToNewsLetter,
     this.phone,
+    this.dialCode,
     this.password,
     this.firstName,
     this.lastName,
@@ -27,6 +29,7 @@ class UserRequest extends Equatable {
     String? email,
     bool? hasSubscribedToNewsLetter,
     String? phone,
+    String? dialCode,
     String? password,
     String? firstName,
     String? lastName,
@@ -38,6 +41,7 @@ class UserRequest extends Equatable {
       email: email ?? this.email,
       hasSubscribedToNewsLetter: hasSubscribedToNewsLetter ?? this.hasSubscribedToNewsLetter,
       phone: phone ?? this.phone,
+      dialCode: dialCode ?? this.dialCode,
       password: password ?? this.password,
       firstName: firstName ?? this.firstName,
       lastName: lastName ?? this.lastName,
@@ -51,6 +55,7 @@ class UserRequest extends Equatable {
     bool email = false,
     bool hasSubscribedToNewsLetter = false,
     bool phone = false,
+    bool dialCode = false,
     bool password = false,
     bool firstName = false,
     bool lastName = false,
@@ -62,6 +67,7 @@ class UserRequest extends Equatable {
       email: email ? null : this.email,
       hasSubscribedToNewsLetter: hasSubscribedToNewsLetter ? null : this.hasSubscribedToNewsLetter,
       phone: phone ? null : this.phone,
+      dialCode: dialCode ? null : this.dialCode,
       password: password ? null : this.password,
       firstName: firstName ? null : this.firstName,
       lastName: lastName ? null : this.lastName,
@@ -76,6 +82,7 @@ class UserRequest extends Equatable {
         this.email,
         this.hasSubscribedToNewsLetter,
         this.phone,
+        this.dialCode,
         this.password,
         this.firstName,
         this.lastName,

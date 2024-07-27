@@ -103,3 +103,16 @@ email_signup:
     already_exists: 'This account already exists'
     unknown: 'An error has occured'
   cta: 'Next'
+
+phone_number:
+  title: 'What is your phone number ?'
+  phone_placeholder: 'Phone number'
+  error: 
+    already_exists: 'This account already exists'
+    unknown: 'An error has occured'
+    required_field: 'Phone number must be provided'
+  cta: 'Next'
+
+phone_input:
+  search_text: 'Country'
+  invalid_number: 'Invalid number'
