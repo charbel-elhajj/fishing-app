@@ -9,6 +9,7 @@ import 'package:fish_mate/features/login/presentation/views/reset_password_valid
 import 'package:fish_mate/features/login/presentation/views/reset_password_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/email_confirmation_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/email_signup_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/password_creation_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/phone_confirmation_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/phone_number_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/signup_method_selection_view.dart';
@@ -30,4 +31,5 @@ final routes = {
   PhoneNumberView.routeName: (context) => PhoneNumberView(),
   EmailConfirmationView.routeName: (context) => EmailConfirmationView(),
   PhoneConfirmationView.routeName: (context) => PhoneConfirmationView(),
+  PasswordCreationView.routeName: (context) => PasswordCreationView(),
 };

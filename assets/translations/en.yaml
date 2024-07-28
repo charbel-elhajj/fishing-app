@@ -136,3 +136,14 @@ phone_confirmation:
     server: 'An error has occured'
     incorrect: 'Incorrect code'
   cta: 'Next'
+
+password_creation:
+  title: 'Pick a password.'
+  body_text: 'It must have 8 characters with at least 1 letter, 1 digit and 1 special character'
+  password_placeholder: 'Password'
+  password_confirmation_placeholder: 'Reenter your password'
+  error: 
+    validator: 'Incorrect format'
+    unequal_password: 'The passwords are different'
+    unknown: 'An error has occured'
+  cta: 'Next'

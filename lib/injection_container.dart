@@ -22,6 +22,7 @@ import 'package:fish_mate/features/signup/domain/usecases/send_email_confirmatio
 import 'package:fish_mate/features/signup/domain/usecases/send_phone_confirmation.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/email_confirmation_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/email_signup_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/password_creation_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
@@ -51,6 +52,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => PhoneNumberBloc(checkPhoneExists: GetIt.I(), userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => EmailConfirmationBloc(sendEamilConfirmation: GetIt.I()));
   GetIt.I.registerFactory(() => PhoneConfirmationBloc(sendEamilConfirmation: GetIt.I()));
+  GetIt.I.registerFactory(() => PasswordCreationBloc(userCubit: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));

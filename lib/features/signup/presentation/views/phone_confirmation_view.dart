@@ -2,7 +2,7 @@ import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/core/widgets/loader.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
-import 'package:fish_mate/features/signup/presentation/views/phone_number_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/password_creation_view.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/phone_confirmation_cta.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/phone_confirmation_form.dart';
 import 'package:fish_mate/injection_manager.dart';
@@ -29,7 +29,7 @@ class PhoneConfirmationView extends StatelessWidget {
         body: BlocListener<PhoneConfirmationBloc, PhoneConfirmationState>(
           listener: (context, state) {
             if (state is PhoneConfirmationSuccess) {
-              Navigator.of(context).pushNamed(PhoneNumberView.routeName);
+              Navigator.of(context).pushNamed(PasswordCreationView.routeName);
             }
           },
           child: BlocBuilder<PhoneConfirmationBloc, PhoneConfirmationState>(
