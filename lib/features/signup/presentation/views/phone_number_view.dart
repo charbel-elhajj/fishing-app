@@ -2,6 +2,7 @@ import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/core/widgets/loader.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/views/phone_confirmation_view.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/phone_number_cta.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/phone_number_form.dart';
 import 'package:fish_mate/injection_manager.dart';
@@ -24,7 +25,12 @@ class PhoneNumberView extends StatelessWidget {
         appBar: AppBar(),
         body: BlocListener<PhoneNumberBloc, PhoneNumberState>(
           listener: (context, state) {
-            if (state is PhoneNumberSuccess) {}
+            if (state is PhoneNumberSuccess) {
+              Navigator.of(context).pushNamed(
+                PhoneConfirmationView.routeName,
+                arguments: ['+${state.dialCode}${_phoneController.text}'],
+              );
+            }
           },
           child: BlocBuilder<PhoneNumberBloc, PhoneNumberState>(
             builder: (context, state) {

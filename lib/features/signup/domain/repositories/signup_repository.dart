@@ -5,4 +5,8 @@ abstract class SignupRepository {
   Future<Either<Failure, bool>> checkEmailExitance(String email);
 
   Future<Either<Failure, bool>> checkPhoneExitance(String phone);
+
+  Future<Either<Failure, bool>> sendEmailConfirmation(String email, String code);
+
+  Future<Either<Failure, bool>> sendPhoneConfirmation(String phone, String code);
 }

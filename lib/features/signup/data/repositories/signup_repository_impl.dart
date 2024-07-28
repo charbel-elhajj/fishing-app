@@ -29,4 +29,26 @@ class SignupRepositoryImpl implements SignupRepository {
       return Left(ServerFailure());
     }
   }
+
+  @override
+  Future<Either<Failure, bool>> sendEmailConfirmation(String email, String code) async {
+    try {
+      final result = await remoteDataSource.sendEmailConfirmation(email, code);
+
+      return Right(result);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, bool>> sendPhoneConfirmation(String phone, String code) async {
+    try {
+      final result = await remoteDataSource.sendPhoneConfirmation(phone, code);
+
+      return Right(result);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
 }

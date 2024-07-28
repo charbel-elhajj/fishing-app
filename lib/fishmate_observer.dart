@@ -1,5 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:fish_mate/core/cubits/user_cubit.dart';
+import 'package:fish_mate/core/entities/user_request.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/email_signup_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:fish_mate/injection_manager.dart';
 
@@ -27,7 +30,19 @@ class FishMateObserver extends BlocObserver {
   @override
   void onClose(BlocBase bloc) {
     if (bloc is SignupMethodSelectionBloc) {
-      getIt<UserCubit>().exitSignup();
+      _userCubit.exitSignup();
+    }
+    if (bloc is EmailSignupBloc) {
+      _userCubit.updateUserRequest(_currentUserRequest.deleteField(
+        email: true,
+        hasSubscribedToNewsLetter: true,
+      ));
+    }
+    if (bloc is PhoneNumberBloc) {
+      _userCubit.updateUserRequest(_currentUserRequest.deleteField(
+        dialCode: true,
+        phone: true,
+      ));
     }
     super.onClose(bloc);
   }
@@ -35,8 +50,11 @@ class FishMateObserver extends BlocObserver {
   @override
   void onCreate(BlocBase bloc) {
     if (bloc is SignupMethodSelectionBloc) {
-      getIt<UserCubit>().startSignup();
+      _userCubit.startSignup();
     }
     super.onCreate(bloc);
   }
+
+  UserCubit get _userCubit => getIt<UserCubit>();
+  UserRequest get _currentUserRequest => (_userCubit.state as UserSigningUp).user;
 }

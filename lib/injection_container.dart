@@ -18,7 +18,11 @@ import 'package:fish_mate/features/signup/data/repositories/signup_repository_im
 import 'package:fish_mate/features/signup/domain/repositories/signup_repository.dart';
 import 'package:fish_mate/features/signup/domain/usecases/check_email_exists.dart';
 import 'package:fish_mate/features/signup/domain/usecases/check_phone_exists.dart';
+import 'package:fish_mate/features/signup/domain/usecases/send_email_confirmation.dart';
+import 'package:fish_mate/features/signup/domain/usecases/send_phone_confirmation.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/email_confirmation_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/email_signup_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -44,7 +48,9 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => ResetPasswordValidationBloc(changePassword: GetIt.I()));
   GetIt.I.registerFactory(SignupMethodSelectionBloc.new);
   GetIt.I.registerFactory(() => EmailSignupBloc(checkEmailExists: GetIt.I(), userCubit: GetIt.I()));
-  GetIt.I.registerFactory(() => PhoneNumberBloc(checkPhoneExists: GetIt.I()));
+  GetIt.I.registerFactory(() => PhoneNumberBloc(checkPhoneExists: GetIt.I(), userCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => EmailConfirmationBloc(sendEamilConfirmation: GetIt.I()));
+  GetIt.I.registerFactory(() => PhoneConfirmationBloc(sendEamilConfirmation: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
@@ -54,6 +60,8 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => ChangePassword(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => CheckEmailExists(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => CheckPhoneExists(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SendEmailConfirmation(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SendPhoneConfirmation(repository: GetIt.I()));
 
   // Repository (Generic Contract)
   GetIt.I.registerLazySingleton<LoginRepository>(() => LoginRepositoryImpl(remoteDataSource: GetIt.I()));

@@ -116,3 +116,23 @@ phone_number:
 phone_input:
   search_text: 'Country'
   invalid_number: 'Invalid number'
+
+email_confirmation:
+  title: 'Enter the code sent to you by email.'
+  code_placeholder: '6 digits code'
+  body_text: 'We have sent an email to the following email: {email}'
+  error: 
+    validator: 'Enter 6 digits'
+    server: 'An error has occured'
+    incorrect: 'Incorrect code'
+  cta: 'Next'
+
+phone_confirmation:
+  title: 'Enter the code sent to you by sms.'
+  code_placeholder: '6 digits code'
+  body_text: 'We have sent an sms to the following number: {phone}'
+  error: 
+    validator: 'Enter 6 digits'
+    server: 'An error has occured'
+    incorrect: 'Incorrect code'
+  cta: 'Next'

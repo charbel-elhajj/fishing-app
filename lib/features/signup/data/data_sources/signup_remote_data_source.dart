@@ -3,6 +3,10 @@ import 'package:fish_mate/core/services/http_client_service.dart';
 abstract class SignupRemoteDataSource {
   Future<bool> checkEmailExitance(String email);
   Future<bool> checkPhoneExitance(String phoneNumber);
+
+  Future<bool> sendEmailConfirmation(String email, String code);
+
+  Future<bool> sendPhoneConfirmation(String phone, String code);
 }
 
 class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
@@ -22,5 +26,27 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
     await Future.delayed(const Duration(seconds: 1));
 
     return phoneNumber == '+33612345678';
+  }
+
+  @override
+  Future<bool> sendEmailConfirmation(String email, String code) async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (code == '000000') {
+      return true;
+    }
+
+    return false;
+  }
+
+  @override
+  Future<bool> sendPhoneConfirmation(String phone, String code) async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (code == '000000') {
+      return true;
+    }
+
+    return false;
   }
 }
