@@ -29,6 +29,7 @@ class PasswordCreationBloc extends Bloc<PasswordCreationEvent, PasswordCreationS
 
           userCubit.updateUserRequest(user.copyWith(password: event.password));
           emit(PasswordCreationSuccess());
+          emit(PasswordCreationFillingForm());
         } else {
           emit(PasswordCreationFailure(error: 'unknown'));
         }

@@ -1,6 +1,7 @@
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/password_creation_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/views/name_input_view.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/password_creation_cta.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/password_creation_form.dart';
 import 'package:fish_mate/injection_manager.dart';
@@ -24,7 +25,9 @@ class PasswordCreationView extends StatelessWidget {
         appBar: AppBar(),
         body: BlocListener<PasswordCreationBloc, PasswordCreationState>(
           listener: (context, state) {
-            if (state is PasswordCreationSuccess) {}
+            if (state is PasswordCreationSuccess) {
+              Navigator.of(context).pushNamed(NameInputView.routeName);
+            }
           },
           child: BlocBuilder<PasswordCreationBloc, PasswordCreationState>(
             builder: (context, state) {

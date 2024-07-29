@@ -1,7 +1,9 @@
 import 'package:bloc/bloc.dart';
 import 'package:fish_mate/core/cubits/user_cubit.dart';
 import 'package:fish_mate/core/entities/user_request.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/birth_date_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/email_signup_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/name_input_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/password_creation_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
@@ -38,6 +40,10 @@ class FishMateObserver extends BlocObserver {
       _userCubit.updateUserRequest(_currentUserRequest.deleteField(dialCode: true, phone: true));
     } else if (bloc is PasswordCreationBloc) {
       _userCubit.updateUserRequest(_currentUserRequest.deleteField(password: true));
+    } else if (bloc is NameInputBloc) {
+      _userCubit.updateUserRequest(_currentUserRequest.deleteField(firstName: true, lastName: true));
+    } else if (bloc is BirthDateBloc) {
+      _userCubit.updateUserRequest(_currentUserRequest.deleteField(birthdate: true));
     }
 
     super.onClose(bloc);

@@ -147,3 +147,30 @@ password_creation:
     unequal_password: 'The passwords are different'
     unknown: 'An error has occured'
   cta: 'Next'
+
+name_input:
+  title: 'What is your name ?'
+  first_name_placeholder: 'First name'
+  last_name_placeholder: 'Last name'
+  error: 
+    mandatory: 'This field is mandatory'
+    unknown: 'An error has occured'
+  cta: 'Next'
+
+birth_date:
+  title: 'What is your birth date ?'
+  first_name_placeholder: 'First name'
+  last_name_placeholder: 'Last name'
+  error: 
+    mandatory: 'This field is mandatory'
+    unknown: 'An error has occured'
+  cta: 'Next'
+
+date_picker:
+  cancel: 'Cancel'
+  ok: 'OK'
+  help_text: 'Select a date'
+  field_label: 'Enter a date'
+  error:
+    invalid: 'Invalid date'
+    format: 'Invalid format'
