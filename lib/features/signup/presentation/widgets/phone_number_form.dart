@@ -1,0 +1,43 @@
+import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:fish_mate/core/widgets/phone_input.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class PhoneNumberForm extends StatelessWidget {
+  const PhoneNumberForm({
+    required this.state,
+    required this.formKey,
+    required this.phoneController,
+    super.key,
+  });
+
+  final GlobalKey<FormState> formKey;
+  final TextEditingController phoneController;
+  final PhoneNumberState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final errorKey = state is PhoneNumberFailure ? (state as PhoneNumberFailure).error : null;
+    final errorMessage = errorKey != null ? 'phone_number.error.$errorKey'.tr(context) : null;
+
+    return Form(
+      key: formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          PhoneInput(
+            controller: phoneController,
+            labelText: 'phone_number.phone_placeholder'.tr(context),
+            errorMessage: errorMessage,
+            initialCountryCode: (state as PhoneNumberFillingForm).countryCode,
+            mandatoryFieldErrorMessage: 'phone_number.error.required_field'.tr(context),
+            onCountryChanged: (dialCode, countryCode) => BlocProvider.of<PhoneNumberBloc>(context).add(
+              CountryCodeChanged(dialCode, countryCode),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

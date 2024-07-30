@@ -1,21 +1,27 @@
 import 'package:dartz/dartz.dart';
 import 'package:fish_mate/core/error/failures.dart';
+import 'package:fish_mate/features/login/data/data_sources/login_local_data_source.dart';
 import 'package:fish_mate/features/login/data/data_sources/login_remote_data_source.dart';
-import 'package:fish_mate/features/login/data/models/email_login_response_model.dart';
 import 'package:fish_mate/features/login/data/models/reset_password_confirmation_response_model.dart';
 import 'package:fish_mate/features/login/data/models/reset_password_response_model.dart';
 import 'package:fish_mate/features/login/domain/repositories/login_repository.dart';
 
 class LoginRepositoryImpl implements LoginRepository {
   final LoginRemoteDataSource remoteDataSource;
+  final LoginLocalDataSource localDataSource;
 
-  LoginRepositoryImpl({required this.remoteDataSource});
+  LoginRepositoryImpl({
+    required this.remoteDataSource,
+    required this.localDataSource,
+  });
 
   @override
-  Future<Either<Failure, EmailLoginResponseModel>> requestEmailLogin(String email, String password) async {
+  Future<Either<Failure, Null>> requestEmailLogin(String email, String password) async {
     try {
-      final result = await remoteDataSource.requestEmailLogin(email, password);
-      return Right(result);
+      final token = await remoteDataSource.requestEmailLogin(email, password);
+      await localDataSource.updateToken(token);
+
+      return Right(null);
     } on Exception catch (_) {
       return Left(ServerFailure());
     }

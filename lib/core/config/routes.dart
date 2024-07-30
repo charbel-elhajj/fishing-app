@@ -7,6 +7,17 @@ import 'package:fish_mate/features/login/presentation/views/reset_password_confi
 import 'package:fish_mate/features/login/presentation/views/reset_password_sent_view.dart';
 import 'package:fish_mate/features/login/presentation/views/reset_password_validation_view.dart';
 import 'package:fish_mate/features/login/presentation/views/reset_password_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/birth_date_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/email_confirmation_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/email_signup_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/gender_selection_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/level_selection_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/name_input_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/password_creation_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/phone_confirmation_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/phone_number_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/signup_method_selection_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/signup_submission_view.dart';
 import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
 
 final routes = {
@@ -20,4 +31,15 @@ final routes = {
   ResetPasswordSentView.routeName: (context) => const ResetPasswordSentView(),
   ResetPasswordConfirmationView.routeName: (context) => ResetPasswordConfirmationView(),
   ResetPasswordValidationView.routeName: (context) => ResetPasswordValidationView(),
+  SignupMethodSelectionView.routeName: (context) => SignupMethodSelectionView(),
+  EmailSignupView.routeName: (context) => EmailSignupView(),
+  PhoneNumberView.routeName: (context) => PhoneNumberView(),
+  EmailConfirmationView.routeName: (context) => EmailConfirmationView(),
+  PhoneConfirmationView.routeName: (context) => PhoneConfirmationView(),
+  PasswordCreationView.routeName: (context) => PasswordCreationView(),
+  NameInputView.routeName: (context) => NameInputView(),
+  BirthDateView.routeName: (context) => BirthDateView(),
+  GenderSelectionView.routeName: (context) => GenderSelectionView(),
+  LevelSelectionView.routeName: (context) => LevelSelectionView(),
+  SignupSubmissionView.routeName: (context) => SignupSubmissionView(),
 };

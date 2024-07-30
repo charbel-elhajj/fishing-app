@@ -25,7 +25,7 @@ connection:
 
 login_method_selection:
   title: 'How would you like to sign in ?'
-  signup_question: 'Not a member yer ?'
+  signup_question: 'Not a member yet ?'
   by_email: 'Sign in with your email'
   with_google: 'Sign in with Google'
   with_facebook: 'Sign in with Facebook'
@@ -81,3 +81,124 @@ reset_password_validation:
   dialog:
     text: 'Your password was successfully updated.'
     cta: 'Continue!'
+
+signup_method_selection:
+  title: 'How would you like to sign up ?'
+  login_question: 'Already a member ?'
+  by_email: 'Sign up with your email'
+  with_google: 'Sign up with Google'
+  with_facebook: 'Sign up with Facebook'
+  login_link: 'Log in'
+  i_have_read_and_accept: "I have read and agreed to "
+  conditions_of_use: "the terms of service"
+  personal_data_processing: "the privacy policy"
+
+email_signup:
+  title: 'What is your email ?'
+  email_placeholder: 'Email'
+  news_letter_text: 'I would like to recieve information about offers and Fishmate gifts.'
+  disclaimer_text: 'As a subscriber, I can unsubscribe at any moment by contacting Fishmate or by clicking on the link in the newsletter email.'
+  error: 
+    validator: 'Incorrect format'
+    already_exists: 'This account already exists'
+    unknown: 'An error has occured'
+  cta: 'Next'
+
+phone_number:
+  title: 'What is your phone number ?'
+  phone_placeholder: 'Phone number'
+  error: 
+    already_exists: 'This account already exists'
+    unknown: 'An error has occured'
+    required_field: 'Phone number must be provided'
+  cta: 'Next'
+
+phone_input:
+  search_text: 'Country'
+  invalid_number: 'Invalid number'
+
+email_confirmation:
+  title: 'Enter the code sent to you by email.'
+  code_placeholder: '6 digits code'
+  body_text: 'We have sent an email to the following email: {email}'
+  error: 
+    validator: 'Enter 6 digits'
+    server: 'An error has occured'
+    incorrect: 'Incorrect code'
+  cta: 'Next'
+
+phone_confirmation:
+  title: 'Enter the code sent to you by sms.'
+  code_placeholder: '6 digits code'
+  body_text: 'We have sent an sms to the following number: {phone}'
+  error: 
+    validator: 'Enter 6 digits'
+    server: 'An error has occured'
+    incorrect: 'Incorrect code'
+  cta: 'Next'
+
+password_creation:
+  title: 'Pick a password.'
+  body_text: 'It must have 8 characters with at least 1 letter, 1 digit and 1 special character'
+  password_placeholder: 'Password'
+  password_confirmation_placeholder: 'Reenter your password'
+  error: 
+    validator: 'Incorrect format'
+    unequal_password: 'The passwords are different'
+    unknown: 'An error has occured'
+  cta: 'Next'
+
+name_input:
+  title: 'What is your name ?'
+  first_name_placeholder: 'First name'
+  last_name_placeholder: 'Last name'
+  error: 
+    mandatory: 'This field is mandatory'
+    unknown: 'An error has occured'
+  cta: 'Next'
+
+birth_date:
+  title: 'What is your birth date ?'
+  first_name_placeholder: 'First name'
+  last_name_placeholder: 'Last name'
+  error: 
+    mandatory: 'This field is mandatory'
+    unknown: 'An error has occured'
+  cta: 'Next'
+
+date_picker:
+  cancel: 'Cancel'
+  ok: 'OK'
+  help_text: 'Select a date'
+  field_label: 'Enter a date'
+  error:
+    invalid: 'Invalid date'
+    format: 'Invalid format'
+
+gender_selection:
+  title: 'What is your gender ?'
+
+gender:
+  male: 'Male'
+  female: 'Female'
+  none: 'I would rather not say'
+
+level_selection:
+  title: 'What is your overall fishing level ?'
+
+level:
+  beginner: 'Beginner'
+  intermediate: 'Intermediate'
+  advanced: 'Advanced'
+  professional: 'Professional'
+
+signup_submission: 
+  title: 'Help us protect you from scams'
+  body:
+    text_1: 'Protect yourself from malicious drivers with these rules:'
+    text_2: '- Never click on links sent by drivers to transfer money. They may redirect to fraudulent sites that look like Fishmate.'
+    text_3: '- Pay for your ride only through our app and nowhere else.'
+  cta: 'Understood!'
+  error_dialog:
+    message: 'An error has occured during signup. Please try again later.'
+    ok: 'OK'

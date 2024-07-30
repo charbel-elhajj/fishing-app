@@ -1,5 +1,6 @@
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/features/login/presentation/views/login_method_selection_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/signup_method_selection_view.dart';
 import 'package:flutter/material.dart';
 
 class ConnectionCta extends StatelessWidget {
@@ -14,7 +15,7 @@ class ConnectionCta extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton(
-              onPressed: () {},
+              onPressed: () => Navigator.of(context).pushNamed(SignupMethodSelectionView.routeName),
               child: Text('connection.signup_cta'.tr(context)),
             ),
           ),

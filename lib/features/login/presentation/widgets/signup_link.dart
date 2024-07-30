@@ -1,6 +1,7 @@
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/core/widgets/hyper_link.dart';
+import 'package:fish_mate/features/signup/presentation/views/signup_method_selection_view.dart';
 import 'package:flutter/material.dart';
 
 class SignupLink extends StatelessWidget {
@@ -17,6 +18,7 @@ class SignupLink extends StatelessWidget {
         ),
         HyperLink(
           'login_method_selection.signup_link'.tr(context),
+          callback: () => Navigator.of(context).pushReplacementNamed(SignupMethodSelectionView.routeName),
         ),
       ],
     );

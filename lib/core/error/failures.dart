@@ -15,3 +15,5 @@ class CountryDetectionFailure extends Failure {}
 class LocalDBFailure extends Failure {}
 
 class LocalCommmunicationFailure extends Failure {}
+
+class IncompleteSignupFormFailure extends Failure {}
