@@ -1,6 +1,7 @@
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/level_selection_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/views/signup_submission_view.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/level_selector.dart';
 import 'package:fish_mate/injection_manager.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,9 @@ class LevelSelectionView extends StatelessWidget {
         appBar: AppBar(),
         body: BlocListener<LevelSelectionBloc, LevelSelectionState>(
           listener: (context, state) {
-            if (state is LevelSelectionSuccess) {}
+            if (state is LevelSelectionSuccess) {
+              Navigator.of(context).pushNamed(SignupSubmissionView.routeName);
+            }
           },
           child: BlocBuilder<LevelSelectionBloc, LevelSelectionState>(
             builder: (context, state) {

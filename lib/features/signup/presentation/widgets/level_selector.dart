@@ -1,6 +1,6 @@
 import 'package:enum_to_string/enum_to_string.dart';
-import 'package:fish_mate/core/entities/user_request.dart';
 import 'package:fish_mate/core/style/colors.dart';
+import 'package:fish_mate/core/utils/enums.dart';
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';

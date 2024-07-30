@@ -4,19 +4,13 @@ import 'package:fish_mate/core/usecases/usecase.dart';
 import 'package:fish_mate/features/login/domain/entities/email_login_request.dart';
 import 'package:fish_mate/features/login/domain/repositories/login_repository.dart';
 
-class RequestEmailLogin extends UseCase<bool, EmailLoginRequest> {
+class RequestEmailLogin extends UseCase<Null, EmailLoginRequest> {
   RequestEmailLogin({required this.repository});
 
   final LoginRepository repository;
 
   @override
-  Future<Either<Failure, bool>> call(EmailLoginRequest params) async {
-    final result = await repository.requestEmailLogin(params.email, params.password);
-
-    if (result.isLeft()) {
-      return Left((result as Left).value);
-    } else {
-      return const Right(true);
-    }
+  Future<Either<Failure, Null>> call(EmailLoginRequest params) {
+    return repository.requestEmailLogin(params.email, params.password);
   }
 }

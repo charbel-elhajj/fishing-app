@@ -17,6 +17,7 @@ import 'package:fish_mate/features/signup/presentation/views/password_creation_v
 import 'package:fish_mate/features/signup/presentation/views/phone_confirmation_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/phone_number_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/signup_method_selection_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/signup_submission_view.dart';
 import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
 
 final routes = {
@@ -40,4 +41,5 @@ final routes = {
   BirthDateView.routeName: (context) => BirthDateView(),
   GenderSelectionView.routeName: (context) => GenderSelectionView(),
   LevelSelectionView.routeName: (context) => LevelSelectionView(),
+  SignupSubmissionView.routeName: (context) => SignupSubmissionView(),
 };

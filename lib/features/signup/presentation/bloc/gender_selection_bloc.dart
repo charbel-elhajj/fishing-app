@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fish_mate/core/cubits/user_cubit.dart';
-import 'package:fish_mate/core/entities/user_request.dart';
+import 'package:fish_mate/core/utils/enums.dart';
 
 part 'gender_selection_event.dart';
 part 'gender_selection_state.dart';

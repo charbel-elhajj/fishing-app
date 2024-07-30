@@ -187,7 +187,18 @@ level_selection:
   title: 'What is your overall fishing level ?'
 
 level:
-  beginner: Beginner
-  intermediate: Intermediate
-  advanced: Advanced
-  professional: Professional
+  beginner: 'Beginner'
+  intermediate: 'Intermediate'
+  advanced: 'Advanced'
+  professional: 'Professional'
+
+signup_submission: 
+  title: 'Help us protect you from scams'
+  body:
+    text_1: 'Protect yourself from malicious drivers with these rules:'
+    text_2: '- Never click on links sent by drivers to transfer money. They may redirect to fraudulent sites that look like Fishmate.'
+    text_3: '- Pay for your ride only through our app and nowhere else.'
+  cta: 'Understood!'
+  error_dialog:
+    message: 'An error has occured during signup. Please try again later.'
+    ok: 'OK'

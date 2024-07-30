@@ -1,3 +1,4 @@
+import 'package:fish_mate/core/models/user_request_model.dart';
 import 'package:fish_mate/core/services/http_client_service.dart';
 
 abstract class SignupRemoteDataSource {
@@ -7,6 +8,8 @@ abstract class SignupRemoteDataSource {
   Future<bool> sendEmailConfirmation(String email, String code);
 
   Future<bool> sendPhoneConfirmation(String phone, String code);
+
+  Future<String> requestSignup(UserRequestModel request);
 }
 
 class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
@@ -48,5 +51,16 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
     }
 
     return false;
+  }
+
+  @override
+  Future<String> requestSignup(UserRequestModel request) async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (request.firstName == 'Charbel') {
+      return 'token';
+    }
+
+    throw Exception();
   }
 }
