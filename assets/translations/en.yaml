@@ -174,3 +174,20 @@ date_picker:
   error:
     invalid: 'Invalid date'
     format: 'Invalid format'
+
+gender_selection:
+  title: 'What is your gender ?'
+
+gender:
+  male: 'Male'
+  female: 'Female'
+  none: 'I would rather not say'
+
+level_selection:
+  title: 'What is your overall fishing level ?'
+
+level:
+  beginner: Beginner
+  intermediate: Intermediate
+  advanced: Advanced
+  professional: Professional

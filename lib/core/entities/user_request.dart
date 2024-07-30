@@ -90,8 +90,24 @@ class UserRequest extends Equatable {
         this.gender,
         this.level,
       ];
+
+  @override
+  String toString() {
+    return {
+      'email': email,
+      'hasSubscribedToNewsLetter': hasSubscribedToNewsLetter,
+      'phone': phone,
+      'dialCode': dialCode,
+      'password': password,
+      'firstName': firstName,
+      'lastName': lastName,
+      'birthdate': birthdate,
+      'gender': gender,
+      'level': level,
+    }.toString();
+  }
 }
 
-enum Genders { male, female, none }
+enum Genders { female, male, none }
 
 enum Levels { beginner, intermediate, advanced, professional }

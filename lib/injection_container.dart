@@ -23,6 +23,8 @@ import 'package:fish_mate/features/signup/domain/usecases/send_phone_confirmatio
 import 'package:fish_mate/features/signup/presentation/bloc/birth_date_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/email_confirmation_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/email_signup_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/gender_selection_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/bloc/level_selection_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/name_input_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/password_creation_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
@@ -57,6 +59,8 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => PasswordCreationBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => NameInputBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => BirthDateBloc(userCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => GenderSelectionBloc(userCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => LevelSelectionBloc(userCubit: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));

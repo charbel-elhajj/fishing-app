@@ -10,6 +10,8 @@ import 'package:fish_mate/features/login/presentation/views/reset_password_view.
 import 'package:fish_mate/features/signup/presentation/views/birth_date_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/email_confirmation_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/email_signup_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/gender_selection_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/level_selection_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/name_input_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/password_creation_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/phone_confirmation_view.dart';
@@ -36,4 +38,6 @@ final routes = {
   PasswordCreationView.routeName: (context) => PasswordCreationView(),
   NameInputView.routeName: (context) => NameInputView(),
   BirthDateView.routeName: (context) => BirthDateView(),
+  GenderSelectionView.routeName: (context) => GenderSelectionView(),
+  LevelSelectionView.routeName: (context) => LevelSelectionView(),
 };

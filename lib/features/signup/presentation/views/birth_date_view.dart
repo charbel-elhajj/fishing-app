@@ -1,6 +1,7 @@
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/birth_date_bloc.dart';
+import 'package:fish_mate/features/signup/presentation/views/gender_selection_view.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/birth_date_cta.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/birth_date_form.dart';
 import 'package:fish_mate/injection_manager.dart';
@@ -20,7 +21,9 @@ class BirthDateView extends StatelessWidget {
         appBar: AppBar(),
         body: BlocListener<BirthDateBloc, BirthDateState>(
           listener: (context, state) {
-            if (state is BirthDateSuccess) {}
+            if (state is BirthDateSuccess) {
+              Navigator.of(context).pushNamed(GenderSelectionView.routeName);
+            }
           },
           child: BlocBuilder<BirthDateBloc, BirthDateState>(
             builder: (context, state) {
