@@ -1,3 +1,4 @@
+import 'package:fish_mate/core/cubits/settings_cubit.dart';
 import 'package:fish_mate/core/cubits/user_cubit.dart';
 import 'package:fish_mate/core/services/coutry_detection_service.dart';
 import 'package:fish_mate/core/services/http_client_service.dart';
@@ -44,6 +45,8 @@ Future<void> init() async {
 
   // Cubit
   GetIt.I.registerLazySingleton(UserCubit.new);
+  GetIt.I.registerLazySingleton(SettingsCubit.new);
+
   // Bloc
   GetIt.I.registerFactory(() => EmailLoginBloc(requestEmailLogin: GetIt.I()));
   GetIt.I.registerFactory(() => ResetPasswordBloc(requestResetPassword: GetIt.I()));

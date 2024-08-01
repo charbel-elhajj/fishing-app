@@ -1,0 +1,190 @@
+country_selection:
+  title: "Sélectionnez votre pays"
+  submit: "CHOISIR"
+  FR: "France"
+  IT: "Italie"
+  BE: "Belgique"
+
+connection:
+  title: "Partagez des sorties de pêche"
+  login_cta: "Connexion"
+  signup_cta: "Inscription"
+
+login_method_selection:
+  title: "Comment souhaitez-vous vous connecter ?"
+  signup_question: "Pas encore membre ?"
+  by_email: "Continuer avec une adresse email"
+  with_google: "Continuer avec Google"
+  with_facebook: "Continuer avec Facebook"
+  signup_link: "Inscription"
+
+email_login:
+  title: "Connectez-vous"
+  email_placeholder: "Email"
+  password_placeholder: "Mot de passe"
+  error: 
+    validator: "Format erroné"
+    authentication: "Email ou mot de passe erroné"
+    password: "Veuillez saisir votre mot de passe"
+  cta: "Connexion"
+  forgot_password: "Mot de passe oublié ?"
+
+reset_password:
+  title: "Saisissez l'Email que vous avez utilisé lors de votre inscription. Nous vous enverrons un lien pour modifier votre mot de passe."
+  email_placeholder: "Email"
+  error: 
+    validator: "Format erroné"
+    server: "Une erreur est survenue"
+    unknown: "Une erreur est survenue"
+  cta: "Envoyer"
+
+reset_password_sent:
+  title: "Nous vous avons envoyé un lien de vérification par email. Veuillez consulter votre boîte de réception."
+  cta: "J'ai compris"
+
+reset_password_confirmation:
+  title: "Veuillez saisir le code envoyé par Email."
+  code_placeholder: "Code à 6 chiffres"
+  body_text: "Nous avons envoyé un code à l’adresse: {email}"
+  count_down_text: "Code envoyé. Veuillez attendre {seconds} secondes avant d'en demander un nouveau si besoin."
+  already_sent_text: "Le code a déjà été envoyé"
+  resend_problem_text: "A problem occured while resending the code"
+  resend_link: "Renvoyer le code"
+  error: 
+    validator: "Saisissez un code à 6 chiffres"
+    server: "Une erreur est survenue"
+    incorrect: "Le code est incorrect"
+  cta: "Envoyer"
+
+reset_password_validation:
+  title: "Veuillez saisir un nouveau mot de passe."
+  body_text: "Il doit comporter au moins 8 caractères dont 1 lettre, 1 chiffre et 1 caractère spécial"
+  password_placeholder: "Nouveau Mot de Passe"
+  password_confirmation_placeholder: "Confirmer le Mot de Passe"
+  error: 
+    validator: "Format éronné"
+    unequal_password: "Les entrées sont différentes"
+    unknown: "Une erreur est survenue"
+  cta: "Réinitialiser le Mot de Passe"
+  dialog:
+    text: "Votre mot de passe a été mis à jour avec succès."
+    cta: "Continuer"
+
+signup_method_selection:
+  title: "Comment souhaitez-vous vous inscrire ?"
+  login_question: "Déjà membre ?"
+  by_email: "Continuer avec une adresse email"
+  with_google: "Continuer avec Google"
+  with_facebook: "Continuer avec Facebook"
+  login_link: "Connexion"
+  i_have_read_and_accept: "J'ai lu et accépté "
+  conditions_of_use: "les conditions générales d'utilisation"
+  personal_data_processing: "les politiques de confidentialité"
+
+email_signup:
+  title: "Quel est votre email ?"
+  email_placeholder: "Email"
+  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Fishmate."
+  disclaimer_text: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Fishmate ou en cliquant sur le lien dans la newsletter."
+  error: 
+    validator: "Format éronné"
+    already_exists: "Ce compte existe déjà"
+    unknown: "Une erreur est survenue"
+  cta: "Suivant"
+
+phone_number:
+  title: "Renseignez votre numéro de téléphone"
+  phone_placeholder: "Numéro de téléphone"
+  error: 
+    already_exists: "Ce numéro de téléphone est déjà utilisé"
+    unknown: "Une erreur est survenue"
+    required_field: "Ce champ est obligatoire"
+  cta: "Suivant"
+
+phone_input:
+  search_text: "Pays"
+  invalid_number: "Numéro invalide"
+
+email_confirmation:
+  title: "Veuillez saisir le code envoyé par Email."
+  code_placeholder: "Code à 6 chiffres"
+  body_text: "Nous avons envoyé un code à l’adresse: {email}"
+  error: 
+    validator: "Saisissez un code à 6 chiffres"
+    server: "Une erreur est survenue"
+    incorrect: "Le code est incorrect"
+  cta: "Suivant"
+
+phone_confirmation:
+  title: "Veuillez saisir le code envoyé par SMS."
+  code_placeholder: "Code à 6 chiffres"
+  body_text: "Nous avons envoyé un code au numéro: {phone}"
+  error: 
+    validator: "Saisissez un code à 6 chiffres"
+    server: "Une erreur est survenue"
+    incorrect: "Le code est incorrect"
+  cta: "Suivant"
+
+password_creation:
+  title: "Choisissez votre mot de passe."
+  body_text: "Il doit comporter au moins 8 caractères dont 1 lettre, 1 chiffre et 1 caractère spécial"
+  password_placeholder: "Nouveau Mot de Passe"
+  password_confirmation_placeholder: "Confirmer le Mot de Passe"
+  error: 
+    validator: "Format éronné"
+    unequal_password: "Les entrées sont différentes"
+    unknown: "Une erreur est survenue"
+  cta: "Suivant"
+
+name_input:
+  title: "Comment vous appelez-vous ?"
+  first_name_placeholder: "Prénom"
+  last_name_placeholder: "Nom"
+  error: 
+    mandatory: "Ce champ est obligatoire"
+    unknown: "Une erreur est survenue"
+  cta: "Suivant"
+
+birth_date:
+  title: "What is your birth date ?"
+  error: 
+    mandatory: "Ce champ est obligatoire"
+    unknown: "Une erreur est survenue"
+  cta: "Suivant"
+
+date_picker:
+  cancel: "Annuler"
+  ok: "OK"
+  help_text: "Choisir une date"
+  field_label: "Saisissez une date"
+  error:
+    invalid: "Date invalide"
+    format: "Format invalide"
+
+gender_selection:
+  title: "Comment doit on vous appeler ?"
+
+gender:
+  male: "Monsieur"
+  female: "Madame"
+  none: "Je préfère ne pas le dire"
+
+level_selection:
+  title: "Quelle est votre niveau en pêche en général ?"
+
+level:
+  beginner: "Débutant(e)"
+  intermediate: "Amateur"
+  advanced: "Confirmé(e)"
+  professional: "Je sui un professionnel"
+
+signup_submission: 
+  title: "Aidez-nous à vous protéger contre les arnaques"
+  body:
+    text_1: "Protégez-vous des conducteurs malveillants avec ces règles :"
+    text_2: "- Ne cliquez jamais sur des liens envoyés par des conducteurs pour transférer de l'argent. Ils peuvent rediriger vers des sites frauduleux qui ressemblent à Fishmate."
+    text_3: "- Payez votre sortie uniquement via notre application et nulle part ailleurs."
+  cta: "C'est compris!"
+  error_dialog:
+    message: "Une erreur est survenue au cours de l'inscription. Veuillez réessayer utltérieurement."
+    ok: "OK"

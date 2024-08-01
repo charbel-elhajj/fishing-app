@@ -1,6 +1,11 @@
+import 'dart:io';
+
 import 'package:fish_mate/core/config/routes.dart';
+import 'package:fish_mate/core/cubits/settings.dart';
+import 'package:fish_mate/core/cubits/settings_cubit.dart';
 import 'package:fish_mate/core/cubits/user_cubit.dart';
 import 'package:fish_mate/core/style/theme.dart';
+import 'package:fish_mate/core/utils/constants.dart';
 import 'package:fish_mate/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,26 +24,44 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<UserCubit>(create: (BuildContext context) => getIt<UserCubit>()),
+        BlocProvider<UserCubit>(
+          create: (BuildContext context) => getIt<UserCubit>(),
+        ),
+        BlocProvider<SettingsCubit>(
+          create: (BuildContext context) => getIt<SettingsCubit>()..updateSettings(_retrieveDefaultSettings()),
+        ),
       ],
-      child: MaterialApp(
-        title: 'Fish Mate',
-        debugShowCheckedModeBanner: false,
-        theme: theme,
-        locale: const Locale('en'),
-        localizationsDelegates: _retrieveLocalizationDelegates(context),
-        supportedLocales: const [Locale('en')],
-        home: home ?? const SplashView(),
-        routes: routes,
+      child: BlocBuilder<SettingsCubit, Settings>(
+        builder: (context, state) {
+          final locale = state.locale;
+
+          return MaterialApp(
+            title: 'Fish Mate',
+            debugShowCheckedModeBanner: false,
+            theme: theme,
+            locale: locale,
+            localizationsDelegates: _retrieveLocalizationDelegates(context, locale),
+            supportedLocales: supportedLocales,
+            home: home ?? const SplashView(),
+            routes: routes,
+          );
+        },
       ),
     );
   }
 
-  List<LocalizationsDelegate> _retrieveLocalizationDelegates(BuildContext context) {
+  Settings _retrieveDefaultSettings() {
+    final languageLocale = Platform.localeName.split('_').first;
+    print('current language $languageLocale');
+
+    return Settings(language: languageLocale, country: defaultCountryCode);
+  }
+
+  List<LocalizationsDelegate> _retrieveLocalizationDelegates(BuildContext context, Locale locale) {
     final customLocalizationDelegate = FlutterI18nDelegate(
       translationLoader: FileTranslationLoader(
         basePath: 'assets/translations',
-        forcedLocale: const Locale('en'),
+        forcedLocale: locale,
       ),
     );
 
