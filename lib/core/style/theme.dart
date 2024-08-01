@@ -57,7 +57,7 @@ final theme = ThemeData(
       style: ButtonStyle(
         overlayColor: MaterialStateProperty.all(primaryHoverColor),
         shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-        textStyle: MaterialStateProperty.all(bodyStyle),
+        textStyle: MaterialStateProperty.all(bodyStyle.copyWith(fontWeight: FontWeight.bold)),
         foregroundColor: MaterialStateProperty.all(inversePrimaryColor),
         backgroundColor: MaterialStateProperty.all(primaryColor),
         padding: MaterialStateProperty.all(const EdgeInsets.all(16.0)),
