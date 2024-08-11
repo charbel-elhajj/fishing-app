@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:fish_mate/core/utils/extensions.dart';
 
@@ -9,37 +10,77 @@ class BottomNavigationBarContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PersistentTabView(tabs: [
-      PersistentTabConfig(
-        screen: const Placeholder(),
-        item: _generateItemConfig(
-          context: context,
-          icon: const Icon(Icons.home),
-          title: 'transactions.title'.tr(context),
+    return PersistentTabView(
+      tabs: [
+        PersistentTabConfig(
+          screen: const Placeholder(),
+          item: _generateItemConfig(
+            context: context,
+            icon: const Icon(Icons.search),
+            title: 'bottom_nav_bar.search'.tr(context),
+          ),
         ),
-      ),
-      PersistentTabConfig(
-        screen: const Placeholder(),
-        item: _generateItemConfig(
-          context: context,
-          icon: const Icon(Icons.account_box_outlined),
-          title: 'classifiers.title'.tr(context),
+        PersistentTabConfig(
+          screen: const Placeholder(),
+          item: _generateItemConfig(
+            context: context,
+            icon: const Icon(Icons.add_circle_outline),
+            title: 'bottom_nav_bar.publish'.tr(context),
+          ),
         ),
-      ),
-      PersistentTabConfig(
-        screen: const Placeholder(),
-        item: _generateItemConfig(
-          context: context,
-          icon: const Icon(Icons.settings),
-          title: 'settings.title'.tr(context),
+        PersistentTabConfig(
+          screen: const Placeholder(),
+          item: _generateLogoItemConfig(
+            context: context,
+            title: 'bottom_nav_bar.stories'.tr(context),
+          ),
         ),
-      ),
-    ], navBarBuilder: (navBarConfig) => Style1BottomNavBar(navBarConfig: navBarConfig));
+        PersistentTabConfig(
+          screen: const Placeholder(),
+          item: _generateItemConfig(
+            context: context,
+            icon: const Icon(Icons.chat_bubble_outline_outlined),
+            title: 'bottom_nav_bar.chat'.tr(context),
+          ),
+        ),
+        PersistentTabConfig(
+          screen: const Placeholder(),
+          item: _generateItemConfig(
+            context: context,
+            icon: const Icon(Icons.person),
+            title: 'bottom_nav_bar.profile'.tr(context),
+          ),
+        ),
+      ],
+      navBarBuilder: (navBarConfig) => Style1BottomNavBar(navBarConfig: navBarConfig),
+    );
   }
 
   ItemConfig _generateItemConfig({required BuildContext context, required String title, required Icon icon}) {
     return ItemConfig(
       icon: icon,
+      title: title,
+      activeForegroundColor: Theme.of(context).primaryColor,
+      inactiveForegroundColor: Theme.of(context).disabledColor,
+    );
+  }
+
+  Widget _generateLogo({required BuildContext context, required bool isActive}) {
+    return SvgPicture.asset(
+      'assets/images/svg/logo.svg',
+      height: 24,
+      theme: SvgTheme(currentColor: isActive ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+      colorFilter: ColorFilter.mode(
+        isActive ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+        BlendMode.srcIn,
+      ),
+    );
+  }
+
+  ItemConfig _generateLogoItemConfig({required BuildContext context, required String title}) {
+    return ItemConfig(
+      icon: _generateLogo(context: context, isActive: true),
+      inactiveIcon: _generateLogo(context: context, isActive: false),
       title: title,
       activeForegroundColor: Theme.of(context).primaryColor,
       inactiveForegroundColor: Theme.of(context).disabledColor,

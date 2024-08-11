@@ -188,3 +188,10 @@ signup_submission:
   error_dialog:
     message: 'An error has occured during signup. Please try again later.'
     ok: 'OK'
+
+bottom_nav_bar:
+  search: "Search"
+  publish: "Publish"
+  stories: "Your stories"
+  chat: "Messages"
+  profile: "Profile"
