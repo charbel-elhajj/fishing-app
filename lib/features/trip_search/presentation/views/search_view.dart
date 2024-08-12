@@ -1,0 +1,70 @@
+import 'package:fish_mate/core/style/colors.dart';
+import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:fish_mate/core/widgets/custom_text.dart';
+import 'package:fish_mate/features/trip_search/presentation/widgets/search_input.dart';
+import 'package:flutter/material.dart';
+
+class SearchView extends StatelessWidget {
+  const SearchView({super.key});
+
+  static const routeName = '/main/search';
+
+  @override
+  Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final bottomPadding = screenHeight / 3;
+
+    return Scaffold(
+      body: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: bottomPadding,
+            child: Image.asset(
+              'assets/images/png/search-image.png',
+              fit: BoxFit.contain,
+            ),
+          ),
+          Positioned(
+            bottom: bottomPadding,
+            left: 0,
+            right: 0,
+            child: Container(
+              height: screenHeight * 0.4,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    transparentColor,
+                    Theme.of(context).colorScheme.inversePrimary.withOpacity(0.1),
+                    Theme.of(context).colorScheme.inversePrimary.withOpacity(0.1),
+                    Theme.of(context).colorScheme.inversePrimary,
+                    Theme.of(context).colorScheme.inversePrimary,
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 32,
+            right: 32,
+            top: 60,
+            child: CustomText(
+              'search.title'.tr(context),
+              type: TextType.h1,
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Positioned(
+            top: screenHeight * 0.4,
+            left: 0,
+            right: 0,
+            child: SearchInput(),
+          ),
+        ],
+      ),
+    );
+  }
+}

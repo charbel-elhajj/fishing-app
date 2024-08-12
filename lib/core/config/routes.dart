@@ -19,6 +19,7 @@ import 'package:fish_mate/features/signup/presentation/views/phone_number_view.d
 import 'package:fish_mate/features/signup/presentation/views/signup_method_selection_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/signup_submission_view.dart';
 import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
+import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
 
 final routes = {
   SplashView.routeName: (context) => const SplashView(),
@@ -42,4 +43,5 @@ final routes = {
   GenderSelectionView.routeName: (context) => GenderSelectionView(),
   LevelSelectionView.routeName: (context) => LevelSelectionView(),
   SignupSubmissionView.routeName: (context) => SignupSubmissionView(),
+  SearchView.routeName: (context) => SearchView(),
 };
