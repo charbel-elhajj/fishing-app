@@ -197,9 +197,19 @@ bottom_nav_bar:
   profile: "Profil"
 
 search:
-  title: "Share a fishing trip"
-  location: "Saisissez une localisation"
+  title: "Partagez une sortie de pêche"
+  location: "Choose a location"
   date: "Date"
-  people: "Le nombre de personnes"
-  children: "Nombre d'enfants"
+  people: "The number of persons"
+  children: "The number of children"
   cta: "Rechercher"
+  dialog:
+    people_title: "Nombre de places que vous souhaitez reserver"
+    people_cta: "Soumettre"
+    children_title: "Combien d'enfants souhaitez-vous inscrire ?"
+    children_cta: "Soumettre"
+
+location_search:
+  title: "Saisissez un lieux précis"
+  previously_search: "Il a déjà été recherché"
+  error: "Aucun résultat"

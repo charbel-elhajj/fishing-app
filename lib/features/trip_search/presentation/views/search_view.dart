@@ -1,8 +1,11 @@
 import 'package:fish_mate/core/style/colors.dart';
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
+import 'package:fish_mate/features/trip_search/presentation/bloc/search_bloc.dart';
 import 'package:fish_mate/features/trip_search/presentation/widgets/search_input.dart';
+import 'package:fish_mate/injection_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SearchView extends StatelessWidget {
   const SearchView({super.key});
@@ -14,56 +17,59 @@ class SearchView extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
     final bottomPadding = screenHeight / 3;
 
-    return Scaffold(
-      body: Stack(
-        children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: bottomPadding,
-            child: Image.asset(
-              'assets/images/png/search-image.png',
-              fit: BoxFit.contain,
+    return BlocProvider(
+      create: (context) => getIt<SearchBloc>(),
+      child: Scaffold(
+        body: Stack(
+          children: [
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: bottomPadding,
+              child: Image.asset(
+                'assets/images/png/search-image.png',
+                fit: BoxFit.contain,
+              ),
             ),
-          ),
-          Positioned(
-            bottom: bottomPadding,
-            left: 0,
-            right: 0,
-            child: Container(
-              height: screenHeight * 0.4,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    transparentColor,
-                    Theme.of(context).colorScheme.inversePrimary.withOpacity(0.1),
-                    Theme.of(context).colorScheme.inversePrimary.withOpacity(0.1),
-                    Theme.of(context).colorScheme.inversePrimary,
-                    Theme.of(context).colorScheme.inversePrimary,
-                  ],
+            Positioned(
+              bottom: bottomPadding,
+              left: 0,
+              right: 0,
+              child: Container(
+                height: screenHeight * 0.4,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      transparentColor,
+                      Theme.of(context).colorScheme.inversePrimary.withOpacity(0.1),
+                      Theme.of(context).colorScheme.inversePrimary.withOpacity(0.1),
+                      Theme.of(context).colorScheme.inversePrimary,
+                      Theme.of(context).colorScheme.inversePrimary,
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            left: 32,
-            right: 32,
-            top: 60,
-            child: CustomText(
-              'search.title'.tr(context),
-              type: TextType.h1,
-              textAlign: TextAlign.center,
+            Positioned(
+              left: 32,
+              right: 32,
+              top: 60,
+              child: CustomText(
+                'search.title'.tr(context),
+                type: TextType.h1,
+                textAlign: TextAlign.center,
+              ),
             ),
-          ),
-          Positioned(
-            top: screenHeight * 0.4,
-            left: 0,
-            right: 0,
-            child: SearchInput(),
-          ),
-        ],
+            Positioned(
+              top: screenHeight * 0.4,
+              left: 0,
+              right: 0,
+              child: SearchInput(),
+            ),
+          ],
+        ),
       ),
     );
   }

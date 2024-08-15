@@ -3,6 +3,7 @@ import 'package:fish_mate/core/style/text_style.dart';
 import 'package:flutter/material.dart';
 
 final theme = ThemeData(
+    useMaterial3: true,
     iconButtonTheme: IconButtonThemeData(
       style: ButtonStyle(iconColor: MaterialStateProperty.all(primaryColor)),
     ),

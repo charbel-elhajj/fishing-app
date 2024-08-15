@@ -1,5 +1,5 @@
 import 'package:fish_mate/core/entities/supported_date_format.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:fish_mate/core/utils/show_custom_date_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -32,28 +32,22 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
   }
 
   void _pickDate() async {
-    DateTime? picked = await showDatePicker(
+    await showCustomDatePicker(
       context: context,
+      locale: _locale.countryCode == null ? Locale('en', 'GB') : _locale,
       initialDate: _selectedDate ?? widget.maxDate ?? DateTime.now(),
       firstDate: widget.minDate ?? DateTime(1900),
       lastDate: widget.maxDate ?? DateTime(2100),
       initialEntryMode: DatePickerEntryMode.input,
-      locale: _locale.countryCode == null ? Locale('en', 'GB') : _locale,
-      cancelText: 'date_picker.cancel'.tr(context),
-      confirmText: 'date_picker.ok'.tr(context),
       fieldHintText: _dateFormat.hintText,
-      helpText: 'date_picker.help_text'.tr(context),
-      fieldLabelText: 'date_picker.field_label'.tr(context),
-      errorFormatText: 'date_picker.error.format'.tr(context),
-      errorInvalidText: 'date_picker.error.invalid'.tr(context),
+      onSelected: (picked) {
+        setState(() {
+          _selectedDate = picked;
+          _controller.text = DateFormat(_dateFormat.format).format(picked);
+        });
+        widget.onDateSelected(picked);
+      },
     );
-    if (picked != null) {
-      setState(() {
-        _selectedDate = picked;
-        _controller.text = DateFormat(_dateFormat.format).format(picked);
-      });
-      widget.onDateSelected(picked);
-    }
   }
 
   void _clearDate() {
