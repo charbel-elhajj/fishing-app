@@ -34,6 +34,22 @@ class SearchFillingForm extends SearchState {
     );
   }
 
+  TripSearchRequest get request => TripSearchRequest(
+        people: people,
+        children: children,
+        date: date,
+        location: location,
+      );
+
   @override
   List<Object> get props => [people ?? -1, children ?? -1, date ?? -1, location ?? -1];
+}
+
+class SearchSubmitSuccess extends SearchFillingForm {
+  SearchSubmitSuccess({
+    super.people,
+    super.children,
+    super.date,
+    super.location,
+  });
 }

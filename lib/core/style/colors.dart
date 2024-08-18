@@ -16,3 +16,4 @@ const greyTextColor = Color(0xff858C95);
 const lightGreyColor = Color(0xffC1C3C7);
 const lightBackgroundGreyColor = Color(0xfff7f9f8);
 const transparentColor = Colors.transparent;
+const ratingColor = Color(0xFFFFC500);

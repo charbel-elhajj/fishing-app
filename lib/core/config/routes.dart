@@ -20,6 +20,7 @@ import 'package:fish_mate/features/signup/presentation/views/signup_method_selec
 import 'package:fish_mate/features/signup/presentation/views/signup_submission_view.dart';
 import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/loaction_search_view.dart';
+import 'package:fish_mate/features/trip_search/presentation/views/search_result_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
 
 final routes = {
@@ -46,4 +47,5 @@ final routes = {
   SignupSubmissionView.routeName: (context) => SignupSubmissionView(),
   SearchView.routeName: (context) => SearchView(),
   LocationSearchView.routeName: (context) => LocationSearchView(),
+  SearchResultView.routeName: (context) => SearchResultView(),
 };

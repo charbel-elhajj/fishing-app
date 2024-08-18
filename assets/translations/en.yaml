@@ -213,3 +213,21 @@ location_search:
   title: "Insert a precise location"
   previously_search: "Previously searched"
   error: "Nothing found"
+
+search_result:
+  start_time: "Start"
+  end_time: "End"
+  filter: "Filter"
+  passenger: "{value} passager(s)"
+  details:
+    places: "{value} Seat(s) available"
+    accepts_children: "Children accepted"
+    doesnt_accept_children: "Children not accepted"
+    equipment: "Borrow equipment (+{value})"
+
+
+level_tag:
+  beginner: 'Beginner'
+  intermediate: 'Intermediate'
+  advanced: 'Advanced'
+  professional: 'Professional'

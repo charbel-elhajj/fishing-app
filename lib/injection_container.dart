@@ -41,8 +41,10 @@ import 'package:fish_mate/features/trip_search/data/repositories/trip_search_rep
 import 'package:fish_mate/features/trip_search/domain/repositories/trip_search_repository.dart';
 import 'package:fish_mate/features/trip_search/domain/usecases/fetch_previous_search.dart';
 import 'package:fish_mate/features/trip_search/domain/usecases/search_location.dart';
+import 'package:fish_mate/features/trip_search/domain/usecases/search_trip.dart';
 import 'package:fish_mate/features/trip_search/presentation/bloc/location_search_bloc.dart';
 import 'package:fish_mate/features/trip_search/presentation/bloc/search_bloc.dart';
+import 'package:fish_mate/features/trip_search/presentation/bloc/search_result_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
 import 'package:fish_mate/features/spalsh/presentation/bloc/splash_bloc.dart';
@@ -78,6 +80,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => LevelSelectionBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => SignupSubmissionBloc(userCubit: GetIt.I(), requestSignup: GetIt.I()));
   GetIt.I.registerFactory(() => SearchBloc(settingsCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => SearchResultBloc(searchTrip: GetIt.I()));
   GetIt.I.registerFactory(() => LocationSearchBloc(fetchPreviousSearch: GetIt.I(), searchLocation: GetIt.I()));
 
   // Use cases
@@ -93,6 +96,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => RequestSignup(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchPreviousSearch(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SearchLocation(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SearchTrip(repository: GetIt.I()));
 
   // Repository
   GetIt.I.registerLazySingleton<LoginRepository>(

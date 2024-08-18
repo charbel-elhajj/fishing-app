@@ -1,6 +1,7 @@
 import 'package:fish_mate/core/style/colors.dart';
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/utils/show_custom_date_picker.dart';
+import 'package:fish_mate/core/widgets/custom_divider.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/core/widgets/number_selector_dialog.dart';
 import 'package:fish_mate/features/trip_search/domain/entities/location.dart';
@@ -8,14 +9,13 @@ import 'package:fish_mate/features/trip_search/presentation/bloc/search_bloc.dar
 import 'package:fish_mate/features/trip_search/presentation/views/loaction_search_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 
 class SearchInput extends StatelessWidget {
   const SearchInput({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final divider = Divider(color: greyTextColor);
+    final divider = const CustomDivider();
     final primaryColor = Theme.of(context).colorScheme.primary;
 
     return BlocBuilder<SearchBloc, SearchState>(
@@ -24,8 +24,8 @@ class SearchInput extends StatelessWidget {
           final locale = BlocProvider.of<SearchBloc>(context).locale;
           final peopleText = state.people?.toString() ?? 'search.people'.tr(context);
           final childrenText = state.children?.toString() ?? 'search.children'.tr(context);
-          final dateText = _formatDateTime(state.date, locale) ?? 'search.date'.tr(context);
-          final locationText = state.location?.description ?? 'search.date'.tr(context);
+          final dateText = state.date?.toHumanReadable(locale) ?? 'search.date'.tr(context);
+          final locationText = state.location?.description ?? 'search.location'.tr(context);
 
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 44.0),
@@ -117,7 +117,7 @@ class SearchInput extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton(
-                      onPressed: () {},
+                      onPressed: () => BlocProvider.of<SearchBloc>(context).add(SearchSubmitted()),
                       child: Text('search.cta'.tr(context)),
                       style: ButtonStyle(
                         shape: MaterialStateProperty.all(
@@ -136,16 +136,5 @@ class SearchInput extends StatelessWidget {
         return Container();
       },
     );
-  }
-
-  String? _formatDateTime(DateTime? date, Locale locale) {
-    if (date == null) {
-      return null;
-    }
-
-    final dateFormat = DateFormat.yMMMMEEEEd(locale.toString());
-    final formattedDate = dateFormat.format(date);
-
-    return formattedDate;
   }
 }

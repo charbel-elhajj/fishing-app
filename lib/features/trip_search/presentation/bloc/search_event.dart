@@ -30,3 +30,5 @@ class LocationSelected extends SearchEvent {
 
   LocationSelected(this.value);
 }
+
+class SearchSubmitted extends SearchEvent {}
