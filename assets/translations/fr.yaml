@@ -176,7 +176,7 @@ level:
   beginner: "Débutant(e)"
   intermediate: "Amateur"
   advanced: "Confirmé(e)"
-  professional: "Je sui un professionnel"
+  professional: "Je suis un professionnel"
 
 signup_submission: 
   title: "Aidez-nous à vous protéger contre les arnaques"
@@ -195,3 +195,38 @@ bottom_nav_bar:
   stories: "Your stories"
   chat: "Messages"
   profile: "Profil"
+
+search:
+  title: "Partagez une sortie de pêche"
+  location: "Choose a location"
+  date: "Date"
+  people: "The number of persons"
+  children: "The number of children"
+  cta: "Rechercher"
+  dialog:
+    people_title: "Nombre de places que vous souhaitez reserver"
+    people_cta: "Soumettre"
+    children_title: "Combien d'enfants souhaitez-vous inscrire ?"
+    children_cta: "Soumettre"
+
+location_search:
+  title: "Saisissez un lieux précis"
+  previously_search: "Il a déjà été recherché"
+  error: "Aucun résultat"
+
+search_result:
+  start_time: "Départ"
+  end_time: "Retour estimé"
+  filter: "Filtrer"
+  passenger: "{value} passager(s)"
+  details:
+    places: "{value} Place(s) disponible(s)"
+    accepts_children: "J'accepte les enfants"
+    doesnt_accept_children: "Pas d'enfants"
+    equipment: "Location de materiel (+{value})"
+
+level_tag:
+  beginner: 'Débutant'
+  intermediate: 'Amateur'
+  advanced: 'Confirmé'
+  professional: 'Professionnel'

@@ -6,6 +6,7 @@ class CustomText extends StatelessWidget {
     this.type = TextType.body,
     this.copyWith,
     this.textAlign,
+    this.isMultiline = true,
     super.key,
   });
 
@@ -13,6 +14,7 @@ class CustomText extends StatelessWidget {
   final TextType type;
   final TextStyle? copyWith;
   final TextAlign? textAlign;
+  final bool isMultiline;
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +25,8 @@ class CustomText extends StatelessWidget {
       data,
       style: style?.merge(copyWith),
       textAlign: textAlign,
+      maxLines: isMultiline ? null : 1,
+      overflow: isMultiline ? null : TextOverflow.ellipsis,
     );
   }
 

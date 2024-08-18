@@ -1,3 +1,4 @@
+import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -13,7 +14,7 @@ class BottomNavigationBarContainer extends StatelessWidget {
     return PersistentTabView(
       tabs: [
         PersistentTabConfig(
-          screen: const Placeholder(),
+          screen: SearchView(),
           item: _generateItemConfig(
             context: context,
             icon: const Icon(Icons.search),

@@ -195,3 +195,39 @@ bottom_nav_bar:
   stories: "Your stories"
   chat: "Messages"
   profile: "Profile"
+
+search:
+  title: "Share a fishing trip"
+  location: "Saisissez une localisation"
+  date: "Date"
+  people: "Le nombre de personnes"
+  children: "Nombre d'enfants"
+  cta: "Search"
+  dialog:
+    people_title: "Number of places you want to book"
+    people_cta: "Submit"
+    children_title: "How many children you want to register ?"
+    children_cta: "Submit"
+
+location_search:
+  title: "Insert a precise location"
+  previously_search: "Previously searched"
+  error: "Nothing found"
+
+search_result:
+  start_time: "Start"
+  end_time: "End"
+  filter: "Filter"
+  passenger: "{value} passager(s)"
+  details:
+    places: "{value} Seat(s) available"
+    accepts_children: "Children accepted"
+    doesnt_accept_children: "Children not accepted"
+    equipment: "Borrow equipment (+{value})"
+
+
+level_tag:
+  beginner: 'Beginner'
+  intermediate: 'Intermediate'
+  advanced: 'Advanced'
+  professional: 'Professional'

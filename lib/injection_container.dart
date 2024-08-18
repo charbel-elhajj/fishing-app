@@ -36,6 +36,15 @@ import 'package:fish_mate/features/signup/presentation/bloc/phone_confirmation_b
 import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_submission_bloc.dart';
+import 'package:fish_mate/features/trip_search/data/data_sources/trip_search_remote_data_source.dart';
+import 'package:fish_mate/features/trip_search/data/repositories/trip_search_repository_impl.dart';
+import 'package:fish_mate/features/trip_search/domain/repositories/trip_search_repository.dart';
+import 'package:fish_mate/features/trip_search/domain/usecases/fetch_previous_search.dart';
+import 'package:fish_mate/features/trip_search/domain/usecases/search_location.dart';
+import 'package:fish_mate/features/trip_search/domain/usecases/search_trip.dart';
+import 'package:fish_mate/features/trip_search/presentation/bloc/location_search_bloc.dart';
+import 'package:fish_mate/features/trip_search/presentation/bloc/search_bloc.dart';
+import 'package:fish_mate/features/trip_search/presentation/bloc/search_result_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
 import 'package:fish_mate/features/spalsh/presentation/bloc/splash_bloc.dart';
@@ -70,6 +79,9 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => GenderSelectionBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => LevelSelectionBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => SignupSubmissionBloc(userCubit: GetIt.I(), requestSignup: GetIt.I()));
+  GetIt.I.registerFactory(() => SearchBloc(settingsCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => SearchResultBloc(searchTrip: GetIt.I()));
+  GetIt.I.registerFactory(() => LocationSearchBloc(fetchPreviousSearch: GetIt.I(), searchLocation: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
@@ -82,8 +94,11 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SendEmailConfirmation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendPhoneConfirmation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RequestSignup(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => FetchPreviousSearch(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SearchLocation(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SearchTrip(repository: GetIt.I()));
 
-  // Repository (Generic Contract)
+  // Repository
   GetIt.I.registerLazySingleton<LoginRepository>(
     () => LoginRepositoryImpl(
       remoteDataSource: GetIt.I(),
@@ -94,6 +109,11 @@ Future<void> init() async {
     () => SignupRepositoryImpl(
       remoteDataSource: GetIt.I(),
       localDataSource: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerLazySingleton<TripSearchRepository>(
+    () => TripSearchRepositoryImpl(
+      remoteDataSource: GetIt.I(),
     ),
   );
 
@@ -109,6 +129,9 @@ Future<void> init() async {
   );
   GetIt.I.registerLazySingleton<SignupLocalDataSource>(
     () => SignupLocalDataSourceImpl(service: GetIt.I()),
+  );
+  GetIt.I.registerLazySingleton<TripSearchRemoteDataSource>(
+    () => TripSearchRemoteDataSourceImpl(client: GetIt.I()),
   );
 
   //! Core
