@@ -2,6 +2,7 @@ import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/error_container.dart';
 import 'package:fish_mate/core/widgets/loader.dart';
 import 'package:fish_mate/features/profile/presentation/bloc/profile_menu_bloc.dart';
+import 'package:fish_mate/features/profile/presentation/widgets/account_menu.dart';
 import 'package:fish_mate/features/profile/presentation/widgets/personal_information_menu.dart';
 import 'package:fish_mate/injection_manager.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class ProfileMenuView extends StatelessWidget {
                   child: TabBarView(
                     children: <Widget>[
                       PersonalInformationMenu(profile: state.profile),
-                      Placeholder(),
+                      AccountMenu(profile: state.profile),
                     ],
                   ),
                 ),

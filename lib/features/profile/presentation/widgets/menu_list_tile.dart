@@ -8,6 +8,7 @@ class MenuListTile extends StatelessWidget {
     required this.callback,
     this.actionIconType,
     this.hasArrow = true,
+    this.isDanger = false,
     super.key,
   });
 
@@ -15,6 +16,7 @@ class MenuListTile extends StatelessWidget {
   final ActionIconType? actionIconType;
   final String text;
   final bool hasArrow;
+  final bool isDanger;
 
   @override
   Widget build(BuildContext context) {
@@ -23,12 +25,12 @@ class MenuListTile extends StatelessWidget {
       leading: icon,
       title: CustomText(
         text,
-        copyWith: TextStyle(color: primaryColor, fontWeight: FontWeight.bold),
+        copyWith: TextStyle(color: color, fontWeight: FontWeight.bold),
       ),
       trailing: hasArrow
           ? Icon(
               Icons.arrow_forward_ios,
-              color: primaryColor,
+              color: color,
             )
           : null,
       onTap: callback,
@@ -37,9 +39,11 @@ class MenuListTile extends StatelessWidget {
 
   Widget? get icon => switch (actionIconType) {
         null => null,
-        ActionIconType.add => Icon(Icons.add_circle_outline, color: primaryColor),
-        ActionIconType.edit => Icon(Icons.edit, color: primaryColor),
+        ActionIconType.add => Icon(Icons.add_circle_outline, color: color),
+        ActionIconType.edit => Icon(Icons.edit, color: color),
       };
+
+  Color get color => isDanger ? errorColor : primaryColor;
 }
 
 enum ActionIconType { add, edit }

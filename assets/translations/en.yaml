@@ -255,3 +255,15 @@ profile:
     add_boat: 'Add boat'
   account: 
     title: 'Account'
+    reviews: 'Reviews'
+    notifications: 'Notifications, emails and SMS'
+    password: 'Password'
+    address: 'Address'
+    payment_methods: 'Payment Methods'
+    payments_and_refunds: 'Payments and refunds'
+    help: 'Help'
+    conditions_of_use: "Terms of service"
+    personal_data_processing: "Privacy policy"
+    licences: 'Licences'
+    logout: 'Log out'
+    close_account: 'Close account'
