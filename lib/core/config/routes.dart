@@ -7,6 +7,7 @@ import 'package:fish_mate/features/login/presentation/views/reset_password_confi
 import 'package:fish_mate/features/login/presentation/views/reset_password_sent_view.dart';
 import 'package:fish_mate/features/login/presentation/views/reset_password_validation_view.dart';
 import 'package:fish_mate/features/login/presentation/views/reset_password_view.dart';
+import 'package:fish_mate/features/profile/presentation/views/profile_menu_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/birth_date_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/email_confirmation_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/email_signup_view.dart';
@@ -50,4 +51,5 @@ final routes = {
   LocationSearchView.routeName: (context) => LocationSearchView(),
   SearchResultView.routeName: (context) => SearchResultView(),
   UserTripsView.routeName: (context) => UserTripsView(),
+  ProfileMenuView.routeName: (context) => ProfileMenuView(),
 };

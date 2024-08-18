@@ -8,7 +8,7 @@ part 'fisher_model.g.dart';
 class FisherModel extends Fisher {
   FisherModel({
     required super.firstName,
-    required super.LastName,
+    required super.lastName,
     required super.level,
     required super.rating,
     required super.isVerified,

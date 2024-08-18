@@ -1,0 +1,40 @@
+import 'package:fish_mate/core/services/http_client_service.dart';
+import 'package:fish_mate/core/utils/enums.dart';
+import 'package:fish_mate/features/profile/domain/entities/profile.dart';
+
+abstract class ProfileRemoteDataSource {
+  Future<Profile> fetchProfile();
+}
+
+class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
+  final HttpClientService client;
+
+  ProfileRemoteDataSourceImpl({required this.client});
+
+  @override
+  Future<Profile> fetchProfile() async {
+    await Future.delayed(const Duration(seconds: 1));
+
+    return Profile(
+      firstName: 'Lorem',
+      lastName: 'IPSUM',
+      level: Levels.intermediate,
+      rating: 2.4568,
+      isVerified: true,
+      completedTrips: 10,
+      canceledTrips: 1,
+      memberSince: DateTime(2024),
+      verifiedId: true,
+      verifiedEmail: true,
+      verifiedphone: false,
+      description:
+          'Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.',
+      totalPublishedTrips: 11,
+      imageUrl: 'https://t3.ftcdn.net/jpg/02/99/04/20/360_F_299042079_vGBD7wIlSeNl7vOevWHiL93G4koMM967.jpg',
+      birthDate: DateTime(2000),
+      boats: [],
+      email: 'charbel@gmail.com',
+      phone: '+3312345678',
+    );
+  }
+}

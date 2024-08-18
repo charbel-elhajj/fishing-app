@@ -11,13 +11,17 @@ class LevelTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 6.0, vertical: 2.0),
-      decoration: BoxDecoration(color: _backgroundColor, borderRadius: BorderRadius.circular(12.0)),
-      child: CustomText(
-        'level_tag.$_translationKey'.tr(context),
-        copyWith: TextStyle(color: _foregroundColor, fontSize: 12.0),
-      ),
+    return Wrap(
+      children: [
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 6.0, vertical: 2.0),
+          decoration: BoxDecoration(color: _backgroundColor, borderRadius: BorderRadius.circular(12.0)),
+          child: CustomText(
+            'level_tag.$_translationKey'.tr(context),
+            copyWith: TextStyle(color: _foregroundColor, fontSize: 12.0),
+          ),
+        ),
+      ],
     );
   }
 

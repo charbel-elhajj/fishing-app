@@ -52,7 +52,7 @@ class TripSearchRemoteDataSourceImpl implements TripSearchRemoteDataSource {
     await Future.delayed(const Duration(seconds: 1));
     final mockFisher = FisherModel(
       firstName: 'Lorem',
-      LastName: 'IPSUM',
+      lastName: 'IPSUM',
       level: Levels.advanced,
       rating: 2.4568,
       isVerified: true,

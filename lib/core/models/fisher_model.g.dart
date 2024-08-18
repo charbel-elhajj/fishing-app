@@ -8,7 +8,7 @@ part of 'fisher_model.dart';
 
 FisherModel _$FisherModelFromJson(Map json) => FisherModel(
       firstName: json['firstName'] as String,
-      LastName: json['LastName'] as String,
+      lastName: json['lastName'] as String,
       level: $enumDecode(_$LevelsEnumMap, json['level']),
       rating: (json['rating'] as num?)?.toDouble(),
       isVerified: json['isVerified'] as bool,
@@ -25,7 +25,7 @@ FisherModel _$FisherModelFromJson(Map json) => FisherModel(
 
 Map<String, dynamic> _$FisherModelToJson(FisherModel instance) => <String, dynamic>{
       'firstName': instance.firstName,
-      'LastName': instance.LastName,
+      'lastName': instance.lastName,
       'level': _$LevelsEnumMap[instance.level]!,
       'rating': instance.rating,
       'isVerified': instance.isVerified,
