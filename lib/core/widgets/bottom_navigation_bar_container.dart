@@ -1,4 +1,5 @@
 import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
+import 'package:fish_mate/features/trips/presentation/views/user_trips_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -30,10 +31,10 @@ class BottomNavigationBarContainer extends StatelessWidget {
           ),
         ),
         PersistentTabConfig(
-          screen: const Placeholder(),
+          screen: UserTripsView(),
           item: _generateLogoItemConfig(
             context: context,
-            title: 'bottom_nav_bar.stories'.tr(context),
+            title: 'bottom_nav_bar.trips'.tr(context),
           ),
         ),
         PersistentTabConfig(

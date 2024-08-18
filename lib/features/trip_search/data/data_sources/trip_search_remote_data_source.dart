@@ -1,9 +1,9 @@
 import 'package:fish_mate/core/models/fisher_model.dart';
 import 'package:fish_mate/core/models/money_model.dart';
+import 'package:fish_mate/core/models/trip_model.dart';
 import 'package:fish_mate/core/services/http_client_service.dart';
 import 'package:fish_mate/core/utils/enums.dart';
 import 'package:fish_mate/features/trip_search/data/models/location_model.dart';
-import 'package:fish_mate/features/trip_search/data/models/trip_model.dart';
 import 'package:fish_mate/features/trip_search/domain/entities/location.dart';
 
 abstract class TripSearchRemoteDataSource {

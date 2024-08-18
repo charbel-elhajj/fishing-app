@@ -192,7 +192,7 @@ signup_submission:
 bottom_nav_bar:
   search: "Search"
   publish: "Publish"
-  stories: "Your stories"
+  trips: "Your trips"
   chat: "Messages"
   profile: "Profile"
 
@@ -225,9 +225,14 @@ search_result:
     doesnt_accept_children: "Children not accepted"
     equipment: "Borrow equipment (+{value})"
 
-
 level_tag:
   beginner: 'Beginner'
   intermediate: 'Intermediate'
   advanced: 'Advanced'
   professional: 'Professional'
+
+user_trips: 
+  loading_error: 'An error occured while loading your trips. Please try again later.'
+  no_trips:
+    title: 'Your future trips are on this page.'
+    body_text: 'Share your trips as well as unforgettable memories.'
