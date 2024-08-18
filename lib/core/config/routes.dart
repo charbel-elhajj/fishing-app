@@ -22,6 +22,7 @@ import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/loaction_search_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/search_result_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
+import 'package:fish_mate/features/trips/presentation/views/user_trips_view.dart';
 
 final routes = {
   SplashView.routeName: (context) => const SplashView(),
@@ -48,4 +49,5 @@ final routes = {
   SearchView.routeName: (context) => SearchView(),
   LocationSearchView.routeName: (context) => LocationSearchView(),
   SearchResultView.routeName: (context) => SearchResultView(),
+  UserTripsView.routeName: (context) => UserTripsView(),
 };

@@ -192,7 +192,7 @@ signup_submission:
 bottom_nav_bar:
   search: "Rechercher"
   publish: "Publier"
-  stories: "Your stories"
+  trips: "Vos Sorties"
   chat: "Messages"
   profile: "Profil"
 
@@ -230,3 +230,9 @@ level_tag:
   intermediate: 'Amateur'
   advanced: 'Confirmé'
   professional: 'Professionnel'
+
+user_trips: 
+  loading_error: 'Une erreur est survenue lors du chargement de vos sortie. Veuillez réessayer plus tard.'
+  no_trips:
+    title: "Vos sorties à venir apparaîtront ici."
+    body_text: "Partagez des sorties de pêches et passez des moments inoubliables."

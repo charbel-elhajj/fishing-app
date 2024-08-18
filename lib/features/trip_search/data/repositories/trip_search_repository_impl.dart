@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:fish_mate/core/error/failures.dart';
+import 'package:fish_mate/core/models/trip_model.dart';
 import 'package:fish_mate/features/trip_search/data/data_sources/trip_search_remote_data_source.dart';
 import 'package:fish_mate/features/trip_search/data/models/location_model.dart';
-import 'package:fish_mate/features/trip_search/data/models/trip_model.dart';
 import 'package:fish_mate/features/trip_search/domain/entities/location.dart';
 import 'package:fish_mate/features/trip_search/domain/repositories/trip_search_repository.dart';
 

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/features/trip_search/domain/entities/trip.dart';
+import 'package:fish_mate/core/entities/trip.dart';
 import 'package:fish_mate/features/trip_search/domain/entities/trip_search_request.dart';
 import 'package:fish_mate/features/trip_search/domain/usecases/search_trip.dart';
 
