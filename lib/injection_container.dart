@@ -3,6 +3,11 @@ import 'package:fish_mate/core/cubits/user_cubit.dart';
 import 'package:fish_mate/core/services/coutry_detection_service.dart';
 import 'package:fish_mate/core/services/http_client_service.dart';
 import 'package:fish_mate/core/services/local_storage_service.dart';
+import 'package:fish_mate/features/chat/data/data_sources/chat_remote_data_source.dart';
+import 'package:fish_mate/features/chat/data/repositories/chat_repository_impl.dart';
+import 'package:fish_mate/features/chat/domain/repositories/chat_repository.dart';
+import 'package:fish_mate/features/chat/domain/usecases/fetch_chats.dart';
+import 'package:fish_mate/features/chat/presentation/bloc/chat_main_bloc.dart';
 import 'package:fish_mate/features/country_selection/domain/usecases/detect_country.dart';
 import 'package:fish_mate/features/login/data/data_sources/login_local_data_source.dart';
 import 'package:fish_mate/features/login/data/data_sources/login_remote_data_source.dart';
@@ -94,6 +99,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => LocationSearchBloc(fetchPreviousSearch: GetIt.I(), searchLocation: GetIt.I()));
   GetIt.I.registerFactory(() => UserTripsBloc(fetchTrips: GetIt.I()));
   GetIt.I.registerFactory(() => ProfileMenuBloc(fetchProfile: GetIt.I()));
+  GetIt.I.registerFactory(() => ChatMainBloc(fetchChats: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
@@ -111,6 +117,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SearchTrip(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchTrips(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchProfile(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => FetchChats(repository: GetIt.I()));
 
   // Repository
   GetIt.I.registerLazySingleton<LoginRepository>(
@@ -140,6 +147,11 @@ Future<void> init() async {
       remoteDataSource: GetIt.I(),
     ),
   );
+  GetIt.I.registerLazySingleton<ChatRepository>(
+    () => ChatRepositoryImpl(
+      remoteDataSource: GetIt.I(),
+    ),
+  );
 
   // Data sources
   GetIt.I.registerLazySingleton<LoginRemoteDataSource>(
@@ -162,6 +174,9 @@ Future<void> init() async {
   );
   GetIt.I.registerLazySingleton<ProfileRemoteDataSource>(
     () => ProfileRemoteDataSourceImpl(client: GetIt.I()),
+  );
+  GetIt.I.registerLazySingleton<ChatRemoteDataSource>(
+    () => ChatRemoteDataSourceImpl(client: GetIt.I()),
   );
 
   //! Core

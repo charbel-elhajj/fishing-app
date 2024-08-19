@@ -282,3 +282,9 @@ verification_list_tile:
   email: 'Adresse e-mail'
   phone: 'Numéro de téléphone'
   id: 'Pièce d'identité'
+
+chat_main: 
+  empty:
+    title: 'Boîte de réception'
+    body: "Pas de messages pour le moment.\nRéservez ou publiez un trajet pour contacter d'autres membres. Si vous avez déjà un trajet de prévu, n'hésitez pas à contacter les personnes avec qui vous voyagez!"
+  loading_error: 'Une erreur est survenue lors du chargement de vos conversations. Veuillez réessayer plus tard.'
