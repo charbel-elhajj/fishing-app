@@ -1,4 +1,5 @@
 import 'package:fish_mate/core/widgets/bottom_navigation_bar_container.dart';
+import 'package:fish_mate/features/chat/presentation/views/chat_main_view.dart';
 import 'package:fish_mate/features/connection/presentation/views/connection_view.dart';
 import 'package:fish_mate/features/login/presentation/views/email_login_view.dart';
 import 'package:fish_mate/features/country_selection/presentation/views/country_selection_view.dart';
@@ -54,4 +55,5 @@ final routes = {
   UserTripsView.routeName: (context) => UserTripsView(),
   ProfileMenuView.routeName: (context) => ProfileMenuView(),
   ProfileDetailsView.routeName: (context) => ProfileDetailsView(),
+  ChatMainView.routeName: (context) => ChatMainView(),
 };

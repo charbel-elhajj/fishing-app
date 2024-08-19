@@ -282,3 +282,9 @@ verification_list_tile:
   email: 'Email adress'
   phone: 'Phone number'
   id: 'ID'
+
+chat_main: 
+  empty:
+    title: 'Inbox'
+    body: "No messages at the moment.\nBook or post a ride to contact other members. If you already have a trip planned, don't hesitate to contact the people you are traveling with!"
+  loading_error: 'An error has occured while loading your conversations. Please try again later.'

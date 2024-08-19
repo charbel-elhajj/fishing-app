@@ -1,3 +1,4 @@
+import 'package:fish_mate/features/chat/presentation/views/chat_main_view.dart';
 import 'package:fish_mate/features/profile/presentation/views/profile_menu_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
 import 'package:fish_mate/features/trips/presentation/views/user_trips_view.dart';
@@ -24,7 +25,7 @@ class BottomNavigationBarContainer extends StatelessWidget {
           ),
         ),
         PersistentTabConfig(
-          screen: const Placeholder(),
+          screen: Placeholder(),
           item: _generateItemConfig(
             context: context,
             icon: const Icon(Icons.add_circle_outline),
@@ -39,7 +40,7 @@ class BottomNavigationBarContainer extends StatelessWidget {
           ),
         ),
         PersistentTabConfig(
-          screen: const Placeholder(),
+          screen: const ChatMainView(),
           item: _generateItemConfig(
             context: context,
             icon: const Icon(Icons.chat_bubble_outline_outlined),
