@@ -267,3 +267,18 @@ loading_error: 'Une erreur est survenue lors du chargement de votre profil. Veui
     licences: "Licences"
     logout: "Déconnexion"
     close_account: "Fermer le compte"
+
+profile_details:
+  ratings_count: '{value} avis'
+  age: '{value} ans'
+  level: "Niveau d'expérience : "
+  profile_verification: "Vérification du profile de {name}"
+  descripton: 'Faites connaissance avec {name}'
+  member_since: 'Membre depuis {date}'
+  published_trips: '{value} trajets publiés'
+  report_profile: 'Signaler ce profil'
+
+verification_list_tile:
+  email: 'Adresse e-mail'
+  phone: 'Numéro de téléphone'
+  id: 'Pièce d'identité'

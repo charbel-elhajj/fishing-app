@@ -267,3 +267,18 @@ profile:
     licences: 'Licences'
     logout: 'Log out'
     close_account: 'Close account'
+
+profile_details:
+  ratings_count: '{value} reviews'
+  age: '{value} years old'
+  level: 'Level: '
+  profile_verification: "{name} 's profile verification"
+  descripton: 'Get to know {name}'
+  member_since: 'Member since {date}'
+  published_trips: '{value} published trip(s)'
+  report_profile: 'Report profile'
+
+verification_list_tile:
+  email: 'Email adress'
+  phone: 'Phone number'
+  id: 'ID'

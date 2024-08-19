@@ -13,7 +13,7 @@ class Profile {
     required this.memberSince,
     required this.verifiedId,
     required this.verifiedEmail,
-    required this.verifiedphone,
+    required this.verifiedPhone,
     required this.description,
     required this.imageUrl,
     required this.totalPublishedTrips,
@@ -33,7 +33,7 @@ class Profile {
   final DateTime memberSince;
   final bool verifiedId;
   final bool verifiedEmail;
-  final bool verifiedphone;
+  final bool verifiedPhone;
   final String description;
   final String imageUrl;
   final int totalPublishedTrips;

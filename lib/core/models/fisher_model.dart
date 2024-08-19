@@ -17,7 +17,7 @@ class FisherModel extends Fisher {
     required super.memberSince,
     required super.verifiedId,
     required super.verifiedEmail,
-    required super.verifiedphone,
+    required super.verifiedPhone,
     required super.description,
     required super.imageUrl,
     required super.totalPublishedTrips,

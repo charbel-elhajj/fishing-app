@@ -26,7 +26,7 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
       memberSince: DateTime(2024),
       verifiedId: true,
       verifiedEmail: true,
-      verifiedphone: false,
+      verifiedPhone: false,
       description:
           'Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.',
       totalPublishedTrips: 11,

@@ -1,6 +1,8 @@
 import 'package:fish_mate/core/style/colors.dart';
 import 'package:flutter/material.dart';
 
+import 'custom_text.dart';
+
 class Rating extends StatelessWidget {
   const Rating({required this.rating, super.key});
 
@@ -12,7 +14,7 @@ class Rating extends StatelessWidget {
       children: [
         ..._stars,
         SizedBox(width: 4.0),
-        Text('$_roundedRating/5', style: TextStyle(color: greyTextColor)),
+        CustomText('$_roundedRating/5', copyWith: TextStyle(color: greyTextColor, fontSize: 14.0)),
       ],
     );
   }

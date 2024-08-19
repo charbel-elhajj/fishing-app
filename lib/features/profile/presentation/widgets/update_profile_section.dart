@@ -3,6 +3,7 @@ import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
 import 'package:fish_mate/core/widgets/level_tag.dart';
 import 'package:fish_mate/features/profile/domain/entities/profile.dart';
+import 'package:fish_mate/features/profile/presentation/views/profile_details_view.dart';
 import 'package:fish_mate/features/profile/presentation/widgets/menu_list_tile.dart';
 import 'package:flutter/material.dart';
 
@@ -28,6 +29,7 @@ class UpdateProfileSection extends StatelessWidget {
             Icons.arrow_forward_ios,
             color: primaryColor,
           ),
+          onTap: () => Navigator.of(context).pushNamed(ProfileDetailsView.routeName, arguments: [profile]),
         ),
         MenuListTile(
           callback: () {},
