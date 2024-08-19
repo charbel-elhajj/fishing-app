@@ -236,3 +236,49 @@ user_trips:
   no_trips:
     title: 'Your future trips are on this page.'
     body_text: 'Share your trips as well as unforgettable memories.'
+
+profile:
+  loading_error: 'An error occured while loading your profile. Please try again later.'
+  personal_information:
+    title: 'About you'
+    update_profile_picture: 'Update profile picture'
+    update_personal_information: 'Update personal information'
+    verify_profile: 'Profile verification'
+    verify_id: 'Verify your ID'
+    confirm_email: 'Confirm your email'
+    confirm_phone: 'Confirm your phone number'
+    about_you: 'About you'
+    add_bio: 'Add bio'
+    update_bio: 'Update bio'
+    choose_preferences: 'Choose preferences'
+    boats: 'Boats'
+    add_boat: 'Add boat'
+  account: 
+    title: 'Account'
+    reviews: 'Reviews'
+    notifications: 'Notifications, emails and SMS'
+    password: 'Password'
+    address: 'Address'
+    payment_methods: 'Payment Methods'
+    payments_and_refunds: 'Payments and refunds'
+    help: 'Help'
+    conditions_of_use: "Terms of service"
+    personal_data_processing: "Privacy policy"
+    licences: 'Licences'
+    logout: 'Log out'
+    close_account: 'Close account'
+
+profile_details:
+  ratings_count: '{value} reviews'
+  age: '{value} years old'
+  level: 'Level: '
+  profile_verification: "{name} 's profile verification"
+  descripton: 'Get to know {name}'
+  member_since: 'Member since {date}'
+  published_trips: '{value} published trip(s)'
+  report_profile: 'Report profile'
+
+verification_list_tile:
+  email: 'Email adress'
+  phone: 'Phone number'
+  id: 'ID'

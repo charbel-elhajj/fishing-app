@@ -3,7 +3,7 @@ import 'package:fish_mate/core/utils/enums.dart';
 class Fisher {
   Fisher({
     required this.firstName,
-    required this.LastName,
+    required this.lastName,
     required this.level,
     required this.rating,
     required this.isVerified,
@@ -12,14 +12,14 @@ class Fisher {
     required this.memberSince,
     required this.verifiedId,
     required this.verifiedEmail,
-    required this.verifiedphone,
+    required this.verifiedPhone,
     required this.description,
     required this.imageUrl,
     required this.totalPublishedTrips,
   });
 
   final String firstName;
-  final String LastName;
+  final String lastName;
   final Levels level;
   final double? rating;
   final bool isVerified;
@@ -28,10 +28,10 @@ class Fisher {
   final DateTime memberSince;
   final bool verifiedId;
   final bool verifiedEmail;
-  final bool verifiedphone;
+  final bool verifiedPhone;
   final String description;
   final String imageUrl;
   final int totalPublishedTrips;
 
-  String get fullName => '$firstName $LastName';
+  String get fullName => '$firstName $lastName';
 }

@@ -16,6 +16,11 @@ import 'package:fish_mate/features/login/presentation/bloc/email_login_bloc.dart
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_bloc.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_confirmation_bloc.dart';
 import 'package:fish_mate/features/login/presentation/bloc/reset_password_validation_bloc.dart';
+import 'package:fish_mate/features/profile/data/data_sources/profile_remote_data_source.dart';
+import 'package:fish_mate/features/profile/data/repositories/profile_repository_impl.dart';
+import 'package:fish_mate/features/profile/domain/repositories/profile_repository.dart';
+import 'package:fish_mate/features/profile/domain/usecases/fetch_profile.dart';
+import 'package:fish_mate/features/profile/presentation/bloc/profile_menu_bloc.dart';
 import 'package:fish_mate/features/signup/data/data_sources/signup_local_data_source.dart';
 import 'package:fish_mate/features/signup/data/data_sources/signup_remote_data_source.dart';
 import 'package:fish_mate/features/signup/data/repositories/signup_repository_impl.dart';
@@ -88,6 +93,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => SearchResultBloc(searchTrip: GetIt.I()));
   GetIt.I.registerFactory(() => LocationSearchBloc(fetchPreviousSearch: GetIt.I(), searchLocation: GetIt.I()));
   GetIt.I.registerFactory(() => UserTripsBloc(fetchTrips: GetIt.I()));
+  GetIt.I.registerFactory(() => ProfileMenuBloc(fetchProfile: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
@@ -104,6 +110,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SearchLocation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SearchTrip(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchTrips(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => FetchProfile(repository: GetIt.I()));
 
   // Repository
   GetIt.I.registerLazySingleton<LoginRepository>(
@@ -128,6 +135,11 @@ Future<void> init() async {
       remoteDataSource: GetIt.I(),
     ),
   );
+  GetIt.I.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(
+      remoteDataSource: GetIt.I(),
+    ),
+  );
 
   // Data sources
   GetIt.I.registerLazySingleton<LoginRemoteDataSource>(
@@ -147,6 +159,9 @@ Future<void> init() async {
   );
   GetIt.I.registerLazySingleton<TripsRemoteDataSource>(
     () => TripsRemoteDataSourceImpl(client: GetIt.I()),
+  );
+  GetIt.I.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(client: GetIt.I()),
   );
 
   //! Core

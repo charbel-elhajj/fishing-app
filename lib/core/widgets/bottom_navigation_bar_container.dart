@@ -1,3 +1,4 @@
+import 'package:fish_mate/features/profile/presentation/views/profile_menu_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
 import 'package:fish_mate/features/trips/presentation/views/user_trips_view.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,7 @@ class BottomNavigationBarContainer extends StatelessWidget {
           ),
         ),
         PersistentTabConfig(
-          screen: const Placeholder(),
+          screen: const ProfileMenuView(),
           item: _generateItemConfig(
             context: context,
             icon: const Icon(Icons.person),

@@ -236,3 +236,49 @@ user_trips:
   no_trips:
     title: "Vos sorties à venir apparaîtront ici."
     body_text: "Partagez des sorties de pêches et passez des moments inoubliables."
+
+profile:
+loading_error: 'Une erreur est survenue lors du chargement de votre profil. Veuillez réessayer plus tard.'
+  personal_information:
+    title: "À propos de vous"
+    update_profile_picture: "Modifier la photo de profil"
+    update_personal_information: "Modifier les informations personnelles"
+    verify_profile: "Vérifier votre profil"
+    verify_id: "Vérifier une pièce d"identité"
+    confirm_email: "Confirmer votre adresse email "
+    confirm_phone: "Vérifier votre numéro de téléphone"
+    about_you: "À propos de vous"
+    add_bio: "Ajouter une minibio"
+    update_bio: "Mettre à jour la minibio"
+    choose_preferences: "Choisir mes préférences"
+    boats: "Bateaux"
+    add_boat: "Ajouter un bateau"
+  account: 
+    title: "Compte"
+    reviews: "Avis"
+    notifications: "Notifications, e-mails et SMS"
+    password: "Mot de passe"
+    address: "Adresse postale"
+    payment_methods: "Modes de paiement"
+    payments_and_refunds: "Paiements et remboursements"
+    help: "Aide"
+    conditions_of_use: "Conditions générales"
+    personal_data_processing: "Protection des données"
+    licences: "Licences"
+    logout: "Déconnexion"
+    close_account: "Fermer le compte"
+
+profile_details:
+  ratings_count: '{value} avis'
+  age: '{value} ans'
+  level: "Niveau d'expérience : "
+  profile_verification: "Vérification du profile de {name}"
+  descripton: 'Faites connaissance avec {name}'
+  member_since: 'Membre depuis {date}'
+  published_trips: '{value} trajets publiés'
+  report_profile: 'Signaler ce profil'
+
+verification_list_tile:
+  email: 'Adresse e-mail'
+  phone: 'Numéro de téléphone'
+  id: 'Pièce d'identité'

@@ -8,7 +8,7 @@ part of 'fisher_model.dart';
 
 FisherModel _$FisherModelFromJson(Map json) => FisherModel(
       firstName: json['firstName'] as String,
-      LastName: json['LastName'] as String,
+      lastName: json['lastName'] as String,
       level: $enumDecode(_$LevelsEnumMap, json['level']),
       rating: (json['rating'] as num?)?.toDouble(),
       isVerified: json['isVerified'] as bool,
@@ -17,7 +17,7 @@ FisherModel _$FisherModelFromJson(Map json) => FisherModel(
       memberSince: DateTime.parse(json['memberSince'] as String),
       verifiedId: json['verifiedId'] as bool,
       verifiedEmail: json['verifiedEmail'] as bool,
-      verifiedphone: json['verifiedphone'] as bool,
+      verifiedPhone: json['verifiedPhone'] as bool,
       description: json['description'] as String,
       imageUrl: json['imageUrl'] as String,
       totalPublishedTrips: (json['totalPublishedTrips'] as num).toInt(),
@@ -25,7 +25,7 @@ FisherModel _$FisherModelFromJson(Map json) => FisherModel(
 
 Map<String, dynamic> _$FisherModelToJson(FisherModel instance) => <String, dynamic>{
       'firstName': instance.firstName,
-      'LastName': instance.LastName,
+      'lastName': instance.lastName,
       'level': _$LevelsEnumMap[instance.level]!,
       'rating': instance.rating,
       'isVerified': instance.isVerified,
@@ -34,7 +34,7 @@ Map<String, dynamic> _$FisherModelToJson(FisherModel instance) => <String, dynam
       'memberSince': instance.memberSince.toIso8601String(),
       'verifiedId': instance.verifiedId,
       'verifiedEmail': instance.verifiedEmail,
-      'verifiedphone': instance.verifiedphone,
+      'verifiedPhone': instance.verifiedPhone,
       'description': instance.description,
       'imageUrl': instance.imageUrl,
       'totalPublishedTrips': instance.totalPublishedTrips,

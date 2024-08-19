@@ -12,10 +12,14 @@ final theme = ThemeData(
     highlightColor: Colors.transparent,
     appBarTheme: const AppBarTheme(
       iconTheme: IconThemeData(
-        color: Colors.black,
+        color: blackTextColor,
       ),
       centerTitle: true,
       shadowColor: Colors.transparent,
+    ),
+    tabBarTheme: TabBarTheme(
+      labelStyle: bodyStyle,
+      unselectedLabelStyle: bodyStyle,
     ),
     dialogBackgroundColor: backgroundColor,
     dialogTheme: DialogTheme(
