@@ -26,6 +26,9 @@ import 'package:fish_mate/features/profile/data/repositories/profile_repository_
 import 'package:fish_mate/features/profile/domain/repositories/profile_repository.dart';
 import 'package:fish_mate/features/profile/domain/usecases/fetch_profile.dart';
 import 'package:fish_mate/features/profile/presentation/bloc/profile_menu_bloc.dart';
+import 'package:fish_mate/features/publish/data/data_sources/publish_remote_data_source.dart';
+import 'package:fish_mate/features/publish/data/repositories/publish_repository_impl.dart';
+import 'package:fish_mate/features/publish/domain/repositories/publish_repository.dart';
 import 'package:fish_mate/features/signup/data/data_sources/signup_local_data_source.dart';
 import 'package:fish_mate/features/signup/data/data_sources/signup_remote_data_source.dart';
 import 'package:fish_mate/features/signup/data/repositories/signup_repository_impl.dart';
@@ -152,6 +155,11 @@ Future<void> init() async {
       remoteDataSource: GetIt.I(),
     ),
   );
+  GetIt.I.registerLazySingleton<PublishRepository>(
+    () => PublishRepositoryImpl(
+      remoteDataSource: GetIt.I(),
+    ),
+  );
 
   // Data sources
   GetIt.I.registerLazySingleton<LoginRemoteDataSource>(
@@ -177,6 +185,9 @@ Future<void> init() async {
   );
   GetIt.I.registerLazySingleton<ChatRemoteDataSource>(
     () => ChatRemoteDataSourceImpl(client: GetIt.I()),
+  );
+  GetIt.I.registerLazySingleton<PublishRemoteDataSource>(
+    () => PublishRemoteDataSourceImpl(client: GetIt.I()),
   );
 
   //! Core

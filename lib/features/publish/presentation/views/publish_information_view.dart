@@ -1,0 +1,56 @@
+import 'package:fish_mate/core/style/colors.dart';
+import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:fish_mate/core/widgets/custom_text.dart';
+import 'package:fish_mate/features/publish/presentation/widgets/safety_item_list_tile.dart';
+import 'package:flutter/material.dart';
+
+class PublishInformationView extends StatelessWidget {
+  const PublishInformationView({super.key});
+
+  static const routeName = '/main/publish/info';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 32.0),
+              color: secondaryColor,
+              child: CustomText(
+                'publish_info.title'.tr(context),
+                type: TextType.h1,
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.all(16.0),
+              child: CustomText(
+                'publish_info.subtitle'.tr(context),
+                type: TextType.h4,
+                copyWith: TextStyle(color: greyTextColor, fontWeight: FontWeight.bold),
+              ),
+            ),
+            ...SafetyItemType.values.map(
+              (type) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: SafetyItemsListTile(
+                  type: type,
+                ),
+              ),
+            ),
+            Expanded(child: Container()),
+            Container(
+              width: double.infinity,
+              child: OutlinedButton(
+                onPressed: () {},
+                child: Text('publish_info.cta'.tr(context)),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

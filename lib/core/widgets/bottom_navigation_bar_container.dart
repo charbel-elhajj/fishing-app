@@ -1,5 +1,6 @@
 import 'package:fish_mate/features/chat/presentation/views/chat_main_view.dart';
 import 'package:fish_mate/features/profile/presentation/views/profile_menu_view.dart';
+import 'package:fish_mate/features/publish/presentation/views/publish_information_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
 import 'package:fish_mate/features/trips/presentation/views/user_trips_view.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,7 @@ class BottomNavigationBarContainer extends StatelessWidget {
           ),
         ),
         PersistentTabConfig(
-          screen: Placeholder(),
+          screen: const PublishInformationView(),
           item: _generateItemConfig(
             context: context,
             icon: const Icon(Icons.add_circle_outline),
