@@ -288,3 +288,20 @@ chat_main:
     title: 'Inbox'
     body: "No messages at the moment.\nBook or post a ride to contact other members. If you already have a trip planned, don't hesitate to contact the people you are traveling with!"
   loading_error: 'An error has occured while loading your conversations. Please try again later.'
+
+publish_info:
+  title: "Add a new fishing trip"
+  subtitle: "To insure your safety during the trip, please includeyour safety equipments details, as:"
+  jacket:
+    title: "Life jackets: "
+    body: "Number of life jackets available for participants."
+  kit:
+    title: "First aid kit: "
+    body: "Make sure you have a complete first aid kit on board."
+  extinguisher:
+    title: "Fire extinguisher: "
+    body: "Check that the fire extinguisher is in good working order."
+  communication:
+    title: "Communication system: "
+    body: "a functional means of communication (radio or waterproof cell phone)."
+  cta: "Publish a trip"

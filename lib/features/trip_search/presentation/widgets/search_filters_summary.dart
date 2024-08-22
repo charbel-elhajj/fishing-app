@@ -26,7 +26,10 @@ class SearchFilterSummary extends StatelessWidget {
           side: BorderSide(color: greyColor, width: 1),
           borderRadius: BorderRadius.circular(8),
         ),
-        leading: Icon(Icons.arrow_back_ios, size: 16, color: greyColor),
+        leading: GestureDetector(
+          child: Icon(Icons.arrow_back_ios, size: 16, color: greyColor),
+          onTap: Navigator.of(context).pop,
+        ),
         title: CustomText(
           request.date?.toHumanReadable(locale) ?? DateTime.now().toHumanReadable(locale),
           copyWith: TextStyle(
