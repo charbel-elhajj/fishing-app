@@ -12,6 +12,15 @@ class PublishInformationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: Container(
+        padding: EdgeInsets.all(8.0),
+        width: double.infinity,
+        child: OutlinedButton(
+          onPressed: () {},
+          child: Text('publish_info.cta'.tr(context)),
+        ),
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -40,14 +49,6 @@ class PublishInformationView extends StatelessWidget {
                 ),
               ),
             ),
-            Expanded(child: Container()),
-            Container(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: () {},
-                child: Text('publish_info.cta'.tr(context)),
-              ),
-            )
           ],
         ),
       ),
