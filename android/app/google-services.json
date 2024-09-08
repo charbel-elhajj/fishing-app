@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "390984546084",
+    "project_id": "clickandfish-43982",
+    "storage_bucket": "clickandfish-43982.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:390984546084:android:aef41f62a44bcf096925b1",
+        "android_client_info": {
+          "package_name": "com.clickandfish.clickandfish"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhgvlPUTAJzTm8rPaeAhfTx3cLGcpQgSU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
