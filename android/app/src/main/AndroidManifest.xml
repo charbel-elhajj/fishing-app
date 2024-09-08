@@ -30,6 +30,15 @@
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
+    <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+
+        <!-- Configure URI scheme -->
+        <data android:scheme="com.example.fishmate" android:host="oauth2redirect"/>
+    </intent-filter>
     <queries>
         <intent>
             <action android:name="android.intent.action.VIEW" />

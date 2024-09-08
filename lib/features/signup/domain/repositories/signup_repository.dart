@@ -12,4 +12,6 @@ abstract class SignupRepository {
   Future<Either<Failure, bool>> sendPhoneConfirmation(String phone, String code);
 
   Future<Either<Failure, Null>> requestSignup(UserRequest request);
+
+  Future<Either<Failure, Null>> saveToken(String token);
 }

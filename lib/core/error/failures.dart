@@ -17,3 +17,5 @@ class LocalDBFailure extends Failure {}
 class LocalCommmunicationFailure extends Failure {}
 
 class IncompleteSignupFormFailure extends Failure {}
+
+class AthenticationFailure extends Failure {}

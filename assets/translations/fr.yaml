@@ -238,13 +238,13 @@ user_trips:
     body_text: "Partagez des sorties de pêches et passez des moments inoubliables."
 
 profile:
-loading_error: 'Une erreur est survenue lors du chargement de votre profil. Veuillez réessayer plus tard.'
+  loading_error: 'Une erreur est survenue lors du chargement de votre profil. Veuillez réessayer plus tard.'
   personal_information:
     title: "À propos de vous"
     update_profile_picture: "Modifier la photo de profil"
     update_personal_information: "Modifier les informations personnelles"
     verify_profile: "Vérifier votre profil"
-    verify_id: "Vérifier une pièce d"identité"
+    verify_id: "Vérifier une pièce d'identité"
     confirm_email: "Confirmer votre adresse email "
     confirm_phone: "Vérifier votre numéro de téléphone"
     about_you: "À propos de vous"
@@ -281,7 +281,7 @@ profile_details:
 verification_list_tile:
   email: 'Adresse e-mail'
   phone: 'Numéro de téléphone'
-  id: 'Pièce d'identité'
+  id: "Pièce d'identité"
 
 chat_main: 
   empty:

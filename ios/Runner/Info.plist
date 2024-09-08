@@ -54,5 +54,17 @@
 		<string>sms</string>
 		<string>tel</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+			<dict>
+					<key>CFBundleURLName</key>
+					<string>com.example.fishmate</string>
+					<key>CFBundleURLSchemes</key>
+					<array>
+							<!-- Specify the URI scheme -->
+							<string>com.example.fishmate</string>
+					</array>
+			</dict>
+	</array>
 </dict>
 </plist>

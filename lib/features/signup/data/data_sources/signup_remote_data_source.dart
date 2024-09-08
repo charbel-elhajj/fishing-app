@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:fish_mate/core/models/user_request_model.dart';
 import 'package:fish_mate/core/services/http_client_service.dart';
 
@@ -10,6 +11,8 @@ abstract class SignupRemoteDataSource {
   Future<bool> sendPhoneConfirmation(String phone, String code);
 
   Future<String> requestSignup(UserRequestModel request);
+
+  void saveToken(String token);
 }
 
 class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
@@ -62,5 +65,17 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
     }
 
     throw Exception();
+  }
+
+  @override
+  void saveToken(String token) async {
+    client.jwt = token;
+
+    try {
+      final response = await client.get(RequestOptions(path: '/test/hello'));
+      print(response.data);
+    } on Exception catch (e) {
+      print(e);
+    }
   }
 }

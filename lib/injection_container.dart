@@ -1,5 +1,7 @@
+import 'package:fish_mate/core/cubits/deep_link_cubit.dart';
 import 'package:fish_mate/core/cubits/settings_cubit.dart';
 import 'package:fish_mate/core/cubits/user_cubit.dart';
+import 'package:fish_mate/core/services/authentication_service.dart';
 import 'package:fish_mate/core/services/coutry_detection_service.dart';
 import 'package:fish_mate/core/services/http_client_service.dart';
 import 'package:fish_mate/core/services/local_storage_service.dart';
@@ -36,6 +38,7 @@ import 'package:fish_mate/features/signup/domain/repositories/signup_repository.
 import 'package:fish_mate/features/signup/domain/usecases/check_email_exists.dart';
 import 'package:fish_mate/features/signup/domain/usecases/check_phone_exists.dart';
 import 'package:fish_mate/features/signup/domain/usecases/request_signup.dart';
+import 'package:fish_mate/features/signup/domain/usecases/retrieve_token.dart';
 import 'package:fish_mate/features/signup/domain/usecases/send_email_confirmation.dart';
 import 'package:fish_mate/features/signup/domain/usecases/send_phone_confirmation.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/birth_date_bloc.dart';
@@ -63,16 +66,18 @@ import 'package:fish_mate/features/trips/data/repositories/trips_repository_impl
 import 'package:fish_mate/features/trips/domain/repositories/trips_repository.dart';
 import 'package:fish_mate/features/trips/domain/usecases/fetch_trips.dart';
 import 'package:fish_mate/features/trips/presentation/bloc/user_trips_bloc.dart';
+import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
 import 'package:fish_mate/features/spalsh/presentation/bloc/splash_bloc.dart';
 
 Future<void> init() async {
-  const apiUrl = 'https://www.example.com/';
+  const apiUrl = 'http://localhost:8080';
 
   // Cubit
   GetIt.I.registerLazySingleton(UserCubit.new);
   GetIt.I.registerLazySingleton(SettingsCubit.new);
+  GetIt.I.registerLazySingleton(DeepLinkCubit.new);
 
   // Bloc
   GetIt.I.registerFactory(() => EmailLoginBloc(requestEmailLogin: GetIt.I()));
@@ -86,7 +91,13 @@ Future<void> init() async {
     ),
   );
   GetIt.I.registerFactory(() => ResetPasswordValidationBloc(changePassword: GetIt.I()));
-  GetIt.I.registerFactory(SignupMethodSelectionBloc.new);
+  GetIt.I.registerFactory(
+    () => SignupMethodSelectionBloc(
+      authenticationService: GetIt.I(),
+      deepLinkCubit: GetIt.I(),
+      retrieveToken: GetIt.I(),
+    ),
+  );
   GetIt.I.registerFactory(() => EmailSignupBloc(checkEmailExists: GetIt.I(), userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => PhoneNumberBloc(checkPhoneExists: GetIt.I(), userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => EmailConfirmationBloc(sendEamilConfirmation: GetIt.I()));
@@ -121,6 +132,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => FetchTrips(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchProfile(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchChats(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => RetrieveToken(repository: GetIt.I(), authenticationService: GetIt.I()));
 
   // Repository
   GetIt.I.registerLazySingleton<LoginRepository>(
@@ -196,4 +208,8 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => HttpClientService(url: apiUrl));
   GetIt.I.registerLazySingleton(LocalStorageService.new);
   GetIt.I.registerLazySingleton(CoutryDetectionService.new);
+  GetIt.I.registerLazySingleton(() => AuthenticationService(appAuth: GetIt.I()));
+
+  //! External Dependencies
+  GetIt.I.registerSingleton<FlutterAppAuth>(FlutterAppAuth());
 }

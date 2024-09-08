@@ -1,7 +1,8 @@
 import 'package:fish_mate/core/utils/extensions.dart';
 import 'package:fish_mate/core/widgets/custom_text.dart';
+import 'package:fish_mate/core/widgets/loader.dart';
 import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
-import 'package:fish_mate/features/signup/presentation/views/email_signup_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/user_info_test_view.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/login_link.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/signup_agreement.dart';
 import 'package:fish_mate/features/signup/presentation/widgets/signup_options_cta.dart';
@@ -25,23 +26,37 @@ class SignupMethodSelectionView extends StatelessWidget {
           child: BlocListener<SignupMethodSelectionBloc, SignupMethodSelectionState>(
             listener: (context, state) {
               if (state is EmailSelectionValid) {
-                Navigator.of(context).pushNamed(EmailSignupView.routeName);
+                Navigator.of(context).pushNamed(UserInfoTestView.routeName);
                 BlocProvider.of<SignupMethodSelectionBloc>(context).add(TransitionStarted());
               }
             },
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  'signup_method_selection.title'.tr(context),
-                  type: TextType.h1,
-                ),
-                const SignupOptionsCta(),
-                const LoginLink(),
-                const SignupAgreement(),
-                Container(),
-              ],
+            child: BlocBuilder<SignupMethodSelectionBloc, SignupMethodSelectionState>(
+              buildWhen: (previous, current) {
+                if (previous is SignupMethodSelectionSubmittingChoice &&
+                    current is SignupMethodSelectionSubmittingChoice) {
+                  return false;
+                }
+                return previous != current;
+              },
+              builder: (context, state) {
+                if (state is SignupMethodSelectionLoading) {
+                  return Center(child: Loader());
+                }
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(
+                      'signup_method_selection.title'.tr(context),
+                      type: TextType.h1,
+                    ),
+                    const SignupOptionsCta(),
+                    const LoginLink(),
+                    const SignupAgreement(),
+                    Container(),
+                  ],
+                );
+              },
             ),
           ),
         ),
