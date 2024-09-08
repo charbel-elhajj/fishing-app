@@ -1,5 +1,5 @@
 ---
-repositoryUrl: "git@gitlab.com:fishmate.app.groupe/mobile.git"
+repositoryUrl: "git@gitlab.com:clickandfish/mobile.git"
 branches:
   - name: "main"
   - name: "develop"
