@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:fish_mate/core/config/routes.dart';
+import 'package:fish_mate/core/cubits/deep_link_cubit.dart';
 import 'package:fish_mate/core/cubits/settings.dart';
 import 'package:fish_mate/core/cubits/settings_cubit.dart';
 import 'package:fish_mate/core/cubits/user_cubit.dart';
@@ -25,10 +26,13 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<UserCubit>(
-          create: (BuildContext context) => getIt<UserCubit>(),
+          create: (BuildContext context) => getIt(),
         ),
         BlocProvider<SettingsCubit>(
-          create: (BuildContext context) => getIt<SettingsCubit>()..updateSettings(_retrieveDefaultSettings()),
+          create: (BuildContext context) => getIt()..updateSettings(_retrieveDefaultSettings()),
+        ),
+        BlocProvider<DeepLinkCubit>(
+          create: (BuildContext context) => getIt(),
         ),
       ],
       child: BlocBuilder<SettingsCubit, Settings>(
@@ -42,7 +46,12 @@ class App extends StatelessWidget {
             locale: locale,
             localizationsDelegates: _retrieveLocalizationDelegates(context, locale),
             supportedLocales: supportedLocales,
-            home: home ?? const SplashView(),
+            home: BlocListener<DeepLinkCubit, DeepLinkState>(
+              listener: (context, state) {
+                if (state is DeepLinkReceived) {}
+              },
+              child: home ?? const SplashView(),
+            ),
             routes: routes,
           );
         },

@@ -4,7 +4,7 @@ class HttpClientService {
   final Dio httpClient;
   final String url;
   final String? userAgent;
-  final String? jwt;
+  String? jwt;
   String? locale;
 
   HttpClientService({

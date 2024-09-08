@@ -2,13 +2,20 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:fish_mate/core/cubits/deep_link_cubit.dart';
+import 'package:fish_mate/core/services/authentication_service.dart';
+import 'package:fish_mate/core/usecases/usecase.dart';
+import 'package:fish_mate/features/signup/domain/usecases/retrieve_token.dart';
 
 part 'signup_method_selection_event.dart';
 part 'signup_method_selection_state.dart';
 
 class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupMethodSelectionState> {
-  SignupMethodSelectionBloc()
-      : super(
+  SignupMethodSelectionBloc({
+    required this.authenticationService,
+    required this.deepLinkCubit,
+    required this.retrieveToken,
+  }) : super(
           SignupMethodSelectionSubmittingChoice(
             checkedConditions: false,
             checkedPrivacyPolicy: false,
@@ -20,18 +27,24 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
     on<TransitionStarted>(_onTransitionStarted);
   }
 
+  final AuthenticationService authenticationService;
+  final DeepLinkCubit deepLinkCubit;
+  final RetrieveToken retrieveToken;
+
   FutureOr<void> _onEmailSignupButtonPressed(
     EmailSignupButtonPressed event,
     Emitter<SignupMethodSelectionState> emit,
-  ) {
+  ) async {
     final currentState = state as SignupMethodSelectionSubmittingChoice;
     final checkedConditions = currentState.checkedConditions;
     final checkedPrivacyPolicy = currentState.checkedPrivacyPolicy;
     if (checkedConditions && checkedPrivacyPolicy) {
-      emit(EmailSelectionValid(
-        checkedConditions: checkedConditions,
-        checkedPrivacyPolicy: checkedPrivacyPolicy,
-      ));
+      final result = await retrieveToken(NoParams());
+
+      result.fold(
+        (l) => null,
+        (r) => emit(EmailSelectionValid(checkedConditions: true, checkedPrivacyPolicy: true)),
+      );
     } else {
       emit(SignupMethodSelectionError(
         checkedConditions: checkedConditions,

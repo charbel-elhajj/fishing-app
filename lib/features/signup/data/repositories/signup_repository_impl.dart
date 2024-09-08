@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
+import 'package:fish_mate/core/entities/user_request.dart';
 import 'package:fish_mate/core/error/failures.dart';
-import 'package:fish_mate/core/models/user_request_model.dart';
 import 'package:fish_mate/features/signup/data/data_sources/signup_local_data_source.dart';
 import 'package:fish_mate/features/signup/data/data_sources/signup_remote_data_source.dart';
 import 'package:fish_mate/features/signup/domain/repositories/signup_repository.dart';
@@ -59,14 +59,14 @@ class SignupRepositoryImpl implements SignupRepository {
   }
 
   @override
-  Future<Either<Failure, Null>> requestSignup(UserRequestModel request) async {
-    try {
-      final token = await remoteDataSource.requestSignup(request);
-      await localDataSource.updateToken(token);
+  Future<Either<Failure, Null>> saveToken(String token) async {
+    remoteDataSource.saveToken(token);
+    localDataSource.updateToken(token);
+    return Right(null);
+  }
 
-      return Right(null);
-    } on Exception catch (_) {
-      return Left(ServerFailure());
-    }
+  @override
+  Future<Either<Failure, Null>> requestSignup(UserRequest request) {
+    throw UnimplementedError();
   }
 }

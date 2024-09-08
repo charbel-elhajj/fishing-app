@@ -1,4 +1,4 @@
-package com.example.fish_mate
+package com.example.fishmate
 
 import io.flutter.embedding.android.FlutterActivity
 

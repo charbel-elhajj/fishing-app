@@ -22,6 +22,7 @@ import 'package:fish_mate/features/signup/presentation/views/phone_confirmation_
 import 'package:fish_mate/features/signup/presentation/views/phone_number_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/signup_method_selection_view.dart';
 import 'package:fish_mate/features/signup/presentation/views/signup_submission_view.dart';
+import 'package:fish_mate/features/signup/presentation/views/user_info_test_view.dart';
 import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/loaction_search_view.dart';
 import 'package:fish_mate/features/trip_search/presentation/views/search_result_view.dart';
@@ -58,4 +59,5 @@ final routes = {
   ProfileDetailsView.routeName: (context) => ProfileDetailsView(),
   ChatMainView.routeName: (context) => ChatMainView(),
   PublishInformationView.routeName: (context) => PublishInformationView(),
+  UserInfoTestView.routeName: (context) => UserInfoTestView(),
 };

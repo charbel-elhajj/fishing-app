@@ -28,15 +28,6 @@ class SignupMethodSelectionSubmittingChoice extends SignupMethodSelectionState {
 
   @override
   List<Object> get props => [checkedConditions, checkedPrivacyPolicy];
-
-  @override
-  String toString() {
-    final map = {
-      'checkedConditions': checkedConditions,
-      'checkedPrivacyPolicy': checkedPrivacyPolicy,
-    };
-    return 'result: $map';
-  }
 }
 
 class SignupMethodSelectionError extends SignupMethodSelectionSubmittingChoice {
@@ -57,3 +48,5 @@ class SignupMethodSelectionError extends SignupMethodSelectionSubmittingChoice {
 class EmailSelectionValid extends SignupMethodSelectionSubmittingChoice {
   EmailSelectionValid({required super.checkedConditions, required super.checkedPrivacyPolicy});
 }
+
+class SignupMethodSelectionLoading extends SignupMethodSelectionState {}
