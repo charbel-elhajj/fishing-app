@@ -41,6 +41,8 @@ release-develop:
     - semantic-release
   only:
     - develop
+  except:
+    - /^v\d+\.\d+\.\d+-develop\.\d+$/
 
 release-main:
   stage: release
