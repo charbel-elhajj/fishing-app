@@ -3,7 +3,7 @@ image: fischerscode/flutter:3.19.2
 stages:
   - analyze-and-test
   - release
-  - build
+  # - build
 
 variables:
   FIREBASE_APP_ID: "com.clickandfish.clickandfish"
@@ -20,18 +20,17 @@ analyze-and-test:
   only:
     - merge_requests
 
-build-and-deploy:
-  stage: build
-  before_script:
-    - flutter pub get
-  script:
-    - FIREBASE_TOKEN=$(firebase login:ci | grep 1//) 
-    - flutter build apk --release
-    - firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk --app $FIREBASE_APP_ID --token $FIREBASE_TOKEN
-  only:
-    - /^v\d+\.\d+\.\d+-develop\.\d+$/  # Matches tags like vX.Y.Z-develop.n
-  tags:
-    - macos-runner  
+# build-and-deploy:
+#   stage: build
+#   before_script:
+#     - flutter pub get
+#   script:
+#     - flutter build apk --release
+#     - firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk --app $FIREBASE_APP_ID --token $FIREBASE_TOKEN
+#   only:
+#     - /^v\d+\.\d+\.\d+-develop\.\d+$/  # Matches tags like vX.Y.Z-develop.n
+#   tags:
+#     - macos-runner  
 
 release-develop:
   stage: release
