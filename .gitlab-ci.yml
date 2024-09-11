@@ -25,6 +25,7 @@ build-and-deploy:
   before_script:
     - flutter pub get
   script:
+    - FIREBASE_TOKEN=$(firebase login:ci | grep 1//) 
     - flutter build apk --release
     - firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk --app $FIREBASE_APP_ID --token $FIREBASE_TOKEN
   only:
