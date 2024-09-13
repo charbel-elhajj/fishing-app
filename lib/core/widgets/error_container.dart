@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
 
 class ErrorContainer extends StatelessWidget {
   const ErrorContainer({

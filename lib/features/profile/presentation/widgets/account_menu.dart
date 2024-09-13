@@ -1,7 +1,7 @@
-import 'package:fish_mate/core/style/colors.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/features/profile/domain/entities/profile.dart';
-import 'package:fish_mate/features/profile/presentation/widgets/menu_list_tile.dart';
+import 'package:click_and_fish/core/style/colors.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/features/profile/domain/entities/profile.dart';
+import 'package:click_and_fish/features/profile/presentation/widgets/menu_list_tile.dart';
 import 'package:flutter/material.dart';
 
 class AccountMenu extends StatelessWidget {

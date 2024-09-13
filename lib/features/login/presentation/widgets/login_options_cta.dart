@@ -1,6 +1,6 @@
-import 'package:fish_mate/core/style/colors.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/features/login/presentation/views/email_login_view.dart';
+import 'package:click_and_fish/core/style/colors.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/features/login/presentation/views/email_login_view.dart';
 import 'package:flutter/material.dart';
 
 class LoginOptionsCta extends StatelessWidget {

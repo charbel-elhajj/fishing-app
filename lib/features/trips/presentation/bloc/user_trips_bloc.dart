@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/entities/trip.dart';
-import 'package:fish_mate/core/usecases/usecase.dart';
-import 'package:fish_mate/features/trips/domain/usecases/fetch_trips.dart';
+import 'package:click_and_fish/core/entities/trip.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
+import 'package:click_and_fish/features/trips/domain/usecases/fetch_trips.dart';
 
 part 'user_trips_event.dart';
 part 'user_trips_state.dart';

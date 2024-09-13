@@ -1,7 +1,7 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/core/widgets/hyper_link.dart';
-import 'package:fish_mate/features/login/presentation/bloc/reset_password_confirmation_bloc.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/hyper_link.dart';
+import 'package:click_and_fish/features/login/presentation/bloc/reset_password_confirmation_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

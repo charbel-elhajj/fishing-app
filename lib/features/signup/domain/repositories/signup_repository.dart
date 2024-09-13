@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:fish_mate/core/entities/user_request.dart';
-import 'package:fish_mate/core/error/failures.dart';
+import 'package:click_and_fish/core/entities/user_request.dart';
+import 'package:click_and_fish/core/error/failures.dart';
 
 abstract class SignupRepository {
   Future<Either<Failure, bool>> checkEmailExitance(String email);

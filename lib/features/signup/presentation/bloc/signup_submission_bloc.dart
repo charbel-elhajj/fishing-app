@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/cubits/user_cubit.dart';
-import 'package:fish_mate/features/signup/domain/usecases/request_signup.dart';
+import 'package:click_and_fish/core/cubits/user_cubit.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/request_signup.dart';
 
 part 'signup_submission_event.dart';
 part 'signup_submission_state.dart';

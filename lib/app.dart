@@ -1,19 +1,19 @@
 import 'dart:io';
 
-import 'package:fish_mate/core/config/routes.dart';
-import 'package:fish_mate/core/cubits/deep_link_cubit.dart';
-import 'package:fish_mate/core/cubits/settings.dart';
-import 'package:fish_mate/core/cubits/settings_cubit.dart';
-import 'package:fish_mate/core/cubits/user_cubit.dart';
-import 'package:fish_mate/core/style/theme.dart';
-import 'package:fish_mate/core/utils/constants.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/config/routes.dart';
+import 'package:click_and_fish/core/cubits/deep_link_cubit.dart';
+import 'package:click_and_fish/core/cubits/settings.dart';
+import 'package:click_and_fish/core/cubits/settings_cubit.dart';
+import 'package:click_and_fish/core/cubits/user_cubit.dart';
+import 'package:click_and_fish/core/style/theme.dart';
+import 'package:click_and_fish/core/utils/constants.dart';
+import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_i18n/flutter_i18n.dart';
 // ignore: depend_on_referenced_packages
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:fish_mate/features/spalsh/presentation/views/splash_view.dart';
+import 'package:click_and_fish/features/spalsh/presentation/views/splash_view.dart';
 
 class App extends StatelessWidget {
   const App({super.key, this.home});
@@ -63,7 +63,7 @@ class App extends StatelessWidget {
     final languageLocale = Platform.localeName.split('_').first;
     print('current language $languageLocale');
 
-    return Settings(language: languageLocale, country: defaultCountryCode);
+    return Settings(language: languageLocale, country: defaultCountryCode, selectedCountry: defaultCountryCode);
   }
 
   List<LocalizationsDelegate> _retrieveLocalizationDelegates(BuildContext context, Locale locale) {

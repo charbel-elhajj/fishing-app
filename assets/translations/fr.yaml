@@ -80,6 +80,7 @@ signup_method_selection:
   i_have_read_and_accept: "J'ai lu et accépté "
   conditions_of_use: "les conditions générales d'utilisation"
   personal_data_processing: "les politiques de confidentialité"
+  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Fishmate."
 
 email_signup:
   title: "Quel est votre email ?"

@@ -1,8 +1,8 @@
 import 'package:enum_to_string/enum_to_string.dart';
-import 'package:fish_mate/core/style/colors.dart';
-import 'package:fish_mate/core/utils/enums.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/style/colors.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
 class GenderSelector extends StatelessWidget {

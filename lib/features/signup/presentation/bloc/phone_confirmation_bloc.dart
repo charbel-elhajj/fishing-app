@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/features/signup/domain/entities/phone_confirmation_request.dart';
-import 'package:fish_mate/features/signup/domain/usecases/send_phone_confirmation.dart';
+import 'package:click_and_fish/features/signup/domain/entities/phone_confirmation_request.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/send_phone_confirmation.dart';
 import 'package:flutter/material.dart';
 
 part 'phone_confirmation_event.dart';

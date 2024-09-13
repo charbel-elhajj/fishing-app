@@ -1,8 +1,8 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/validators/equality_validator.dart';
-import 'package:fish_mate/core/validators/password_validator.dart';
-import 'package:fish_mate/core/widgets/password_input.dart';
-import 'package:fish_mate/features/login/presentation/bloc/reset_password_validation_bloc.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/validators/equality_validator.dart';
+import 'package:click_and_fish/core/validators/password_validator.dart';
+import 'package:click_and_fish/core/widgets/password_input.dart';
+import 'package:click_and_fish/features/login/presentation/bloc/reset_password_validation_bloc.dart';
 import 'package:flutter/material.dart';
 
 class ResetPasswordValidationForm extends StatelessWidget {

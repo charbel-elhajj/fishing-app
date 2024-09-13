@@ -1,4 +1,4 @@
-import 'package:fish_mate/features/profile/domain/entities/boat.dart';
+import 'package:click_and_fish/features/profile/domain/entities/boat.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'boat_model.g.dart';

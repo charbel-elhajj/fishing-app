@@ -1,6 +1,6 @@
-import 'package:fish_mate/core/utils/enums.dart';
-import 'package:fish_mate/features/profile/data/models/boat_model.dart';
-import 'package:fish_mate/features/profile/domain/entities/profile.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
+import 'package:click_and_fish/features/profile/data/models/boat_model.dart';
+import 'package:click_and_fish/features/profile/domain/entities/profile.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'profile_model.g.dart';

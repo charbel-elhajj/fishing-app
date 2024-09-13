@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
-import 'package:fish_mate/core/cubits/settings.dart';
-import 'package:fish_mate/core/utils/constants.dart';
+import 'package:click_and_fish/core/cubits/settings.dart';
+import 'package:click_and_fish/core/utils/constants.dart';
 
 class SettingsCubit extends Cubit<Settings> {
   SettingsCubit()
@@ -8,6 +8,7 @@ class SettingsCubit extends Cubit<Settings> {
           Settings(
             language: defaultLocale.languageCode,
             country: defaultCountryCode,
+            selectedCountry: defaultCountryCode,
           ),
         );
 

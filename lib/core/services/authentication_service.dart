@@ -1,4 +1,4 @@
-import 'package:fish_mate/core/utils/constants.dart';
+import 'package:click_and_fish/core/utils/constants.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
 
 class AuthenticationService {

@@ -1,8 +1,8 @@
-import 'package:fish_mate/core/widgets/loader.dart';
-import 'package:fish_mate/features/signup/presentation/bloc/signup_submission_bloc.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/awareness_message.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/signup_error_dialog.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/signup_submission_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/awareness_message.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/signup_error_dialog.dart';
+import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

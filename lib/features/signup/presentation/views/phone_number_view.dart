@@ -1,11 +1,11 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/core/widgets/loader.dart';
-import 'package:fish_mate/features/signup/presentation/bloc/phone_number_bloc.dart';
-import 'package:fish_mate/features/signup/presentation/views/phone_confirmation_view.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/phone_number_cta.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/phone_number_form.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/phone_number_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/views/phone_confirmation_view.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/phone_number_cta.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/phone_number_form.dart';
+import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

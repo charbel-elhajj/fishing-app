@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/features/login/domain/entities/email_login_request.dart';
-import 'package:fish_mate/features/login/domain/usecases/request_email_login.dart';
+import 'package:click_and_fish/features/login/domain/entities/email_login_request.dart';
+import 'package:click_and_fish/features/login/domain/usecases/request_email_login.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

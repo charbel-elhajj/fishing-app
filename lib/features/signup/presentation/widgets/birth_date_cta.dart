@@ -1,5 +1,5 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/features/signup/presentation/bloc/birth_date_bloc.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/birth_date_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

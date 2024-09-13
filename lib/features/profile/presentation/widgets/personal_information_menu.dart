@@ -1,9 +1,9 @@
-import 'package:fish_mate/core/style/colors.dart';
-import 'package:fish_mate/features/profile/domain/entities/profile.dart';
-import 'package:fish_mate/features/profile/presentation/widgets/about_section.dart';
-import 'package:fish_mate/features/profile/presentation/widgets/boats_section.dart';
-import 'package:fish_mate/features/profile/presentation/widgets/profile_verification_section.dart';
-import 'package:fish_mate/features/profile/presentation/widgets/update_profile_section.dart';
+import 'package:click_and_fish/core/style/colors.dart';
+import 'package:click_and_fish/features/profile/domain/entities/profile.dart';
+import 'package:click_and_fish/features/profile/presentation/widgets/about_section.dart';
+import 'package:click_and_fish/features/profile/presentation/widgets/boats_section.dart';
+import 'package:click_and_fish/features/profile/presentation/widgets/profile_verification_section.dart';
+import 'package:click_and_fish/features/profile/presentation/widgets/update_profile_section.dart';
 import 'package:flutter/material.dart';
 
 class PersonalInformationMenu extends StatelessWidget {

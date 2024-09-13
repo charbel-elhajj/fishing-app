@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/features/login/domain/entities/change_password_request.dart';
-import 'package:fish_mate/features/login/domain/entities/reset_password_confirmation_response.dart';
-import 'package:fish_mate/features/login/domain/usecases/change_password.dart';
+import 'package:click_and_fish/features/login/domain/entities/change_password_request.dart';
+import 'package:click_and_fish/features/login/domain/entities/reset_password_confirmation_response.dart';
+import 'package:click_and_fish/features/login/domain/usecases/change_password.dart';
 import 'package:flutter/material.dart';
 
 part 'reset_password_validation_event.dart';

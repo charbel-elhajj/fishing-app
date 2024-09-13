@@ -1,4 +1,4 @@
-import 'package:fish_mate/core/entities/money.dart';
+import 'package:click_and_fish/core/entities/money.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'money_model.g.dart';

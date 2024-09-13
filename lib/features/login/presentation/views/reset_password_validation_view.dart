@@ -1,12 +1,12 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/core/widgets/loader.dart';
-import 'package:fish_mate/features/login/domain/entities/reset_password_confirmation_response.dart';
-import 'package:fish_mate/features/login/presentation/bloc/reset_password_validation_bloc.dart';
-import 'package:fish_mate/features/login/presentation/widgets/reset_password_validation_cta.dart';
-import 'package:fish_mate/features/login/presentation/widgets/reset_password_validation_dialog.dart';
-import 'package:fish_mate/features/login/presentation/widgets/reset_password_validation_form.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/login/domain/entities/reset_password_confirmation_response.dart';
+import 'package:click_and_fish/features/login/presentation/bloc/reset_password_validation_bloc.dart';
+import 'package:click_and_fish/features/login/presentation/widgets/reset_password_validation_cta.dart';
+import 'package:click_and_fish/features/login/presentation/widgets/reset_password_validation_dialog.dart';
+import 'package:click_and_fish/features/login/presentation/widgets/reset_password_validation_form.dart';
+import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

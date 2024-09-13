@@ -1,4 +1,4 @@
-import 'package:fish_mate/features/trip_search/domain/entities/location.dart';
+import 'package:click_and_fish/features/trip_search/domain/entities/location.dart';
 
 class TripSearchRequest {
   final int? people;

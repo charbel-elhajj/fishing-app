@@ -1,7 +1,7 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/features/login/presentation/widgets/login_options_cta.dart';
-import 'package:fish_mate/features/login/presentation/widgets/signup_link.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/features/login/presentation/widgets/login_options_cta.dart';
+import 'package:click_and_fish/features/login/presentation/widgets/signup_link.dart';
 import 'package:flutter/material.dart';
 
 class LoginMethodSelectionView extends StatelessWidget {

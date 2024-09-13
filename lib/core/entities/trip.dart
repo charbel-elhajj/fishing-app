@@ -1,6 +1,6 @@
-import 'package:fish_mate/core/entities/fisher.dart';
-import 'package:fish_mate/core/entities/money.dart';
-import 'package:fish_mate/features/trip_search/domain/entities/location.dart';
+import 'package:click_and_fish/core/entities/fisher.dart';
+import 'package:click_and_fish/core/entities/money.dart';
+import 'package:click_and_fish/features/trip_search/domain/entities/location.dart';
 
 class Trip {
   final String id;

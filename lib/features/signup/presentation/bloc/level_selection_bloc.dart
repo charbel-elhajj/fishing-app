@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/cubits/user_cubit.dart';
-import 'package:fish_mate/core/utils/enums.dart';
+import 'package:click_and_fish/core/cubits/user_cubit.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
 
 part 'level_selection_event.dart';
 part 'level_selection_state.dart';

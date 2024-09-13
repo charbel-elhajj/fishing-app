@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:fish_mate/core/models/user_request_model.dart';
-import 'package:fish_mate/core/services/http_client_service.dart';
+import 'package:click_and_fish/core/models/user_request_model.dart';
+import 'package:click_and_fish/core/services/http_client_service.dart';
 
 abstract class SignupRemoteDataSource {
   Future<bool> checkEmailExitance(String email);

@@ -1,6 +1,6 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/hyper_link.dart';
-import 'package:fish_mate/features/login/presentation/views/reset_password_view.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/hyper_link.dart';
+import 'package:click_and_fish/features/login/presentation/views/reset_password_view.dart';
 import 'package:flutter/material.dart';
 
 class ForgotPasswordLink extends StatelessWidget {

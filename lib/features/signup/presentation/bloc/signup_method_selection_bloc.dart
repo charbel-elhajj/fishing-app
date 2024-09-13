@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:click_and_fish/core/cubits/user_cubit.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/cubits/deep_link_cubit.dart';
-import 'package:fish_mate/core/services/authentication_service.dart';
-import 'package:fish_mate/core/usecases/usecase.dart';
-import 'package:fish_mate/features/signup/domain/usecases/retrieve_token.dart';
+import 'package:click_and_fish/core/cubits/deep_link_cubit.dart';
+import 'package:click_and_fish/core/services/authentication_service.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/retrieve_token.dart';
 
 part 'signup_method_selection_event.dart';
 part 'signup_method_selection_state.dart';
@@ -15,21 +16,25 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
     required this.authenticationService,
     required this.deepLinkCubit,
     required this.retrieveToken,
+    required this.userCubit,
   }) : super(
           SignupMethodSelectionSubmittingChoice(
             checkedConditions: false,
             checkedPrivacyPolicy: false,
+            hasRefusedoNewsLetter: false,
           ),
         ) {
     on<EmailSignupButtonPressed>(_onEmailSignupButtonPressed);
     on<ConditionsAgreementToggled>(_onConditionsAgreementToggled);
     on<PrivacyPolicyToggled>(_onPrivacyPolicyToggled);
     on<TransitionStarted>(_onTransitionStarted);
+    on<NewsletterToggled>(_onNewsletterToggled);
   }
 
   final AuthenticationService authenticationService;
   final DeepLinkCubit deepLinkCubit;
   final RetrieveToken retrieveToken;
+  final UserCubit userCubit;
 
   FutureOr<void> _onEmailSignupButtonPressed(
     EmailSignupButtonPressed event,
@@ -43,12 +48,24 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
 
       result.fold(
         (l) => null,
-        (r) => emit(EmailSelectionValid(checkedConditions: true, checkedPrivacyPolicy: true)),
+        (r) {
+          userCubit.updateUserRequest(
+            (userCubit.state as UserSigningUp)
+                .user
+                .copyWith(hasSubscribedToNewsLetter: !currentState.hasRefusedoNewsLetter),
+          );
+          emit(EmailSelectionValid(
+            checkedConditions: true,
+            checkedPrivacyPolicy: true,
+            hasRefusedoNewsLetter: currentState.hasRefusedoNewsLetter,
+          ));
+        },
       );
     } else {
       emit(SignupMethodSelectionError(
         checkedConditions: checkedConditions,
         checkedPrivacyPolicy: checkedPrivacyPolicy,
+        hasRefusedoNewsLetter: currentState.hasRefusedoNewsLetter,
       ));
     }
   }
@@ -74,7 +91,16 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
     Emitter<SignupMethodSelectionState> emit,
   ) {
     if (state is EmailSelectionValid) {
-      emit(SignupMethodSelectionSubmittingChoice(checkedConditions: true, checkedPrivacyPolicy: true));
+      emit(SignupMethodSelectionSubmittingChoice(
+        checkedConditions: true,
+        checkedPrivacyPolicy: true,
+        hasRefusedoNewsLetter: (state as EmailSelectionValid).hasRefusedoNewsLetter,
+      ));
     }
+  }
+
+  FutureOr<void> _onNewsletterToggled(NewsletterToggled event, Emitter<SignupMethodSelectionState> emit) {
+    final currentState = state as SignupMethodSelectionSubmittingChoice;
+    emit(currentState.copyWith(hasRefusedoNewsLetter: event.value));
   }
 }

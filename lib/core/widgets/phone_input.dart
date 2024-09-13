@@ -1,5 +1,5 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/validators/mandatory_field_validator.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/validators/mandatory_field_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';

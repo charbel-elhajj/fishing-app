@@ -1,4 +1,4 @@
-import 'package:fish_mate/core/utils/types.dart';
+import 'package:click_and_fish/core/utils/types.dart';
 import 'package:flutter/material.dart';
 
 class CustomFloatingActionButton extends StatelessWidget {

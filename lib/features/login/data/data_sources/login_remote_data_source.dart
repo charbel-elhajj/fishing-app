@@ -1,7 +1,7 @@
-import 'package:fish_mate/core/error/exceptions.dart';
-import 'package:fish_mate/core/services/http_client_service.dart';
-import 'package:fish_mate/features/login/data/models/reset_password_confirmation_response_model.dart';
-import 'package:fish_mate/features/login/data/models/reset_password_response_model.dart';
+import 'package:click_and_fish/core/error/exceptions.dart';
+import 'package:click_and_fish/core/services/http_client_service.dart';
+import 'package:click_and_fish/features/login/data/models/reset_password_confirmation_response_model.dart';
+import 'package:click_and_fish/features/login/data/models/reset_password_response_model.dart';
 
 abstract class LoginRemoteDataSource {
   Future<String> requestEmailLogin(String email, String password);

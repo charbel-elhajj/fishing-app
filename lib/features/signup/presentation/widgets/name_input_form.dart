@@ -1,6 +1,6 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/validators/mandatory_field_validator.dart';
-import 'package:fish_mate/features/signup/presentation/bloc/name_input_bloc.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/validators/mandatory_field_validator.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/name_input_bloc.dart';
 import 'package:flutter/material.dart';
 
 class NameInputForm extends StatelessWidget {

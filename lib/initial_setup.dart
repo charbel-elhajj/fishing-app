@@ -1,6 +1,6 @@
-import 'package:fish_mate/fishmate_observer.dart';
+import 'package:click_and_fish/fishmate_observer.dart';
 import 'package:flutter/material.dart';
-import 'package:fish_mate/injection_container.dart' as di;
+import 'package:click_and_fish/injection_container.dart' as di;
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

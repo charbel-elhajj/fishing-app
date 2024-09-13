@@ -1,4 +1,4 @@
-# fish_mate
+# click_and_fish
 
 The fishmate mobile app flutter project.
 

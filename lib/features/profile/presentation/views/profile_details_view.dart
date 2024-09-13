@@ -1,5 +1,5 @@
-import 'package:fish_mate/core/widgets/profile_details.dart';
-import 'package:fish_mate/features/profile/domain/entities/profile.dart';
+import 'package:click_and_fish/core/widgets/profile_details.dart';
+import 'package:click_and_fish/features/profile/domain/entities/profile.dart';
 import 'package:flutter/material.dart';
 
 class ProfileDetailsView extends StatelessWidget {

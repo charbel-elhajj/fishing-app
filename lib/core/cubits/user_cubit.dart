@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/entities/user_request.dart';
+import 'package:click_and_fish/core/entities/user_request.dart';
 
 part 'user_state.dart';
 

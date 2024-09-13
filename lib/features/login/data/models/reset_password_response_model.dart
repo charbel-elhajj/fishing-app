@@ -1,5 +1,5 @@
 // ignore: depend_on_referenced_packages
-import 'package:fish_mate/features/login/domain/entities/reset_password_response.dart';
+import 'package:click_and_fish/features/login/domain/entities/reset_password_response.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'reset_password_response_model.g.dart';

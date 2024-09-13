@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import 'package:fish_mate/core/entities/user_request.dart';
-import 'package:fish_mate/core/error/failures.dart';
-import 'package:fish_mate/core/usecases/usecase.dart';
-import 'package:fish_mate/features/signup/domain/repositories/signup_repository.dart';
+import 'package:click_and_fish/core/entities/user_request.dart';
+import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
+import 'package:click_and_fish/features/signup/domain/repositories/signup_repository.dart';
 
 class RequestSignup extends UseCase<Null, UserRequest> {
   RequestSignup({required this.repository});

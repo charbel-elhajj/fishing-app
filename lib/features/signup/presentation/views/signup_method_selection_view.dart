@@ -1,12 +1,12 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/core/widgets/loader.dart';
-import 'package:fish_mate/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
-import 'package:fish_mate/features/signup/presentation/views/user_info_test_view.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/login_link.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/signup_agreement.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/signup_options_cta.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/views/phone_number_view.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/login_link.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/signup_agreement.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/signup_options_cta.dart';
+import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,7 +26,7 @@ class SignupMethodSelectionView extends StatelessWidget {
           child: BlocListener<SignupMethodSelectionBloc, SignupMethodSelectionState>(
             listener: (context, state) {
               if (state is EmailSelectionValid) {
-                Navigator.of(context).pushNamed(UserInfoTestView.routeName);
+                Navigator.of(context).pushNamed(PhoneNumberView.routeName);
                 BlocProvider.of<SignupMethodSelectionBloc>(context).add(TransitionStarted());
               }
             },

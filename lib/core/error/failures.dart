@@ -12,6 +12,8 @@ class ServerFailure extends Failure {}
 
 class CountryDetectionFailure extends Failure {}
 
+class LocationPermissionFailure extends Failure {}
+
 class LocalDBFailure extends Failure {}
 
 class LocalCommmunicationFailure extends Failure {}

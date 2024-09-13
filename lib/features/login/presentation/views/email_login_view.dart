@@ -1,11 +1,11 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/bottom_navigation_bar_container.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/core/widgets/loader.dart';
-import 'package:fish_mate/features/login/presentation/bloc/email_login_bloc.dart';
-import 'package:fish_mate/features/login/presentation/widgets/email_login_cta.dart';
-import 'package:fish_mate/features/login/presentation/widgets/email_login_form.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/bottom_navigation_bar_container.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/login/presentation/bloc/email_login_bloc.dart';
+import 'package:click_and_fish/features/login/presentation/widgets/email_login_cta.dart';
+import 'package:click_and_fish/features/login/presentation/widgets/email_login_form.dart';
+import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

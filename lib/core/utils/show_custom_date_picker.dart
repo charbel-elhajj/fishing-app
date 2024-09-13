@@ -1,4 +1,4 @@
-import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:flutter/material.dart';
 
 Future<void> showCustomDatePicker({

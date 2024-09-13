@@ -1,10 +1,10 @@
 import 'package:dartz/dartz.dart';
-import 'package:fish_mate/core/error/failures.dart';
-import 'package:fish_mate/features/login/data/data_sources/login_local_data_source.dart';
-import 'package:fish_mate/features/login/data/data_sources/login_remote_data_source.dart';
-import 'package:fish_mate/features/login/data/models/reset_password_confirmation_response_model.dart';
-import 'package:fish_mate/features/login/data/models/reset_password_response_model.dart';
-import 'package:fish_mate/features/login/domain/repositories/login_repository.dart';
+import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/features/login/data/data_sources/login_local_data_source.dart';
+import 'package:click_and_fish/features/login/data/data_sources/login_remote_data_source.dart';
+import 'package:click_and_fish/features/login/data/models/reset_password_confirmation_response_model.dart';
+import 'package:click_and_fish/features/login/data/models/reset_password_response_model.dart';
+import 'package:click_and_fish/features/login/domain/repositories/login_repository.dart';
 
 class LoginRepositoryImpl implements LoginRepository {
   final LoginRemoteDataSource remoteDataSource;

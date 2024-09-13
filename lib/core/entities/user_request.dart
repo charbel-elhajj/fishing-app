@@ -1,9 +1,8 @@
-import 'package:fish_mate/core/models/user_request_model.dart';
-import 'package:fish_mate/core/utils/enums.dart';
+import 'package:click_and_fish/core/models/user_request_model.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
 
 class UserRequest extends UserRequestModel {
   UserRequest({
-    super.email,
     super.hasSubscribedToNewsLetter,
     super.phone,
     super.dialCode,
@@ -13,6 +12,8 @@ class UserRequest extends UserRequestModel {
     super.birthdate,
     super.gender,
     super.level,
+    super.country,
+    super.language,
   });
 
   UserRequest copyWith({
@@ -26,9 +27,10 @@ class UserRequest extends UserRequestModel {
     DateTime? birthdate,
     Genders? gender,
     Levels? level,
+    String? country,
+    String? language,
   }) {
     return UserRequest(
-      email: email ?? this.email,
       hasSubscribedToNewsLetter: hasSubscribedToNewsLetter ?? this.hasSubscribedToNewsLetter,
       phone: phone ?? this.phone,
       dialCode: dialCode ?? this.dialCode,
@@ -38,6 +40,8 @@ class UserRequest extends UserRequestModel {
       birthdate: birthdate ?? this.birthdate,
       gender: gender ?? this.gender,
       level: level ?? this.level,
+      country: country ?? this.country,
+      language: language ?? this.language,
     );
   }
 
@@ -54,7 +58,6 @@ class UserRequest extends UserRequestModel {
     bool level = false,
   }) {
     return UserRequest(
-      email: email ? null : this.email,
       hasSubscribedToNewsLetter: hasSubscribedToNewsLetter ? null : this.hasSubscribedToNewsLetter,
       phone: phone ? null : this.phone,
       dialCode: dialCode ? null : this.dialCode,

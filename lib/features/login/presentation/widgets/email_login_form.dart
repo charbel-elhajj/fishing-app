@@ -1,10 +1,10 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/validators/email_validator.dart';
-import 'package:fish_mate/core/validators/mandatory_field_validator.dart';
-import 'package:fish_mate/core/widgets/email_input.dart';
-import 'package:fish_mate/core/widgets/password_input.dart';
-import 'package:fish_mate/features/login/presentation/bloc/email_login_bloc.dart';
-import 'package:fish_mate/features/login/presentation/widgets/forgot_password_link.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/validators/email_validator.dart';
+import 'package:click_and_fish/core/validators/mandatory_field_validator.dart';
+import 'package:click_and_fish/core/widgets/email_input.dart';
+import 'package:click_and_fish/core/widgets/password_input.dart';
+import 'package:click_and_fish/features/login/presentation/bloc/email_login_bloc.dart';
+import 'package:click_and_fish/features/login/presentation/widgets/forgot_password_link.dart';
 import 'package:flutter/material.dart';
 
 class EmailLoginForm extends StatelessWidget {

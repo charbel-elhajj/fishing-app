@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:fish_mate/features/country_selection/presentation/views/country_selection_view.dart';
-import 'package:fish_mate/features/spalsh/presentation/bloc/splash_bloc.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/features/country_selection/presentation/views/country_selection_view.dart';
+import 'package:click_and_fish/features/spalsh/presentation/bloc/splash_bloc.dart';
+import 'package:click_and_fish/injection_manager.dart';
 
 class SplashView extends StatelessWidget {
   const SplashView({super.key});

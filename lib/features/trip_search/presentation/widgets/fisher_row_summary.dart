@@ -1,7 +1,7 @@
-import 'package:fish_mate/core/entities/fisher.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/core/widgets/level_tag.dart';
-import 'package:fish_mate/core/widgets/rating.dart';
+import 'package:click_and_fish/core/entities/fisher.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/level_tag.dart';
+import 'package:click_and_fish/core/widgets/rating.dart';
 import 'package:flutter/material.dart';
 
 class FisherRowSummary extends StatelessWidget {

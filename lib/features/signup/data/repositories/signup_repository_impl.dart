@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
-import 'package:fish_mate/core/entities/user_request.dart';
-import 'package:fish_mate/core/error/failures.dart';
-import 'package:fish_mate/features/signup/data/data_sources/signup_local_data_source.dart';
-import 'package:fish_mate/features/signup/data/data_sources/signup_remote_data_source.dart';
-import 'package:fish_mate/features/signup/domain/repositories/signup_repository.dart';
+import 'package:click_and_fish/core/entities/user_request.dart';
+import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/features/signup/data/data_sources/signup_local_data_source.dart';
+import 'package:click_and_fish/features/signup/data/data_sources/signup_remote_data_source.dart';
+import 'package:click_and_fish/features/signup/domain/repositories/signup_repository.dart';
 
 class SignupRepositoryImpl implements SignupRepository {
   final SignupRemoteDataSource remoteDataSource;

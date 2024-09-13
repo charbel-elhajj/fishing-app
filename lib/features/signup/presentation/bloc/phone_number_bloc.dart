@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/cubits/user_cubit.dart';
-import 'package:fish_mate/core/utils/constants.dart';
-import 'package:fish_mate/features/signup/domain/usecases/check_phone_exists.dart';
+import 'package:click_and_fish/core/cubits/user_cubit.dart';
+import 'package:click_and_fish/core/utils/constants.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/check_phone_exists.dart';
 import 'package:flutter/material.dart';
 
 part 'phone_number_event.dart';
