@@ -2,7 +2,7 @@ import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
-import 'package:click_and_fish/features/signup/presentation/views/phone_number_view.dart';
+import 'package:click_and_fish/features/signup/presentation/views/signup_integration_view.dart';
 import 'package:click_and_fish/features/signup/presentation/widgets/login_link.dart';
 import 'package:click_and_fish/features/signup/presentation/widgets/signup_agreement.dart';
 import 'package:click_and_fish/features/signup/presentation/widgets/signup_options_cta.dart';
@@ -26,7 +26,7 @@ class SignupMethodSelectionView extends StatelessWidget {
           child: BlocListener<SignupMethodSelectionBloc, SignupMethodSelectionState>(
             listener: (context, state) {
               if (state is EmailSelectionValid) {
-                Navigator.of(context).pushNamed(PhoneNumberView.routeName);
+                Navigator.of(context).pushNamed(SignupIntegrationView.routeName);
                 BlocProvider.of<SignupMethodSelectionBloc>(context).add(TransitionStarted());
               }
             },

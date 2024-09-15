@@ -16,13 +16,9 @@ class RetrieveToken extends UseCase<Null, NoParams> {
   @override
   Future<Either<Failure, Null>> call(NoParams params) async {
     try {
-      final token = await authenticationService.redirectToSignUp();
+      authenticationService.redirectToSignUp();
 
-      if (token == null) {
-        return Left(AthenticationFailure());
-      }
-
-      return repository.saveToken(token);
+      return Right(null);
     } on Exception catch (_) {
       return Left(AthenticationFailure());
     }

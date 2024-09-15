@@ -96,6 +96,7 @@ email_signup:
 phone_number:
   title: 'What is your phone number ?'
   phone_placeholder: 'Phone number'
+  later: 'I will do it later'
   error: 
     already_exists: 'This account already exists'
     unknown: 'An error has occured'

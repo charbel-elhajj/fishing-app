@@ -5,7 +5,6 @@ class UserRequestModel extends Equatable {
   final bool? hasSubscribedToNewsLetter;
   final String? phone;
   final String? dialCode;
-  final String? password;
   final String? firstName;
   final String? lastName;
   final DateTime? birthdate;
@@ -18,7 +17,6 @@ class UserRequestModel extends Equatable {
     this.hasSubscribedToNewsLetter,
     this.phone,
     this.dialCode,
-    this.password,
     this.firstName,
     this.lastName,
     this.birthdate,
@@ -33,7 +31,6 @@ class UserRequestModel extends Equatable {
         this.hasSubscribedToNewsLetter,
         this.phone,
         this.dialCode,
-        this.password,
         this.firstName,
         this.lastName,
         this.birthdate,
@@ -45,18 +42,19 @@ class UserRequestModel extends Equatable {
 
   @override
   String toString() {
-    return {
-      'hasSubscribedToNewsLetter': hasSubscribedToNewsLetter,
-      'phone': phone,
-      'dialCode': dialCode,
-      'password': password,
-      'firstName': firstName,
-      'lastName': lastName,
-      'birthdate': birthdate,
-      'gender': gender,
-      'level': level,
-      'country': country,
-      'language': language
-    }.toString();
+    return toJson().toString();
   }
+
+  Map<String, dynamic> toJson() => {
+        'hasSubscribedToNewsLetter': hasSubscribedToNewsLetter,
+        'phone': phone,
+        'dialCode': dialCode,
+        'firstName': firstName,
+        'lastName': lastName,
+        'birthdate': birthdate,
+        'gender': gender,
+        'level': level,
+        'country': country,
+        'language': language
+      };
 }

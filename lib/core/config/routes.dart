@@ -1,13 +1,8 @@
 import 'package:click_and_fish/core/widgets/bottom_navigation_bar_container.dart';
 import 'package:click_and_fish/features/chat/presentation/views/chat_main_view.dart';
 import 'package:click_and_fish/features/connection/presentation/views/connection_view.dart';
-import 'package:click_and_fish/features/login/presentation/views/email_login_view.dart';
 import 'package:click_and_fish/features/country_selection/presentation/views/country_selection_view.dart';
 import 'package:click_and_fish/features/login/presentation/views/login_method_selection_view.dart';
-import 'package:click_and_fish/features/login/presentation/views/reset_password_confirmation_view.dart';
-import 'package:click_and_fish/features/login/presentation/views/reset_password_sent_view.dart';
-import 'package:click_and_fish/features/login/presentation/views/reset_password_validation_view.dart';
-import 'package:click_and_fish/features/login/presentation/views/reset_password_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_details_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_menu_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
@@ -17,6 +12,7 @@ import 'package:click_and_fish/features/signup/presentation/views/level_selectio
 import 'package:click_and_fish/features/signup/presentation/views/name_input_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/phone_confirmation_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/phone_number_view.dart';
+import 'package:click_and_fish/features/signup/presentation/views/signup_integration_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/signup_method_selection_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/signup_submission_view.dart';
 import 'package:click_and_fish/features/spalsh/presentation/views/splash_view.dart';
@@ -31,11 +27,6 @@ final routes = {
   ConnectionView.routeName: (context) => const ConnectionView(),
   BottomNavigationBarContainer.routeName: (context) => const BottomNavigationBarContainer(),
   LoginMethodSelectionView.routeName: (context) => const LoginMethodSelectionView(),
-  EmailLoginView.routeName: (context) => EmailLoginView(),
-  ResetPasswordView.routeName: (context) => ResetPasswordView(),
-  ResetPasswordSentView.routeName: (context) => const ResetPasswordSentView(),
-  ResetPasswordConfirmationView.routeName: (context) => ResetPasswordConfirmationView(),
-  ResetPasswordValidationView.routeName: (context) => ResetPasswordValidationView(),
   SignupMethodSelectionView.routeName: (context) => SignupMethodSelectionView(),
   PhoneNumberView.routeName: (context) => PhoneNumberView(),
   PhoneConfirmationView.routeName: (context) => PhoneConfirmationView(),
@@ -52,4 +43,5 @@ final routes = {
   ProfileDetailsView.routeName: (context) => ProfileDetailsView(),
   ChatMainView.routeName: (context) => ChatMainView(),
   PublishInformationView.routeName: (context) => PublishInformationView(),
+  SignupIntegrationView.routeName: (context) => SignupIntegrationView(),
 };

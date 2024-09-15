@@ -1,6 +1,9 @@
+import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/phone_input.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_number_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/views/name_input_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -35,6 +38,18 @@ class PhoneNumberForm extends StatelessWidget {
             onCountryChanged: (dialCode, countryCode) => BlocProvider.of<PhoneNumberBloc>(context).add(
               CountryCodeChanged(dialCode, countryCode),
             ),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+            title: CustomText(
+              'phone_number.later'.tr(context),
+              copyWith: TextStyle(color: primaryColor, fontWeight: FontWeight.bold),
+            ),
+            trailing: Icon(
+              Icons.arrow_forward_ios,
+              color: primaryColor,
+            ),
+            onTap: () => Navigator.of(context).pushNamed(NameInputView.routeName),
           ),
         ],
       ),

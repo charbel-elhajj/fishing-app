@@ -7,10 +7,12 @@ abstract class DeepLinkState extends Equatable {
 
 class DeepLinkInitial extends DeepLinkState {}
 
-class DeepLinkReceived extends DeepLinkState {
-  final String? code;
+class DeepLinkReceived extends DeepLinkState {}
 
-  DeepLinkReceived(this.code);
+class AuthDeepLinkReceived extends DeepLinkReceived {
+  final String code;
+
+  AuthDeepLinkReceived(this.code);
 
   @override
   List<Object?> get props => [code];

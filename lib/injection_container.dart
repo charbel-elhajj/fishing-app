@@ -16,14 +16,8 @@ import 'package:click_and_fish/features/login/data/data_sources/login_local_data
 import 'package:click_and_fish/features/login/data/data_sources/login_remote_data_source.dart';
 import 'package:click_and_fish/features/login/data/repositories/login_repository_impl.dart';
 import 'package:click_and_fish/features/login/domain/repositories/login_repository.dart';
-import 'package:click_and_fish/features/login/domain/usecases/change_password.dart';
-import 'package:click_and_fish/features/login/domain/usecases/request_email_login.dart';
-import 'package:click_and_fish/features/login/domain/usecases/request_reset_password.dart';
-import 'package:click_and_fish/features/login/domain/usecases/send_reset_password_confirmation.dart';
-import 'package:click_and_fish/features/login/presentation/bloc/email_login_bloc.dart';
-import 'package:click_and_fish/features/login/presentation/bloc/reset_password_bloc.dart';
-import 'package:click_and_fish/features/login/presentation/bloc/reset_password_confirmation_bloc.dart';
-import 'package:click_and_fish/features/login/presentation/bloc/reset_password_validation_bloc.dart';
+import 'package:click_and_fish/features/login/domain/usecases/retrieve_token.dart';
+import 'package:click_and_fish/features/login/presentation/bloc/login_method_selection_bloc.dart';
 import 'package:click_and_fish/features/profile/data/data_sources/profile_remote_data_source.dart';
 import 'package:click_and_fish/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:click_and_fish/features/profile/domain/repositories/profile_repository.dart';
@@ -38,8 +32,9 @@ import 'package:click_and_fish/features/signup/data/repositories/signup_reposito
 import 'package:click_and_fish/features/signup/domain/repositories/signup_repository.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/check_phone_exists.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/request_signup.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/retrieve_access_token.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_token.dart';
-import 'package:click_and_fish/features/signup/domain/usecases/send_email_confirmation.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/send_phone_confirmation.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/birth_date_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/gender_selection_bloc.dart';
@@ -47,6 +42,7 @@ import 'package:click_and_fish/features/signup/presentation/bloc/level_selection
 import 'package:click_and_fish/features/signup/presentation/bloc/name_input_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_number_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/signup_integration_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_submission_bloc.dart';
 import 'package:click_and_fish/features/trip_search/data/data_sources/trip_search_remote_data_source.dart';
@@ -77,22 +73,14 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(DeepLinkCubit.new);
 
   // Bloc
-  GetIt.I.registerFactory(() => EmailLoginBloc(requestEmailLogin: GetIt.I()));
-  GetIt.I.registerFactory(() => ResetPasswordBloc(requestResetPassword: GetIt.I()));
   GetIt.I.registerFactory(SplashBloc.new);
   GetIt.I.registerFactory(() => CountrySelectionBloc(detectCountry: GetIt.I(), settingsCubit: GetIt.I()));
-  GetIt.I.registerFactory(
-    () => ResetPasswordConfirmationBloc(
-      sendResetPasswordConfirmation: GetIt.I(),
-      requestResetPassword: GetIt.I(),
-    ),
-  );
-  GetIt.I.registerFactory(() => ResetPasswordValidationBloc(changePassword: GetIt.I()));
   GetIt.I.registerFactory(
     () => SignupMethodSelectionBloc(
       authenticationService: GetIt.I(),
       deepLinkCubit: GetIt.I(),
       retrieveToken: GetIt.I(),
+      retrieveAccessToken: GetIt.I(),
       userCubit: GetIt.I(),
     ),
   );
@@ -109,15 +97,19 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => UserTripsBloc(fetchTrips: GetIt.I()));
   GetIt.I.registerFactory(() => ProfileMenuBloc(fetchProfile: GetIt.I()));
   GetIt.I.registerFactory(() => ChatMainBloc(fetchChats: GetIt.I()));
+  GetIt.I.registerFactory(
+    () => LoginMethodSelectionBloc(
+      authenticationService: GetIt.I(),
+      deepLinkCubit: GetIt.I(),
+      retrieveLoginToken: GetIt.I(),
+      userCubit: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerFactory(() => SignupIntegrationBloc(retrieveUser: GetIt.I()));
 
   // Use cases
-  GetIt.I.registerLazySingleton(() => RequestEmailLogin(repository: GetIt.I()));
-  GetIt.I.registerLazySingleton(() => RequestResetPassword(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));
-  GetIt.I.registerLazySingleton(() => SendResetPasswordConfirmation(repository: GetIt.I()));
-  GetIt.I.registerLazySingleton(() => ChangePassword(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => CheckPhoneExists(repository: GetIt.I()));
-  GetIt.I.registerLazySingleton(() => SendEmailConfirmation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendPhoneConfirmation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RequestSignup(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchPreviousSearch(repository: GetIt.I()));
@@ -127,6 +119,9 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => FetchProfile(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchChats(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveToken(repository: GetIt.I(), authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => RetrieveLoginToken(repository: GetIt.I(), authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => RetrieveAccessToken(repository: GetIt.I(), authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => RetrieveUser(repository: GetIt.I()));
 
   // Repository
   GetIt.I.registerLazySingleton<LoginRepository>(

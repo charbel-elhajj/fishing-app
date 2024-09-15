@@ -96,6 +96,7 @@ email_signup:
 phone_number:
   title: "Renseignez votre numéro de téléphone"
   phone_placeholder: "Numéro de téléphone"
+  later: 'Je le ferai plus tard'
   error: 
     already_exists: "Ce numéro de téléphone est déjà utilisé"
     unknown: "Une erreur est survenue"

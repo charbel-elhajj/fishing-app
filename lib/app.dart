@@ -61,7 +61,6 @@ class App extends StatelessWidget {
 
   Settings _retrieveDefaultSettings() {
     final languageLocale = Platform.localeName.split('_').first;
-    print('current language $languageLocale');
 
     return Settings(language: languageLocale, country: defaultCountryCode, selectedCountry: defaultCountryCode);
   }

@@ -28,3 +28,5 @@ class NewsletterToggled extends SignupMethodSelectionEvent {
 }
 
 class TransitionStarted extends SignupMethodSelectionEvent {}
+
+class Authenticated extends SignupMethodSelectionEvent {}
