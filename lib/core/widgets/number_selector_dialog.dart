@@ -1,4 +1,4 @@
-import 'package:fish_mate/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 
 class NumberSelectorDialog extends StatefulWidget {

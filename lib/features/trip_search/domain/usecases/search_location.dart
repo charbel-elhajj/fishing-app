@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import 'package:fish_mate/core/error/failures.dart';
-import 'package:fish_mate/core/usecases/usecase.dart';
-import 'package:fish_mate/features/trip_search/domain/entities/location.dart';
-import 'package:fish_mate/features/trip_search/domain/repositories/trip_search_repository.dart';
+import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
+import 'package:click_and_fish/features/trip_search/domain/entities/location.dart';
+import 'package:click_and_fish/features/trip_search/domain/repositories/trip_search_repository.dart';
 
 class SearchLocation extends UseCase<List<Location>, String> {
   SearchLocation({required this.repository});

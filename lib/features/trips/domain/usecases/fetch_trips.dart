@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import 'package:fish_mate/core/entities/trip.dart';
-import 'package:fish_mate/core/error/failures.dart';
-import 'package:fish_mate/core/usecases/usecase.dart';
-import 'package:fish_mate/features/trips/domain/repositories/trips_repository.dart';
+import 'package:click_and_fish/core/entities/trip.dart';
+import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
+import 'package:click_and_fish/features/trips/domain/repositories/trips_repository.dart';
 
 class FetchTrips extends UseCase<List<Trip>, NoParams> {
   final TripsRepository repository;

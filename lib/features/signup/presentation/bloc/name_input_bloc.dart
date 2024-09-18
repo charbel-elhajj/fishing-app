@@ -1,19 +1,24 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:click_and_fish/core/cubits/settings_cubit.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/cubits/user_cubit.dart';
+import 'package:click_and_fish/core/cubits/user_cubit.dart';
 import 'package:flutter/material.dart';
 
 part 'name_input_event.dart';
 part 'name_input_state.dart';
 
 class NameInputBloc extends Bloc<NameInputEvent, NameInputState> {
-  NameInputBloc({required this.userCubit}) : super(NameInputFillingForm()) {
+  NameInputBloc({
+    required this.userCubit,
+    required this.settingsCubit,
+  }) : super(NameInputFillingForm()) {
     on<NameInputSubmitted>(_onNameInputSubmitted);
   }
 
   final UserCubit userCubit;
+  final SettingsCubit settingsCubit;
 
   FutureOr<void> _onNameInputSubmitted(
     NameInputSubmitted event,
@@ -25,7 +30,12 @@ class NameInputBloc extends Bloc<NameInputEvent, NameInputState> {
         if (userCubit.state is UserSigningUp) {
           final user = (userCubit.state as UserSigningUp).user;
 
-          userCubit.updateUserRequest(user.copyWith(firstName: event.firstName, lastName: event.lastName));
+          userCubit.updateUserRequest(user.copyWith(
+            firstName: event.firstName,
+            lastName: event.lastName,
+            country: settingsCubit.state.country,
+            language: settingsCubit.state.language,
+          ));
           emit(NameInputSuccess());
           emit(NameInputFillingForm());
         } else {

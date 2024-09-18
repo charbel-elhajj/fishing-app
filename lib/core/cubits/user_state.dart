@@ -9,7 +9,14 @@ class UserState extends Equatable {
 
 class UserInitial extends UserState {}
 
-class UserLoggedIn extends UserState {}
+class UserLoggedIn extends UserState {
+  final User user;
+
+  UserLoggedIn({required this.user});
+
+  @override
+  List<Object> get props => [user];
+}
 
 class UserSigningUp extends UserState {
   final UserRequest user;

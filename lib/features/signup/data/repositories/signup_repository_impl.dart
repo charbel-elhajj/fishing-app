@@ -1,9 +1,11 @@
+import 'package:click_and_fish/core/models/user_request_model.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
+import 'package:click_and_fish/features/signup/data/models/user_model.dart';
 import 'package:dartz/dartz.dart';
-import 'package:fish_mate/core/entities/user_request.dart';
-import 'package:fish_mate/core/error/failures.dart';
-import 'package:fish_mate/features/signup/data/data_sources/signup_local_data_source.dart';
-import 'package:fish_mate/features/signup/data/data_sources/signup_remote_data_source.dart';
-import 'package:fish_mate/features/signup/domain/repositories/signup_repository.dart';
+import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/features/signup/data/data_sources/signup_local_data_source.dart';
+import 'package:click_and_fish/features/signup/data/data_sources/signup_remote_data_source.dart';
+import 'package:click_and_fish/features/signup/domain/repositories/signup_repository.dart';
 
 class SignupRepositoryImpl implements SignupRepository {
   final SignupRemoteDataSource remoteDataSource;
@@ -15,31 +17,9 @@ class SignupRepositoryImpl implements SignupRepository {
   });
 
   @override
-  Future<Either<Failure, bool>> checkEmailExitance(String email) async {
-    try {
-      final result = await remoteDataSource.checkEmailExitance(email);
-
-      return Right(result);
-    } on Exception catch (_) {
-      return Left(ServerFailure());
-    }
-  }
-
-  @override
   Future<Either<Failure, bool>> checkPhoneExitance(String phoneNumber) async {
     try {
       final result = await remoteDataSource.checkPhoneExitance(phoneNumber);
-
-      return Right(result);
-    } on Exception catch (_) {
-      return Left(ServerFailure());
-    }
-  }
-
-  @override
-  Future<Either<Failure, bool>> sendEmailConfirmation(String email, String code) async {
-    try {
-      final result = await remoteDataSource.sendEmailConfirmation(email, code);
 
       return Right(result);
     } on Exception catch (_) {
@@ -59,14 +39,37 @@ class SignupRepositoryImpl implements SignupRepository {
   }
 
   @override
-  Future<Either<Failure, Null>> saveToken(String token) async {
-    remoteDataSource.saveToken(token);
-    localDataSource.updateToken(token);
-    return Right(null);
+  Future<Either<Failure, Null>> requestSignup(UserRequestModel request) async {
+    try {
+      await remoteDataSource.requestSignup(request);
+
+      return Right(null);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
   }
 
   @override
-  Future<Either<Failure, Null>> requestSignup(UserRequest request) {
-    throw UnimplementedError();
+  Future<Either<Failure, UserModel>> retrieveUser() async {
+    try {
+      return Right(
+        UserModel(
+          firstName: 'firstName',
+          lastName: 'lastName',
+          email: 'email',
+          birthDate: 0,
+          gender: Genders.male,
+          phone: 'phone',
+          hasVerifiedEmail: false,
+          country: 'FR',
+          language: 'fr',
+        ),
+      );
+      // final response = await remoteDataSource.retrieveUser();
+
+      // return Right(response);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
   }
 }

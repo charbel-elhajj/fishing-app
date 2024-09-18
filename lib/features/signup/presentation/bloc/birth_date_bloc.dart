@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/cubits/user_cubit.dart';
+import 'package:click_and_fish/core/cubits/user_cubit.dart';
 
 part 'birth_date_event.dart';
 part 'birth_date_state.dart';

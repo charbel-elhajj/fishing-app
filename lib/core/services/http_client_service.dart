@@ -1,16 +1,17 @@
+import 'package:click_and_fish/core/services/authentication_service.dart';
 import 'package:dio/dio.dart';
 
 class HttpClientService {
   final Dio httpClient;
   final String url;
   final String? userAgent;
-  String? jwt;
   String? locale;
+  final AuthenticationService authenticationService;
 
   HttpClientService({
     required this.url,
+    required this.authenticationService,
     this.userAgent,
-    this.jwt,
     this.locale,
     List<Interceptor> inteterceptors = const [],
   }) : httpClient = Dio(
@@ -19,8 +20,9 @@ class HttpClientService {
           ),
         )..interceptors.addAll(inteterceptors);
 
-  Options _generateRequestionOptions(RequestOptions config) {
-    if (jwt != null) {
+  Future<Options> _generateRequestionOptions(RequestOptions config) async {
+    final jwt = await _validAccesToken;
+    if (await jwt != null) {
       config.headers['Authorization'] = 'Bearer ${jwt!}';
     }
 
@@ -35,42 +37,44 @@ class HttpClientService {
     return Options(headers: config.headers);
   }
 
-  Future<Response> post(RequestOptions config) {
+  Future<Response> post(RequestOptions config) async {
     return httpClient.post(
       config.path,
       data: config.data,
-      options: _generateRequestionOptions(config),
+      options: await _generateRequestionOptions(config),
     );
   }
 
-  Future<Response> patch(RequestOptions config) {
+  Future<Response> patch(RequestOptions config) async {
     return httpClient.patch(
       config.path,
       data: config.data,
-      options: _generateRequestionOptions(config),
+      options: await _generateRequestionOptions(config),
     );
   }
 
-  Future<Response> put(RequestOptions config) {
+  Future<Response> put(RequestOptions config) async {
     return httpClient.put(
       config.path,
       data: config.data,
-      options: _generateRequestionOptions(config),
+      options: await _generateRequestionOptions(config),
     );
   }
 
-  Future<Response> get(RequestOptions config) {
+  Future<Response> get(RequestOptions config) async {
     return httpClient.get(
       config.path,
-      options: _generateRequestionOptions(config),
+      options: await _generateRequestionOptions(config),
     );
   }
 
-  Future<Response> delete(RequestOptions config) {
+  Future<Response> delete(RequestOptions config) async {
     return httpClient.delete(
       config.path,
       data: config.data,
-      options: _generateRequestionOptions(config),
+      options: await _generateRequestionOptions(config),
     );
   }
+
+  Future<String?> get _validAccesToken => authenticationService.getValidAccessToken();
 }

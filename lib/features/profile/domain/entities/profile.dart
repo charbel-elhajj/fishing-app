@@ -1,5 +1,5 @@
-import 'package:fish_mate/core/utils/enums.dart';
-import 'package:fish_mate/features/profile/domain/entities/boat.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
+import 'package:click_and_fish/features/profile/domain/entities/boat.dart';
 
 class Profile {
   Profile({

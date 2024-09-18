@@ -1,9 +1,9 @@
-import 'package:fish_mate/core/widgets/loader.dart';
-import 'package:fish_mate/features/trip_search/domain/entities/trip_search_request.dart';
-import 'package:fish_mate/features/trip_search/presentation/bloc/search_result_bloc.dart';
-import 'package:fish_mate/features/trip_search/presentation/widgets/search_filters_summary.dart';
-import 'package:fish_mate/features/trip_search/presentation/widgets/trip_list_item.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/trip_search/domain/entities/trip_search_request.dart';
+import 'package:click_and_fish/features/trip_search/presentation/bloc/search_result_bloc.dart';
+import 'package:click_and_fish/features/trip_search/presentation/widgets/search_filters_summary.dart';
+import 'package:click_and_fish/features/trip_search/presentation/widgets/trip_list_item.dart';
+import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

@@ -1,5 +1,5 @@
-import 'package:fish_mate/core/entities/fisher.dart';
-import 'package:fish_mate/core/utils/enums.dart';
+import 'package:click_and_fish/core/entities/fisher.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'fisher_model.g.dart';

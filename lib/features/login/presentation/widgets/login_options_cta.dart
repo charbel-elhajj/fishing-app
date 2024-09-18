@@ -1,7 +1,8 @@
-import 'package:fish_mate/core/style/colors.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/features/login/presentation/views/email_login_view.dart';
+import 'package:click_and_fish/core/style/colors.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/features/login/presentation/bloc/login_method_selection_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginOptionsCta extends StatelessWidget {
   const LoginOptionsCta({super.key});
@@ -13,7 +14,7 @@ class LoginOptionsCta extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, EmailLoginView.routeName),
+            onPressed: () => BlocProvider.of<LoginMethodSelectionBloc>(context).add(EmailLoginButtonPressed()),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

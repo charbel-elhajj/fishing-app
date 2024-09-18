@@ -1,9 +1,9 @@
-import 'package:fish_mate/core/style/colors.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/core/entities/trip.dart';
-import 'package:fish_mate/features/trip_search/presentation/widgets/duration_timeline.dart';
-import 'package:fish_mate/features/trip_search/presentation/widgets/fisher_row_summary.dart';
+import 'package:click_and_fish/core/style/colors.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/entities/trip.dart';
+import 'package:click_and_fish/features/trip_search/presentation/widgets/duration_timeline.dart';
+import 'package:click_and_fish/features/trip_search/presentation/widgets/fisher_row_summary.dart';
 import 'package:flutter/material.dart';
 
 class TripListItem extends StatelessWidget {

@@ -1,16 +1,9 @@
-import 'package:fish_mate/core/services/local_storage_service.dart';
+import 'package:click_and_fish/core/services/local_storage_service.dart';
 
-abstract class SignupLocalDataSource {
-  Future<void> updateToken(String token);
-}
+abstract class SignupLocalDataSource {}
 
 class SignupLocalDataSourceImpl implements SignupLocalDataSource {
   SignupLocalDataSourceImpl({required this.service});
 
   final LocalStorageService service;
-
-  @override
-  Future<void> updateToken(String token) {
-    return service.write(LocalStorageService.tokenKey, token);
-  }
 }

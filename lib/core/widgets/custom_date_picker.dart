@@ -1,5 +1,5 @@
-import 'package:fish_mate/core/entities/supported_date_format.dart';
-import 'package:fish_mate/core/utils/show_custom_date_picker.dart';
+import 'package:click_and_fish/core/entities/supported_date_format.dart';
+import 'package:click_and_fish/core/utils/show_custom_date_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 

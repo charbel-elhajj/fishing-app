@@ -1,6 +1,6 @@
-import 'package:fish_mate/core/style/text_style.dart';
-import 'package:fish_mate/core/utils/launch_url.dart';
-import 'package:fish_mate/core/widgets/custom_checkbox.dart';
+import 'package:click_and_fish/core/style/text_style.dart';
+import 'package:click_and_fish/core/utils/launch_url.dart';
+import 'package:click_and_fish/core/widgets/custom_checkbox.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 

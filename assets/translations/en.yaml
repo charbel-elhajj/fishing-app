@@ -80,6 +80,7 @@ signup_method_selection:
   i_have_read_and_accept: "I have read and agreed to "
   conditions_of_use: "the terms of service"
   personal_data_processing: "the privacy policy"
+  news_letter_text: 'I would like to recieve information about offers and Fishmate gifts.'
 
 email_signup:
   title: 'What is your email ?'
@@ -95,6 +96,7 @@ email_signup:
 phone_number:
   title: 'What is your phone number ?'
   phone_placeholder: 'Phone number'
+  later: 'I will do it later'
   error: 
     already_exists: 'This account already exists'
     unknown: 'An error has occured'

@@ -1,4 +1,4 @@
-import 'package:fish_mate/core/utils/enums.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
 
 class Boat {
   Boat({

@@ -1,12 +1,12 @@
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/features/connection/presentation/views/connection_view.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/features/connection/presentation/views/connection_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/loader.dart';
-import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
-import 'package:fish_mate/features/country_selection/presentation/widgets/country_selector.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/country_selection/presentation/bloc/country_selection_bloc.dart';
+import 'package:click_and_fish/features/country_selection/presentation/widgets/country_selector.dart';
+import 'package:click_and_fish/injection_manager.dart';
 
 class CountrySelectionView extends StatelessWidget {
   const CountrySelectionView({super.key});

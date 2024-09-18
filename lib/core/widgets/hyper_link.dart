@@ -1,4 +1,4 @@
-import 'package:fish_mate/core/style/text_style.dart';
+import 'package:click_and_fish/core/style/text_style.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 

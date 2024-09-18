@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/usecases/usecase.dart';
-import 'package:fish_mate/features/trip_search/domain/entities/location.dart';
-import 'package:fish_mate/features/trip_search/domain/usecases/fetch_previous_search.dart';
-import 'package:fish_mate/features/trip_search/domain/usecases/search_location.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
+import 'package:click_and_fish/features/trip_search/domain/entities/location.dart';
+import 'package:click_and_fish/features/trip_search/domain/usecases/fetch_previous_search.dart';
+import 'package:click_and_fish/features/trip_search/domain/usecases/search_location.dart';
 
 part 'location_search_event.dart';
 part 'location_search_state.dart';

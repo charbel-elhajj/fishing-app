@@ -1,8 +1,8 @@
-import 'package:fish_mate/core/utils/constants.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/constants.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fish_mate/features/country_selection/presentation/bloc/country_selection_bloc.dart';
+import 'package:click_and_fish/features/country_selection/presentation/bloc/country_selection_bloc.dart';
 
 class CountrySelector extends StatelessWidget {
   const CountrySelector({

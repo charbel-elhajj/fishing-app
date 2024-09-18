@@ -1,7 +1,7 @@
-import 'package:fish_mate/core/models/fisher_model.dart';
-import 'package:fish_mate/core/models/money_model.dart';
-import 'package:fish_mate/features/trip_search/data/models/location_model.dart';
-import 'package:fish_mate/core/entities/trip.dart';
+import 'package:click_and_fish/core/models/fisher_model.dart';
+import 'package:click_and_fish/core/models/money_model.dart';
+import 'package:click_and_fish/features/trip_search/data/models/location_model.dart';
+import 'package:click_and_fish/core/entities/trip.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'trip_model.g.dart';

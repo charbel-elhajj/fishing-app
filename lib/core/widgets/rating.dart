@@ -1,4 +1,4 @@
-import 'package:fish_mate/core/style/colors.dart';
+import 'package:click_and_fish/core/style/colors.dart';
 import 'package:flutter/material.dart';
 
 import 'custom_text.dart';

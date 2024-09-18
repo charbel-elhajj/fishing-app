@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/cubits/settings_cubit.dart';
-import 'package:fish_mate/features/trip_search/domain/entities/location.dart';
-import 'package:fish_mate/features/trip_search/domain/entities/trip_search_request.dart';
+import 'package:click_and_fish/core/cubits/settings_cubit.dart';
+import 'package:click_and_fish/features/trip_search/domain/entities/location.dart';
+import 'package:click_and_fish/features/trip_search/domain/entities/trip_search_request.dart';
 import 'package:flutter/material.dart';
 
 part 'search_event.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:fish_mate/core/style/colors.dart';
+import 'package:click_and_fish/core/style/colors.dart';
 
 final headline1Style = GoogleFonts.roboto().copyWith(
   fontSize: 29,

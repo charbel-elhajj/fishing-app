@@ -1,5 +1,5 @@
-import 'package:fish_mate/app.dart';
-import 'package:fish_mate/initial_setup.dart';
+import 'package:click_and_fish/app.dart';
+import 'package:click_and_fish/initial_setup.dart';
 import 'package:flutter/material.dart';
 
 void main() async {

@@ -1,12 +1,12 @@
-import 'package:fish_mate/features/chat/presentation/views/chat_main_view.dart';
-import 'package:fish_mate/features/profile/presentation/views/profile_menu_view.dart';
-import 'package:fish_mate/features/publish/presentation/views/publish_information_view.dart';
-import 'package:fish_mate/features/trip_search/presentation/views/search_view.dart';
-import 'package:fish_mate/features/trips/presentation/views/user_trips_view.dart';
+import 'package:click_and_fish/features/chat/presentation/views/chat_main_view.dart';
+import 'package:click_and_fish/features/profile/presentation/views/profile_menu_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
+import 'package:click_and_fish/features/trip_search/presentation/views/search_view.dart';
+import 'package:click_and_fish/features/trips/presentation/views/user_trips_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
-import 'package:fish_mate/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
 
 class BottomNavigationBarContainer extends StatelessWidget {
   const BottomNavigationBarContainer({super.key});

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:fish_mate/core/usecases/usecase.dart';
-import 'package:fish_mate/features/chat/domain/usecases/fetch_chats.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
+import 'package:click_and_fish/features/chat/domain/usecases/fetch_chats.dart';
 
 part 'chat_main_event.dart';
 part 'chat_main_state.dart';

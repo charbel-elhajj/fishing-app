@@ -5,9 +5,15 @@ class Settings extends Equatable {
   final String language;
   final String country;
 
-  Settings({required this.language, required this.country});
+  Settings({
+    required this.language,
+    required this.country,
+  });
 
-  Settings copyWith({required String? language, required String? country}) {
+  Settings copyWith({
+    String? language,
+    String? country,
+  }) {
     return Settings(
       language: language ?? this.language,
       country: country ?? this.country,

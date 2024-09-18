@@ -1,11 +1,11 @@
-import 'package:fish_mate/core/utils/extensions.dart';
-import 'package:fish_mate/core/widgets/custom_text.dart';
-import 'package:fish_mate/core/widgets/loader.dart';
-import 'package:fish_mate/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
-import 'package:fish_mate/features/signup/presentation/views/password_creation_view.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/phone_confirmation_cta.dart';
-import 'package:fish_mate/features/signup/presentation/widgets/phone_confirmation_form.dart';
-import 'package:fish_mate/injection_manager.dart';
+import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/views/name_input_view.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/phone_confirmation_cta.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/phone_confirmation_form.dart';
+import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -29,7 +29,7 @@ class PhoneConfirmationView extends StatelessWidget {
         body: BlocListener<PhoneConfirmationBloc, PhoneConfirmationState>(
           listener: (context, state) {
             if (state is PhoneConfirmationSuccess) {
-              Navigator.of(context).pushNamed(PasswordCreationView.routeName);
+              Navigator.of(context).pushNamed(NameInputView.routeName);
             }
           },
           child: BlocBuilder<PhoneConfirmationBloc, PhoneConfirmationState>(
