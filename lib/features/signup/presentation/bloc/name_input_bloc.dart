@@ -33,7 +33,7 @@ class NameInputBloc extends Bloc<NameInputEvent, NameInputState> {
           userCubit.updateUserRequest(user.copyWith(
             firstName: event.firstName,
             lastName: event.lastName,
-            country: settingsCubit.state.selectedCountry,
+            country: settingsCubit.state.country,
             language: settingsCubit.state.language,
           ));
           emit(NameInputSuccess());

@@ -45,6 +45,7 @@ import 'package:click_and_fish/features/signup/presentation/bloc/phone_number_bl
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_integration_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_submission_bloc.dart';
+import 'package:click_and_fish/features/splash/domain/usecases/check_valid_token.dart';
 import 'package:click_and_fish/features/trip_search/data/data_sources/trip_search_remote_data_source.dart';
 import 'package:click_and_fish/features/trip_search/data/repositories/trip_search_repository_impl.dart';
 import 'package:click_and_fish/features/trip_search/domain/repositories/trip_search_repository.dart';
@@ -62,7 +63,7 @@ import 'package:click_and_fish/features/trips/presentation/bloc/user_trips_bloc.
 import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:click_and_fish/features/country_selection/presentation/bloc/country_selection_bloc.dart';
-import 'package:click_and_fish/features/spalsh/presentation/bloc/splash_bloc.dart';
+import 'package:click_and_fish/features/splash/presentation/bloc/splash_bloc.dart';
 
 Future<void> init() async {
   const apiUrl = 'http://localhost:8080';
@@ -73,7 +74,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(DeepLinkCubit.new);
 
   // Bloc
-  GetIt.I.registerFactory(SplashBloc.new);
+  GetIt.I.registerFactory(() => SplashBloc(checkValidToken: GetIt.I()));
   GetIt.I.registerFactory(() => CountrySelectionBloc(detectCountry: GetIt.I(), settingsCubit: GetIt.I()));
   GetIt.I.registerFactory(
     () => SignupMethodSelectionBloc(
@@ -105,7 +106,13 @@ Future<void> init() async {
       userCubit: GetIt.I(),
     ),
   );
-  GetIt.I.registerFactory(() => SignupIntegrationBloc(retrieveUser: GetIt.I()));
+  GetIt.I.registerFactory(
+    () => SignupIntegrationBloc(
+      retrieveUser: GetIt.I(),
+      userCubit: GetIt.I(),
+      settingsCubit: GetIt.I(),
+    ),
+  );
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));
@@ -122,6 +129,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => RetrieveLoginToken(repository: GetIt.I(), authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveAccessToken(repository: GetIt.I(), authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveUser(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => CheckValidToken(authenticationService: GetIt.I()));
 
   // Repository
   GetIt.I.registerLazySingleton<LoginRepository>(
@@ -194,10 +202,10 @@ Future<void> init() async {
   //! Core
 
   // Services
-  GetIt.I.registerLazySingleton(() => HttpClientService(url: apiUrl));
+  GetIt.I.registerLazySingleton(() => HttpClientService(url: apiUrl, authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(LocalStorageService.new);
   GetIt.I.registerLazySingleton(CoutryDetectionService.new);
-  GetIt.I.registerLazySingleton(() => AuthenticationService(appAuth: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => AuthenticationService(appAuth: GetIt.I(), localStorageService: GetIt.I()));
   GetIt.I.registerLazySingleton(LocationService.new);
 
   //! External Dependencies

@@ -10,7 +10,5 @@ abstract class SignupRepository {
 
   Future<Either<Failure, Null>> requestSignup(UserRequest request);
 
-  Future<Either<Failure, Null>> saveToken(String token);
-
   Future<Either<Failure, User>> retrieveUser();
 }

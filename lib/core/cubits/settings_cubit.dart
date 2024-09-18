@@ -8,7 +8,6 @@ class SettingsCubit extends Cubit<Settings> {
           Settings(
             language: defaultLocale.languageCode,
             country: defaultCountryCode,
-            selectedCountry: defaultCountryCode,
           ),
         );
 

@@ -11,8 +11,6 @@ abstract class SignupRemoteDataSource {
 
   Future<void> requestSignup(UserRequestModel request);
 
-  void saveToken(String token);
-
   Future<UserModel> retrieveUser();
 }
 
@@ -47,11 +45,6 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
       path: '/user',
       data: data,
     ));
-  }
-
-  @override
-  void saveToken(String token) async {
-    client.jwt = token;
   }
 
   @override

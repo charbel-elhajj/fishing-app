@@ -33,7 +33,7 @@ class CountrySelectionBloc extends Bloc<CountrySelectionEvent, CountrySelectionS
     result.fold(
       (l) => emit(const CountrySelectorDisplayed()),
       (r) {
-        settingsCubit.updateSettings(settingsCubit.state.copyWith(selectedCountry: r));
+        settingsCubit.updateSettings(settingsCubit.state.copyWith(country: r));
         emit(CountrySelectionLocationFetched(r));
       },
     );
@@ -44,7 +44,7 @@ class CountrySelectionBloc extends Bloc<CountrySelectionEvent, CountrySelectionS
   }
 
   FutureOr<void> _onSubmitCountry(SubmitCountry event, Emitter<CountrySelectionState> emit) {
-    settingsCubit.updateSettings(settingsCubit.state.copyWith(selectedCountry: event.country));
+    settingsCubit.updateSettings(settingsCubit.state.copyWith(country: event.country));
     emit(CountrySelectionLocationFetched(event.country));
   }
 }

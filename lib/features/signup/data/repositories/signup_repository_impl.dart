@@ -1,4 +1,5 @@
 import 'package:click_and_fish/core/models/user_request_model.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:click_and_fish/features/signup/data/models/user_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:click_and_fish/core/error/failures.dart';
@@ -38,13 +39,6 @@ class SignupRepositoryImpl implements SignupRepository {
   }
 
   @override
-  Future<Either<Failure, Null>> saveToken(String token) async {
-    remoteDataSource.saveToken(token);
-    localDataSource.updateToken(token);
-    return Right(null);
-  }
-
-  @override
   Future<Either<Failure, Null>> requestSignup(UserRequestModel request) async {
     try {
       await remoteDataSource.requestSignup(request);
@@ -58,9 +52,22 @@ class SignupRepositoryImpl implements SignupRepository {
   @override
   Future<Either<Failure, UserModel>> retrieveUser() async {
     try {
-      final response = await remoteDataSource.retrieveUser();
+      return Right(
+        UserModel(
+          firstName: 'firstName',
+          lastName: 'lastName',
+          email: 'email',
+          birthDate: 0,
+          gender: Genders.male,
+          phone: 'phone',
+          hasVerifiedEmail: false,
+          country: 'FR',
+          language: 'fr',
+        ),
+      );
+      // final response = await remoteDataSource.retrieveUser();
 
-      return Right(response);
+      // return Right(response);
     } on Exception catch (_) {
       return Left(ServerFailure());
     }

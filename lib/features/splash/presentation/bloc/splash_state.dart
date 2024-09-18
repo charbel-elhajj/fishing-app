@@ -11,6 +11,10 @@ class SplashLoadInProgress extends SplashState {
   const SplashLoadInProgress();
 }
 
-class SplashLoadInSuccess extends SplashState {
-  const SplashLoadInSuccess();
+class TokenRetrievalSuccess extends SplashState {
+  const TokenRetrievalSuccess();
+}
+
+class TokenRetrievalFailure extends SplashState {
+  const TokenRetrievalFailure();
 }

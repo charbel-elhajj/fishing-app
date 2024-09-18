@@ -7,13 +7,13 @@ import 'package:click_and_fish/core/cubits/settings_cubit.dart';
 import 'package:click_and_fish/core/cubits/user_cubit.dart';
 import 'package:click_and_fish/core/style/theme.dart';
 import 'package:click_and_fish/core/utils/constants.dart';
+import 'package:click_and_fish/features/splash/presentation/views/splash_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_i18n/flutter_i18n.dart';
 // ignore: depend_on_referenced_packages
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:click_and_fish/features/spalsh/presentation/views/splash_view.dart';
 
 class App extends StatelessWidget {
   const App({super.key, this.home});
@@ -62,7 +62,7 @@ class App extends StatelessWidget {
   Settings _retrieveDefaultSettings() {
     final languageLocale = Platform.localeName.split('_').first;
 
-    return Settings(language: languageLocale, country: defaultCountryCode, selectedCountry: defaultCountryCode);
+    return Settings(language: languageLocale, country: defaultCountryCode);
   }
 
   List<LocalizationsDelegate> _retrieveLocalizationDelegates(BuildContext context, Locale locale) {

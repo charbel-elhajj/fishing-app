@@ -15,7 +15,7 @@ import 'package:click_and_fish/features/signup/presentation/views/phone_number_v
 import 'package:click_and_fish/features/signup/presentation/views/signup_integration_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/signup_method_selection_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/signup_submission_view.dart';
-import 'package:click_and_fish/features/spalsh/presentation/views/splash_view.dart';
+import 'package:click_and_fish/features/splash/presentation/views/splash_view.dart';
 import 'package:click_and_fish/features/trip_search/presentation/views/loaction_search_view.dart';
 import 'package:click_and_fish/features/trip_search/presentation/views/search_result_view.dart';
 import 'package:click_and_fish/features/trip_search/presentation/views/search_view.dart';

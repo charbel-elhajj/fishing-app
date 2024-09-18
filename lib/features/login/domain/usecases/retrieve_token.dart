@@ -22,7 +22,7 @@ class RetrieveLoginToken extends UseCase<Null, NoParams> {
         return Left(AthenticationFailure());
       }
 
-      return repository.saveToken(token);
+      return Right(null);
     } on Exception catch (_) {
       return Left(AthenticationFailure());
     }
