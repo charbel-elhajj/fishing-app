@@ -33,7 +33,7 @@ class FishMateObserver extends BlocObserver {
   @override
   void onClose(BlocBase bloc) {
     if (bloc is SignupMethodSelectionBloc) {
-      _userCubit.exitSignup();
+      _userCubit.goToInitialState();
     } else if (bloc is PhoneNumberBloc) {
       _userCubit.updateUserRequest(_currentUserRequest.deleteField(dialCode: true, phone: true));
     } else if (bloc is NameInputBloc) {

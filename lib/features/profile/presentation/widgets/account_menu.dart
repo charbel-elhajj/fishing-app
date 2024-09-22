@@ -1,8 +1,10 @@
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/features/profile/domain/entities/profile.dart';
+import 'package:click_and_fish/features/profile/presentation/bloc/profile_menu_bloc.dart';
 import 'package:click_and_fish/features/profile/presentation/widgets/menu_list_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AccountMenu extends StatelessWidget {
   const AccountMenu({required this.profile, super.key});
@@ -60,7 +62,7 @@ class AccountMenu extends StatelessWidget {
         ),
         divider,
         MenuListTile(
-          callback: () {},
+          callback: () => BlocProvider.of<ProfileMenuBloc>(context).add(LogoutButtonPushed()),
           text: 'profile.account.logout'.tr(context),
           isDanger: true,
         ),

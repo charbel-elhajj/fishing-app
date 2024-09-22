@@ -18,7 +18,7 @@ class UserCubit extends Cubit<UserState> {
     emit(UserSigningUp(user: UserRequest()));
   }
 
-  void exitSignup() {
+  void goToInitialState() {
     emit(UserInitial());
   }
 

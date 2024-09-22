@@ -8,3 +8,5 @@ class ProfileMenuEvent extends Equatable {
 }
 
 class PageLoaded extends ProfileMenuEvent {}
+
+class LogoutButtonPushed extends ProfileMenuEvent {}
