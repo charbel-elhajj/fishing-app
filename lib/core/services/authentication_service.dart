@@ -16,6 +16,7 @@ class AuthenticationService {
 
   static const accessTokenKey = 'accessToken';
   static const refreshTokenKey = 'refreshToken';
+  static const idTokenKey = 'idToken';
   String? jwt;
 
   void redirectToSignUp() async {
@@ -29,6 +30,7 @@ class AuthenticationService {
       AuthorizationTokenRequest(
         clientId,
         redirectUri,
+        issuer: issuer,
         discoveryUrl: discoveryUrl,
         scopes: scopes,
       ),
@@ -44,6 +46,7 @@ class AuthenticationService {
       TokenRequest(
         clientId,
         redirectUri,
+        issuer: issuer,
         authorizationCode: code,
         discoveryUrl: discoveryUrl,
         scopes: scopes,
@@ -59,12 +62,14 @@ class AuthenticationService {
     jwt = tokenResponse.accessToken;
     localStorageService.write(accessTokenKey, tokenResponse.accessToken);
     localStorageService.write(refreshTokenKey, tokenResponse.refreshToken);
+    localStorageService.write(idTokenKey, tokenResponse.idToken);
   }
 
   void _deleteToken() {
     jwt = null;
     localStorageService.delete(accessTokenKey);
     localStorageService.delete(refreshTokenKey);
+    localStorageService.delete(idTokenKey);
   }
 
   Map<String, dynamic> _parseJwt(String token) {
@@ -124,5 +129,16 @@ class AuthenticationService {
       _deleteToken();
       throw RefreshTokenNotFoundException();
     }
+  }
+
+  Future<void> endSession() async {
+    final response = await appAuth.endSession(
+      EndSessionRequest(
+        issuer: issuer,
+        discoveryUrl: discoveryUrl,
+      ),
+    );
+    print(response.state);
+    _deleteToken();
   }
 }

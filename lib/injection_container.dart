@@ -22,6 +22,7 @@ import 'package:click_and_fish/features/profile/data/data_sources/profile_remote
 import 'package:click_and_fish/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:click_and_fish/features/profile/domain/repositories/profile_repository.dart';
 import 'package:click_and_fish/features/profile/domain/usecases/fetch_profile.dart';
+import 'package:click_and_fish/features/profile/domain/usecases/log_out.dart';
 import 'package:click_and_fish/features/profile/presentation/bloc/profile_menu_bloc.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_remote_data_source.dart';
 import 'package:click_and_fish/features/publish/data/repositories/publish_repository_impl.dart';
@@ -96,7 +97,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => SearchResultBloc(searchTrip: GetIt.I()));
   GetIt.I.registerFactory(() => LocationSearchBloc(fetchPreviousSearch: GetIt.I(), searchLocation: GetIt.I()));
   GetIt.I.registerFactory(() => UserTripsBloc(fetchTrips: GetIt.I()));
-  GetIt.I.registerFactory(() => ProfileMenuBloc(fetchProfile: GetIt.I()));
+  GetIt.I.registerFactory(() => ProfileMenuBloc(fetchProfile: GetIt.I(), logOut: GetIt.I()));
   GetIt.I.registerFactory(() => ChatMainBloc(fetchChats: GetIt.I()));
   GetIt.I.registerFactory(
     () => LoginMethodSelectionBloc(
@@ -130,6 +131,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => RetrieveAccessToken(repository: GetIt.I(), authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveUser(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => CheckValidToken(authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => LogOut(authenticationService: GetIt.I()));
 
   // Repository
   GetIt.I.registerLazySingleton<LoginRepository>(

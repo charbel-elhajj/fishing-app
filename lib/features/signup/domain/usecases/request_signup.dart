@@ -11,6 +11,8 @@ class RequestSignup extends UseCase<Null, UserRequest> {
 
   @override
   Future<Either<Failure, Null>> call(UserRequest params) async {
+    print(params);
+    print(params.isComplete);
     if (params.isComplete) {
       return await repository.requestSignup(params);
     }

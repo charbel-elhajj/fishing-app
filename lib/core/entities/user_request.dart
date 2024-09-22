@@ -3,7 +3,7 @@ import 'package:click_and_fish/core/utils/enums.dart';
 
 class UserRequest extends UserRequestModel {
   UserRequest({
-    super.hasSubscribedToNewsLetter,
+    super.hasSubscribedToNewsLetter = true,
     super.phone,
     super.dialCode,
     super.firstName,

@@ -26,7 +26,10 @@ class SignupSubmissionBloc extends Bloc<SignupSubmissionEvent, SignupSubmissionS
       final result = await requestSignup(request);
 
       result.fold(
-        (l) => emit(SignupSubmissionFailure()),
+        (l) {
+          print(l);
+          emit(SignupSubmissionFailure());
+        },
         (r) => emit(SignupSubmissionSuccess()),
       );
     } else {
