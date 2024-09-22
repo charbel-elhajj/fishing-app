@@ -307,3 +307,9 @@ publish_info:
     title: "Système de communication : "
     body: "un moyen de communication fonctionnel (radio ou téléphone portable étanche)."
   cta: "Publier Un Sortie"
+
+newsletter:
+  title: "Gardons le contact"
+  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Fishmate."
+  disclaimer: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Click&Fish ou en cliquant sur le lien dans la newsletter."
+  cta: "Suivant"

@@ -41,6 +41,7 @@ import 'package:click_and_fish/features/signup/presentation/bloc/birth_date_bloc
 import 'package:click_and_fish/features/signup/presentation/bloc/gender_selection_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/level_selection_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/name_input_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/newsletter_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_number_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_integration_bloc.dart';
@@ -114,6 +115,7 @@ Future<void> init() async {
       settingsCubit: GetIt.I(),
     ),
   );
+  GetIt.I.registerFactory(() => NewsletterBloc(userCubit: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));

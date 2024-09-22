@@ -23,14 +23,12 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
           SignupMethodSelectionSubmittingChoice(
             checkedConditions: false,
             checkedPrivacyPolicy: false,
-            hasRefusedoNewsLetter: false,
           ),
         ) {
     on<EmailSignupButtonPressed>(_onEmailSignupButtonPressed);
     on<ConditionsAgreementToggled>(_onConditionsAgreementToggled);
     on<PrivacyPolicyToggled>(_onPrivacyPolicyToggled);
     on<TransitionStarted>(_onTransitionStarted);
-    on<NewsletterToggled>(_onNewsletterToggled);
     on<Authenticated>(_onAuthenticated);
     deepLinkCubit.stream.listen((event) {
       if (event is AuthDeepLinkReceived) {
@@ -58,7 +56,6 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
       emit(SignupMethodSelectionError(
         checkedConditions: checkedConditions,
         checkedPrivacyPolicy: checkedPrivacyPolicy,
-        hasRefusedoNewsLetter: currentState.hasRefusedoNewsLetter,
       ));
     }
   }
@@ -87,14 +84,8 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
       emit(SignupMethodSelectionSubmittingChoice(
         checkedConditions: true,
         checkedPrivacyPolicy: true,
-        hasRefusedoNewsLetter: (state as EmailSelectionValid).hasRefusedoNewsLetter,
       ));
     }
-  }
-
-  FutureOr<void> _onNewsletterToggled(NewsletterToggled event, Emitter<SignupMethodSelectionState> emit) {
-    final currentState = state as SignupMethodSelectionSubmittingChoice;
-    emit(currentState.copyWith(hasRefusedoNewsLetter: event.value));
   }
 
   void _authenticate(String code) async {
@@ -111,7 +102,6 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
       EmailSelectionValid(
         checkedConditions: true,
         checkedPrivacyPolicy: true,
-        hasRefusedoNewsLetter: (state as SignupMethodSelectionSubmittingChoice).hasRefusedoNewsLetter,
       ),
     );
   }
