@@ -10,6 +10,7 @@ import 'package:click_and_fish/features/signup/presentation/views/birth_date_vie
 import 'package:click_and_fish/features/signup/presentation/views/gender_selection_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/level_selection_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/name_input_view.dart';
+import 'package:click_and_fish/features/signup/presentation/views/newsletter_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/phone_confirmation_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/phone_number_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/signup_integration_view.dart';
@@ -44,4 +45,5 @@ final routes = {
   ChatMainView.routeName: (context) => ChatMainView(),
   PublishInformationView.routeName: (context) => PublishInformationView(),
   SignupIntegrationView.routeName: (context) => SignupIntegrationView(),
+  NewsletterView.routeName: (context) => NewsletterView(),
 };
