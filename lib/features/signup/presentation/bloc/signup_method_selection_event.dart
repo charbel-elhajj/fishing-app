@@ -9,6 +9,8 @@ class SignupMethodSelectionEvent extends Equatable {
 
 class EmailSignupButtonPressed extends SignupMethodSelectionEvent {}
 
+class GoogleSignupButtonPressed extends SignupMethodSelectionEvent {}
+
 class ConditionsAgreementToggled extends SignupMethodSelectionEvent {
   final bool value;
 

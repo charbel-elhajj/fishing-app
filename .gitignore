@@ -56,3 +56,6 @@ node_modules
 # vscode
 .vscode
 generate_feature.js
+
+# environement
+.env.staging

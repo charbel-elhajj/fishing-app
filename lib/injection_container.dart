@@ -1,6 +1,8 @@
 import 'package:click_and_fish/core/cubits/deep_link_cubit.dart';
+import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/cubits/settings_cubit.dart';
 import 'package:click_and_fish/core/cubits/user_cubit.dart';
+import 'package:click_and_fish/core/interceptors/http_interceptor.dart';
 import 'package:click_and_fish/core/services/authentication_service.dart';
 import 'package:click_and_fish/core/services/coutry_detection_service.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
@@ -63,17 +65,25 @@ import 'package:click_and_fish/features/trips/domain/repositories/trips_reposito
 import 'package:click_and_fish/features/trips/domain/usecases/fetch_trips.dart';
 import 'package:click_and_fish/features/trips/presentation/bloc/user_trips_bloc.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get_it/get_it.dart';
 import 'package:click_and_fish/features/country_selection/presentation/bloc/country_selection_bloc.dart';
 import 'package:click_and_fish/features/splash/presentation/bloc/splash_bloc.dart';
 
 Future<void> init() async {
-  const apiUrl = 'http://localhost:8080';
+  final ssoIssuer = dotenv.get('SSO_ISSUER');
+  final apiUrl = dotenv.get('API_URL');
 
   // Cubit
   GetIt.I.registerLazySingleton(UserCubit.new);
   GetIt.I.registerLazySingleton(SettingsCubit.new);
   GetIt.I.registerLazySingleton(DeepLinkCubit.new);
+  GetIt.I.registerLazySingleton(
+    () => RedirectionCubit(
+      authenticationService: GetIt.I(),
+      userCubit: GetIt.I(),
+    ),
+  );
 
   // Bloc
   GetIt.I.registerFactory(() => SplashBloc(checkValidToken: GetIt.I()));
@@ -205,11 +215,26 @@ Future<void> init() async {
 
   //! Core
 
+  // Interceptors
+  GetIt.I.registerLazySingleton<HttpInterceptor>(() => HttpInterceptor(redirectionCubit: GetIt.I()));
+
   // Services
-  GetIt.I.registerLazySingleton(() => HttpClientService(url: apiUrl, authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(
+    () => HttpClientService(
+      url: apiUrl,
+      authenticationService: GetIt.I(),
+      inteterceptors: [GetIt.I<HttpInterceptor>()],
+    ),
+  );
   GetIt.I.registerLazySingleton(LocalStorageService.new);
   GetIt.I.registerLazySingleton(CoutryDetectionService.new);
-  GetIt.I.registerLazySingleton(() => AuthenticationService(appAuth: GetIt.I(), localStorageService: GetIt.I()));
+  GetIt.I.registerLazySingleton(
+    () => AuthenticationService(
+      appAuth: GetIt.I(),
+      localStorageService: GetIt.I(),
+      ssoIssuer: ssoIssuer,
+    ),
+  );
   GetIt.I.registerLazySingleton(LocationService.new);
 
   //! External Dependencies
