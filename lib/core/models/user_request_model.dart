@@ -1,3 +1,4 @@
+import 'package:enum_to_string/enum_to_string.dart';
 import 'package:equatable/equatable.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
 
@@ -51,9 +52,9 @@ class UserRequestModel extends Equatable {
         'dialCode': dialCode,
         'firstName': firstName,
         'lastName': lastName,
-        'birthdate': birthdate,
-        'gender': gender,
-        'level': level,
+        'birthdate': birthdate?.millisecondsSinceEpoch,
+        'gender': EnumToString.convertToString(gender),
+        'level': EnumToString.convertToString(level),
         'country': country,
         'language': language
       };

@@ -11,7 +11,7 @@ class UserModel implements User {
   final String email;
   final int birthDate;
   final Genders gender;
-  final String phone;
+  final String? phone;
   final bool hasVerifiedEmail;
   final String country;
   final String language;
@@ -22,10 +22,10 @@ class UserModel implements User {
     required this.email,
     required this.birthDate,
     required this.gender,
-    required this.phone,
     required this.hasVerifiedEmail,
     required this.country,
     required this.language,
+    this.phone,
   });
 
   @override

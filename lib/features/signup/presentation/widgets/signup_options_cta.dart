@@ -29,7 +29,7 @@ class SignupOptionsCta extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () => BlocProvider.of<SignupMethodSelectionBloc>(context).add(GoogleSignupButtonPressed()),
             style: ButtonStyle(
               foregroundColor: MaterialStateProperty.all(googleForegroundColor),
             ),

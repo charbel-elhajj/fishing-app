@@ -2,11 +2,13 @@ import 'dart:io';
 
 import 'package:click_and_fish/core/config/routes.dart';
 import 'package:click_and_fish/core/cubits/deep_link_cubit.dart';
+import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/cubits/settings.dart';
 import 'package:click_and_fish/core/cubits/settings_cubit.dart';
 import 'package:click_and_fish/core/cubits/user_cubit.dart';
 import 'package:click_and_fish/core/style/theme.dart';
 import 'package:click_and_fish/core/utils/constants.dart';
+import 'package:click_and_fish/core/utils/restart_app.dart';
 import 'package:click_and_fish/features/splash/presentation/views/splash_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
@@ -34,6 +36,9 @@ class App extends StatelessWidget {
         BlocProvider<DeepLinkCubit>(
           create: (BuildContext context) => getIt(),
         ),
+        BlocProvider<RedirectionCubit>(
+          create: (BuildContext context) => getIt(),
+        ),
       ],
       child: BlocBuilder<SettingsCubit, Settings>(
         builder: (context, state) {
@@ -46,11 +51,18 @@ class App extends StatelessWidget {
             locale: locale,
             localizationsDelegates: _retrieveLocalizationDelegates(context, locale),
             supportedLocales: supportedLocales,
-            home: BlocListener<DeepLinkCubit, DeepLinkState>(
+            home: BlocListener<RedirectionCubit, RedirectionState>(
               listener: (context, state) {
-                if (state is DeepLinkReceived) {}
+                if (state is RestartingApp) {
+                  restartApp(context);
+                }
               },
-              child: home ?? const SplashView(),
+              child: BlocListener<DeepLinkCubit, DeepLinkState>(
+                listener: (context, state) {
+                  if (state is DeepLinkReceived) {}
+                },
+                child: home ?? const SplashView(),
+              ),
             ),
             routes: routes,
           );

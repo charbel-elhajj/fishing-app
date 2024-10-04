@@ -47,16 +47,8 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
     EmailSignupButtonPressed event,
     Emitter<SignupMethodSelectionState> emit,
   ) async {
-    final currentState = state as SignupMethodSelectionSubmittingChoice;
-    final checkedConditions = currentState.checkedConditions;
-    final checkedPrivacyPolicy = currentState.checkedPrivacyPolicy;
-    if (checkedConditions && checkedPrivacyPolicy) {
+    if (_areAgreementsChecked(emit)) {
       await retrieveToken(NoParams());
-    } else {
-      emit(SignupMethodSelectionError(
-        checkedConditions: checkedConditions,
-        checkedPrivacyPolicy: checkedPrivacyPolicy,
-      ));
     }
   }
 
@@ -104,5 +96,20 @@ class SignupMethodSelectionBloc extends Bloc<SignupMethodSelectionEvent, SignupM
         checkedPrivacyPolicy: true,
       ),
     );
+  }
+
+  bool _areAgreementsChecked(Emitter<SignupMethodSelectionState> emit) {
+    final currentState = state as SignupMethodSelectionSubmittingChoice;
+    final checkedConditions = currentState.checkedConditions;
+    final checkedPrivacyPolicy = currentState.checkedPrivacyPolicy;
+    if (checkedConditions && checkedPrivacyPolicy) {
+      return true;
+    } else {
+      emit(SignupMethodSelectionError(
+        checkedConditions: checkedConditions,
+        checkedPrivacyPolicy: checkedPrivacyPolicy,
+      ));
+      return false;
+    }
   }
 }

@@ -6,7 +6,7 @@ class User {
   final String email;
   final DateTime birthdate;
   final Genders gender;
-  final String phone;
+  final String? phone;
   final bool hasVerifiedEmail;
   final String country;
   final String language;
@@ -17,9 +17,9 @@ class User {
     required this.email,
     required this.birthdate,
     required this.gender,
-    required this.phone,
     required this.hasVerifiedEmail,
     required this.country,
     required this.language,
+    this.phone,
   });
 }

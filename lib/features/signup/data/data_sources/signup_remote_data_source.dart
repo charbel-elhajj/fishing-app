@@ -39,17 +39,17 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
 
   @override
   Future<void> requestSignup(UserRequestModel request) async {
-    // final data = request.toJson();
+    final data = request.toJson();
 
-    // await client.post(RequestOptions(
-    //   path: '/user',
-    //   data: data,
-    // ));
+    await client.post(RequestOptions(
+      path: '/users/',
+      data: data,
+    ));
   }
 
   @override
   Future<UserModel> retrieveUser() async {
-    final response = await client.get(RequestOptions(path: '/user'));
+    final response = await client.get(RequestOptions(path: '/users/'));
 
     if (response.data != null) {
       final json = response.data as Map<String, dynamic>;

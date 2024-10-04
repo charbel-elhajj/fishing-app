@@ -1,6 +1,5 @@
 import 'package:click_and_fish/core/error/exceptions.dart';
 import 'package:click_and_fish/core/services/local_storage_service.dart';
-import 'package:click_and_fish/core/utils/constants.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
@@ -9,14 +8,20 @@ class AuthenticationService {
   AuthenticationService({
     required this.appAuth,
     required this.localStorageService,
+    required this.ssoIssuer,
   });
 
   final FlutterAppAuth appAuth;
   final LocalStorageService localStorageService;
+  final String ssoIssuer;
 
   static const accessTokenKey = 'accessToken';
   static const refreshTokenKey = 'refreshToken';
   static const idTokenKey = 'idToken';
+  static const clientId = 'mobile-app';
+  static const redirectUri = 'com.clickandfish.clickandfish:/oauth2redirect';
+  static const scopes = ['openid', 'profile', 'email'];
+
   String? jwt;
 
   void redirectToSignUp() async {
@@ -30,7 +35,7 @@ class AuthenticationService {
       AuthorizationTokenRequest(
         clientId,
         redirectUri,
-        issuer: issuer,
+        issuer: ssoIssuer,
         discoveryUrl: discoveryUrl,
         scopes: scopes,
       ),
@@ -46,7 +51,7 @@ class AuthenticationService {
       TokenRequest(
         clientId,
         redirectUri,
-        issuer: issuer,
+        issuer: ssoIssuer,
         authorizationCode: code,
         discoveryUrl: discoveryUrl,
         scopes: scopes,
@@ -105,7 +110,7 @@ class AuthenticationService {
           TokenRequest(
             clientId,
             redirectUri,
-            issuer: issuer,
+            issuer: ssoIssuer,
             refreshToken: refreshToken,
           ),
         );
@@ -131,14 +136,15 @@ class AuthenticationService {
     }
   }
 
-  Future<void> endSession() async {
-    final response = await appAuth.endSession(
-      EndSessionRequest(
-        issuer: issuer,
-        discoveryUrl: discoveryUrl,
-      ),
-    );
-    print(response.state);
+  void endSession() {
     _deleteToken();
   }
+
+  void resetToken() {
+    _deleteToken();
+  }
+
+  String get registrationUrl =>
+      '$ssoIssuer/protocol/openid-connect/registrations?client_id=$clientId&response_type=code&scope=openid%20profile%20email&redirect_uri=$redirectUri';
+  String get discoveryUrl => '$ssoIssuer/.well-known/openid-configuration';
 }

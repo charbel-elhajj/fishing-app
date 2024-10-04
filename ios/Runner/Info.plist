@@ -53,6 +53,9 @@
 	<array>
 		<string>sms</string>
 		<string>tel</string>
+		<string>google</string>
+    <string>com.googleusercontent.apps.390984546084-0ld537pipr7ae24fbr7gngd4jf0jlkkk</string>
+    <string>https</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
@@ -61,8 +64,8 @@
 					<string>com.clickandfish.clickandfish</string>
 					<key>CFBundleURLSchemes</key>
 					<array>
-							<!-- Specify the URI scheme -->
 							<string>com.clickandfish.clickandfish</string>
+							<string>com.googleusercontent.apps.390984546084-0ld537pipr7ae24fbr7gngd4jf0jlkkk</string>
 					</array>
 			</dict>
 	</array>

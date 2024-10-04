@@ -12,10 +12,10 @@ UserModel _$UserModelFromJson(Map json) => UserModel(
       email: json['email'] as String,
       birthDate: (json['birthDate'] as num).toInt(),
       gender: $enumDecode(_$GendersEnumMap, json['gender']),
-      phone: json['phone'] as String,
       hasVerifiedEmail: json['hasVerifiedEmail'] as bool,
       country: json['country'] as String,
       language: json['language'] as String,
+      phone: json['phone'] as String?,
     );
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
