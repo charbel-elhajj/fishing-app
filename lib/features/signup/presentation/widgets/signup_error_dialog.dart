@@ -1,7 +1,7 @@
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
-import 'package:click_and_fish/features/signup/presentation/views/newsletter_view.dart';
+import 'package:click_and_fish/features/signup/presentation/views/agreements_view.dart';
 import 'package:flutter/material.dart';
 
 class SignupErrorDialog extends StatelessWidget {
@@ -23,7 +23,7 @@ class SignupErrorDialog extends StatelessWidget {
       actionsPadding: const EdgeInsets.all(16.0),
       actions: [
         TextButton(
-          onPressed: () => Navigator.popUntil(context, ModalRoute.withName(NewsletterView.routeName)),
+          onPressed: () => Navigator.popUntil(context, ModalRoute.withName(AgreementsView.routeName)),
           child: CustomText('signup_submission.error_dialog.ok'.tr(context)),
         ),
       ],
