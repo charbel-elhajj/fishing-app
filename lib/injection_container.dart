@@ -18,11 +18,6 @@ import 'package:click_and_fish/features/connection/domain/usecases/retrieve_auth
 import 'package:click_and_fish/features/connection/domain/usecases/retrieve_login_token.dart';
 import 'package:click_and_fish/features/connection/presentation/bloc/connection_bloc.dart';
 import 'package:click_and_fish/features/country_selection/domain/usecases/detect_country.dart';
-import 'package:click_and_fish/features/login/data/data_sources/login_local_data_source.dart';
-import 'package:click_and_fish/features/login/data/data_sources/login_remote_data_source.dart';
-import 'package:click_and_fish/features/login/data/repositories/login_repository_impl.dart';
-import 'package:click_and_fish/features/login/domain/repositories/login_repository.dart';
-import 'package:click_and_fish/features/login/presentation/bloc/login_method_selection_bloc.dart';
 import 'package:click_and_fish/features/profile/data/data_sources/profile_remote_data_source.dart';
 import 'package:click_and_fish/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:click_and_fish/features/profile/domain/repositories/profile_repository.dart';
@@ -48,7 +43,6 @@ import 'package:click_and_fish/features/signup/presentation/bloc/agreements_bloc
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_number_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_integration_bloc.dart';
-import 'package:click_and_fish/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_submission_bloc.dart';
 import 'package:click_and_fish/features/splash/domain/usecases/check_valid_token.dart';
 import 'package:click_and_fish/features/trip_search/data/data_sources/trip_search_remote_data_source.dart';
@@ -89,15 +83,6 @@ Future<void> init() async {
   // Bloc
   GetIt.I.registerFactory(() => SplashBloc(checkValidToken: GetIt.I()));
   GetIt.I.registerFactory(() => CountrySelectionBloc(detectCountry: GetIt.I(), settingsCubit: GetIt.I()));
-  GetIt.I.registerFactory(
-    () => SignupMethodSelectionBloc(
-      authenticationService: GetIt.I(),
-      deepLinkCubit: GetIt.I(),
-      retrieveToken: GetIt.I(),
-      retrieveAccessToken: GetIt.I(),
-      userCubit: GetIt.I(),
-    ),
-  );
   GetIt.I.registerFactory(() => PhoneNumberBloc(checkPhoneExists: GetIt.I(), userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => PhoneConfirmationBloc(sendEamilConfirmation: GetIt.I()));
   GetIt.I.registerFactory(() => NameInputBloc(userCubit: GetIt.I(), settingsCubit: GetIt.I()));
@@ -111,14 +96,6 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => UserTripsBloc(fetchTrips: GetIt.I()));
   GetIt.I.registerFactory(() => ProfileMenuBloc(fetchProfile: GetIt.I(), logOut: GetIt.I()));
   GetIt.I.registerFactory(() => ChatMainBloc(fetchChats: GetIt.I()));
-  GetIt.I.registerFactory(
-    () => LoginMethodSelectionBloc(
-      authenticationService: GetIt.I(),
-      deepLinkCubit: GetIt.I(),
-      retrieveLoginToken: GetIt.I(),
-      userCubit: GetIt.I(),
-    ),
-  );
   GetIt.I.registerFactory(
     () => SignupIntegrationBloc(
       retrieveUser: GetIt.I(),
@@ -154,13 +131,6 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => RetrieveAuthCode(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveLoginToken(authenticationService: GetIt.I()));
 
-  // Repository
-  GetIt.I.registerLazySingleton<LoginRepository>(
-    () => LoginRepositoryImpl(
-      remoteDataSource: GetIt.I(),
-      localDataSource: GetIt.I(),
-    ),
-  );
   GetIt.I.registerLazySingleton<SignupRepository>(
     () => SignupRepositoryImpl(
       remoteDataSource: GetIt.I(),
@@ -194,12 +164,6 @@ Future<void> init() async {
   );
 
   // Data sources
-  GetIt.I.registerLazySingleton<LoginRemoteDataSource>(
-    () => LoginRemoteDataSourceImpl(client: GetIt.I()),
-  );
-  GetIt.I.registerLazySingleton<LoginLocalDataSource>(
-    () => LoginLocalDataSourceImpl(service: GetIt.I()),
-  );
   GetIt.I.registerLazySingleton<SignupRemoteDataSource>(
     () => SignupRemoteDataSourceImpl(client: GetIt.I()),
   );
