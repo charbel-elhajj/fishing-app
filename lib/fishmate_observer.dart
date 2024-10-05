@@ -6,7 +6,6 @@ import 'package:click_and_fish/features/signup/presentation/bloc/gender_selectio
 import 'package:click_and_fish/features/signup/presentation/bloc/level_selection_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/name_input_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_number_bloc.dart';
-import 'package:click_and_fish/features/signup/presentation/bloc/signup_method_selection_bloc.dart';
 import 'package:click_and_fish/injection_manager.dart';
 
 class FishMateObserver extends BlocObserver {
@@ -32,9 +31,7 @@ class FishMateObserver extends BlocObserver {
 
   @override
   void onClose(BlocBase bloc) {
-    if (bloc is SignupMethodSelectionBloc) {
-      _userCubit.goToInitialState();
-    } else if (bloc is PhoneNumberBloc) {
+    if (bloc is PhoneNumberBloc) {
       _userCubit.updateUserRequest(_currentUserRequest.deleteField(dialCode: true, phone: true));
     } else if (bloc is NameInputBloc) {
       _userCubit.updateUserRequest(_currentUserRequest.deleteField(firstName: true, lastName: true));
@@ -51,9 +48,6 @@ class FishMateObserver extends BlocObserver {
 
   @override
   void onCreate(BlocBase bloc) {
-    if (bloc is SignupMethodSelectionBloc) {
-      _userCubit.startSignup();
-    }
     super.onCreate(bloc);
   }
 

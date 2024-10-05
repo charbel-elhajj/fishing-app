@@ -1,7 +1,7 @@
 import 'package:click_and_fish/core/widgets/bottom_navigation_bar_container.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/signup_integration_bloc.dart';
-import 'package:click_and_fish/features/signup/presentation/views/newsletter_view.dart';
+import 'package:click_and_fish/features/signup/presentation/views/agreements_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,7 +21,7 @@ class SignupIntegrationView extends StatelessWidget {
               Navigator.of(context).pushReplacementNamed(BottomNavigationBarContainer.routeName);
             }
             if (state is SignupIntegrationUserRetrievalFailure) {
-              Navigator.of(context).pushReplacementNamed(NewsletterView.routeName);
+              Navigator.of(context).pushReplacementNamed(AgreementsView.routeName);
             }
           },
           child: const Center(child: Loader()),

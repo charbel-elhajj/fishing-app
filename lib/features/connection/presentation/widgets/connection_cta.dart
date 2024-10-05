@@ -1,7 +1,8 @@
 import 'package:click_and_fish/core/utils/extensions.dart';
-import 'package:click_and_fish/features/login/presentation/views/login_method_selection_view.dart';
-import 'package:click_and_fish/features/signup/presentation/views/signup_method_selection_view.dart';
+import 'package:click_and_fish/features/connection/presentation/bloc/connection_bloc.dart' as bloc;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ConnectionCta extends StatelessWidget {
   const ConnectionCta({super.key});
@@ -15,7 +16,7 @@ class ConnectionCta extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton(
-              onPressed: () => Navigator.of(context).pushNamed(SignupMethodSelectionView.routeName),
+              onPressed: () => BlocProvider.of<bloc.ConnectionBloc>(context).add(bloc.SignupButtonPushed()),
               child: Text('connection.signup_cta'.tr(context)),
             ),
           ),
@@ -23,7 +24,7 @@ class ConnectionCta extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: TextButton(
-              onPressed: () => Navigator.of(context).pushNamed(LoginMethodSelectionView.routeName),
+              onPressed: () => BlocProvider.of<bloc.ConnectionBloc>(context).add(bloc.LoginButtonPushed()),
               child: Text('connection.login_cta'.tr(context)),
             ),
           ),
