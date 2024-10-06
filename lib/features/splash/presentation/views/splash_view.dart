@@ -1,3 +1,4 @@
+import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/features/signup/presentation/views/signup_integration_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,9 +31,11 @@ class SplashView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(
-                  'assets/images/svg/logo.svg',
+                  'assets/images/svg/logo-txt.svg',
                   height: 84,
                   width: 200,
+                  theme: SvgTheme(currentColor: primaryColor),
+                  colorFilter: ColorFilter.mode(primaryColor, BlendMode.srcIn),
                 ),
               ],
             ),

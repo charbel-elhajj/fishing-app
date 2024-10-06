@@ -72,7 +72,7 @@ class BottomNavigationBarContainer extends StatelessWidget {
 
   Widget _generateLogo({required BuildContext context, required bool isActive}) {
     return SvgPicture.asset(
-      'assets/images/svg/logo.svg',
+      'assets/images/svg/logo-icon.svg',
       height: 24,
       theme: SvgTheme(currentColor: isActive ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
       colorFilter: ColorFilter.mode(

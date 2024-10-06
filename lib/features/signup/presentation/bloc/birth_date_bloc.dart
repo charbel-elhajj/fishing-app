@@ -27,7 +27,7 @@ class BirthDateBloc extends Bloc<BirthDateEvent, BirthDateState> {
         if (userCubit.state is UserSigningUp) {
           final user = (userCubit.state as UserSigningUp).user;
 
-          userCubit.updateUserRequest(user.copyWith(birthdate: birthDate));
+          userCubit.updateUserRequest(user.copyWith(birthDate: birthDate));
           emit(BirthDateSuccess());
           emit(BirthDateFillingForm());
         } else {
