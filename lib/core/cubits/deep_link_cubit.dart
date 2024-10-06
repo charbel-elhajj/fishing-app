@@ -16,10 +16,12 @@ class DeepLinkCubit extends Cubit<DeepLinkState> {
   void _initialize() {
     // Listen for deep links
     _appLinks.uriLinkStream.listen((Uri uri) {
-      if (uri.path.contains('oauth2redirect')) {
-        final code = uri.queryParameters['code'];
-        emit(AuthDeepLinkReceived(code ?? ''));
-        closeInAppWebView();
+      if (!isClosed) {
+        if (uri.path.contains('oauth2redirect')) {
+          final code = uri.queryParameters['code'];
+          emit(AuthDeepLinkReceived(code ?? ''));
+          closeInAppWebView();
+        }
       }
     });
 

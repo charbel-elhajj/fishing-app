@@ -8,7 +8,7 @@ class UserRequestModel extends Equatable {
   final String? dialCode;
   final String? firstName;
   final String? lastName;
-  final DateTime? birthdate;
+  final DateTime? birthDate;
   final Genders? gender;
   final Levels? level;
   final String? country;
@@ -20,7 +20,7 @@ class UserRequestModel extends Equatable {
     this.dialCode,
     this.firstName,
     this.lastName,
-    this.birthdate,
+    this.birthDate,
     this.gender,
     this.level,
     this.country,
@@ -34,7 +34,7 @@ class UserRequestModel extends Equatable {
         this.dialCode,
         this.firstName,
         this.lastName,
-        this.birthdate,
+        this.birthDate,
         this.gender,
         this.level,
         this.country,
@@ -52,7 +52,7 @@ class UserRequestModel extends Equatable {
         'dialCode': dialCode,
         'firstName': firstName,
         'lastName': lastName,
-        'birthdate': birthdate?.millisecondsSinceEpoch,
+        'birthDate': birthDate?.millisecondsSinceEpoch,
         'gender': EnumToString.convertToString(gender),
         'level': EnumToString.convertToString(level),
         'country': country,

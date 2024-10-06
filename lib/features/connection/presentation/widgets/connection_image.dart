@@ -1,3 +1,4 @@
+import 'package:click_and_fish/core/style/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -22,9 +23,11 @@ class ConnectionImage extends StatelessWidget {
           right: 0,
           top: 100,
           child: SvgPicture.asset(
-            'assets/images/svg/logo.svg',
+            'assets/images/svg/logo-txt.svg',
             height: 36,
             width: 85,
+            theme: SvgTheme(currentColor: primaryColor),
+            colorFilter: ColorFilter.mode(primaryColor, BlendMode.srcIn),
           ),
         ),
         Positioned(
