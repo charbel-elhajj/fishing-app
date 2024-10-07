@@ -11,6 +11,7 @@ import 'package:click_and_fish/core/utils/constants.dart';
 import 'package:click_and_fish/core/utils/restart_app.dart';
 import 'package:click_and_fish/features/splash/presentation/views/splash_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
+import 'package:flavor/flavor.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_i18n/flutter_i18n.dart';
@@ -44,27 +45,29 @@ class App extends StatelessWidget {
         builder: (context, state) {
           final locale = state.locale;
 
-          return MaterialApp(
-            title: 'Fish Mate',
-            debugShowCheckedModeBanner: false,
-            theme: theme,
-            locale: locale,
-            localizationsDelegates: _retrieveLocalizationDelegates(context, locale),
-            supportedLocales: supportedLocales,
-            home: BlocListener<RedirectionCubit, RedirectionState>(
-              listener: (context, state) {
-                if (state is RestartingApp) {
-                  restartApp(context);
-                }
-              },
-              child: BlocListener<DeepLinkCubit, DeepLinkState>(
+          return FlavorBanner(
+            child: MaterialApp(
+              title: 'Fish Mate',
+              debugShowCheckedModeBanner: false,
+              theme: theme,
+              locale: locale,
+              localizationsDelegates: _retrieveLocalizationDelegates(context, locale),
+              supportedLocales: supportedLocales,
+              home: BlocListener<RedirectionCubit, RedirectionState>(
                 listener: (context, state) {
-                  if (state is DeepLinkReceived) {}
+                  if (state is RestartingApp) {
+                    restartApp(context);
+                  }
                 },
-                child: home ?? const SplashView(),
+                child: BlocListener<DeepLinkCubit, DeepLinkState>(
+                  listener: (context, state) {
+                    if (state is DeepLinkReceived) {}
+                  },
+                  child: home ?? const SplashView(),
+                ),
               ),
+              routes: routes,
             ),
-            routes: routes,
           );
         },
       ),
