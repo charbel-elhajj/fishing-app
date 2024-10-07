@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 final theme = ThemeData(
     useMaterial3: true,
     iconButtonTheme: IconButtonThemeData(
-      style: ButtonStyle(iconColor: MaterialStateProperty.all(primaryColor)),
+      style: ButtonStyle(iconColor: WidgetStateProperty.all(primaryColor)),
     ),
     canvasColor: Colors.white,
     splashColor: Colors.transparent,
@@ -60,34 +60,34 @@ final theme = ThemeData(
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(
-        overlayColor: MaterialStateProperty.all(primaryHoverColor),
-        shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-        textStyle: MaterialStateProperty.all(bodyStyle.copyWith(fontWeight: FontWeight.bold)),
-        foregroundColor: MaterialStateProperty.all(inversePrimaryColor),
-        backgroundColor: MaterialStateProperty.all(primaryColor),
-        padding: MaterialStateProperty.all(const EdgeInsets.all(16.0)),
+        overlayColor: WidgetStateProperty.all(primaryHoverColor),
+        shape: WidgetStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+        textStyle: WidgetStateProperty.all(bodyStyle.copyWith(fontWeight: FontWeight.bold)),
+        foregroundColor: WidgetStateProperty.all(inversePrimaryColor),
+        backgroundColor: WidgetStateProperty.all(primaryColor),
+        padding: WidgetStateProperty.all(const EdgeInsets.all(16.0)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: ButtonStyle(
-        shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-        textStyle: MaterialStateProperty.all(bodyStyle),
-        backgroundColor: MaterialStateProperty.all(inversePrimaryColor),
+        shape: WidgetStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+        textStyle: WidgetStateProperty.all(bodyStyle),
+        backgroundColor: WidgetStateProperty.all(inversePrimaryColor),
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ButtonStyle(
-        shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-        textStyle: MaterialStateProperty.all(bodyStyle),
-        backgroundColor: MaterialStateProperty.all(inversePrimaryColor),
-        surfaceTintColor: MaterialStateProperty.all(inversePrimaryColor.withOpacity(0)),
+        shape: WidgetStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+        textStyle: WidgetStateProperty.all(bodyStyle),
+        backgroundColor: WidgetStateProperty.all(inversePrimaryColor),
+        surfaceTintColor: WidgetStateProperty.all(inversePrimaryColor.withOpacity(0)),
       ),
     ),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     colorScheme: ColorScheme.fromSwatch().copyWith(
       primary: primaryColor,
       secondary: secondaryColor,
-      background: backgroundColor,
+      surface: backgroundColor,
       error: errorColor,
       errorContainer: errorColor,
       inversePrimary: inversePrimaryColor,
