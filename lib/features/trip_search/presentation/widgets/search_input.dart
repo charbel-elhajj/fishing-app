@@ -120,7 +120,7 @@ class SearchInput extends StatelessWidget {
                       onPressed: () => BlocProvider.of<SearchBloc>(context).add(SearchSubmitted()),
                       child: Text('search.cta'.tr(context)),
                       style: ButtonStyle(
-                        shape: MaterialStateProperty.all(
+                        shape: WidgetStateProperty.all(
                           RoundedRectangleBorder(
                             borderRadius: BorderRadius.vertical(bottom: Radius.circular(12.0)),
                           ),

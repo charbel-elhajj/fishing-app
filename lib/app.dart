@@ -47,7 +47,7 @@ class App extends StatelessWidget {
 
           return FlavorBanner(
             child: MaterialApp(
-              title: 'Fish Mate',
+              title: 'Click&Fish',
               debugShowCheckedModeBanner: false,
               theme: theme,
               locale: locale,

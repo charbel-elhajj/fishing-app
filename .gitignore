@@ -48,7 +48,6 @@ test/**/*.mocks.dart
 test/**/failures
 
 # fvm
-.fvm/flutter_sdk
 
 # node
 node_modules
@@ -59,3 +58,6 @@ generate_feature.js
 
 # environement
 .env.staging
+
+# FVM Version Cache
+.fvm/

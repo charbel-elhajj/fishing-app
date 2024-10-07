@@ -11,12 +11,12 @@ class CustomSearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SearchBar(
       onSubmitted: onSubmitted,
-      backgroundColor: MaterialStatePropertyAll(lightBackgroundGreyColor),
-      surfaceTintColor: MaterialStatePropertyAll(transparentColor),
-      elevation: MaterialStatePropertyAll(1),
-      padding: MaterialStatePropertyAll(EdgeInsets.symmetric(horizontal: 8.0)),
+      backgroundColor: WidgetStatePropertyAll(lightBackgroundGreyColor),
+      surfaceTintColor: WidgetStatePropertyAll(transparentColor),
+      elevation: WidgetStatePropertyAll(1),
+      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8.0)),
       leading: Icon(Icons.search, color: greyTextColor),
-      textStyle: MaterialStatePropertyAll(bodyStyle.copyWith(color: greyTextColor)),
+      textStyle: WidgetStatePropertyAll(bodyStyle.copyWith(color: greyTextColor)),
     );
   }
 }
