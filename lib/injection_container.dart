@@ -13,8 +13,7 @@ import 'package:click_and_fish/features/chat/data/repositories/chat_repository_i
 import 'package:click_and_fish/features/chat/domain/repositories/chat_repository.dart';
 import 'package:click_and_fish/features/chat/domain/usecases/fetch_chats.dart';
 import 'package:click_and_fish/features/chat/presentation/bloc/chat_main_bloc.dart';
-import 'package:click_and_fish/features/connection/domain/usecases/retrieve_access_token.dart';
-import 'package:click_and_fish/features/connection/domain/usecases/retrieve_auth_code.dart';
+import 'package:click_and_fish/features/connection/domain/usecases/retrieve_signup_token.dart';
 import 'package:click_and_fish/features/connection/domain/usecases/retrieve_login_token.dart';
 import 'package:click_and_fish/features/connection/presentation/bloc/connection_bloc.dart';
 import 'package:click_and_fish/features/country_selection/domain/usecases/detect_country.dart';
@@ -106,10 +105,8 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => AgreementsBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(
     () => ConnectionBloc(
-      deepLinkCubit: GetIt.I(),
       retrieveLoginToken: GetIt.I(),
-      retrieveAccessToken: GetIt.I(),
-      retrieveAuthCode: GetIt.I(),
+      retrieveSignupToken: GetIt.I(),
     ),
   );
 
@@ -127,8 +124,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => RetrieveUser(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => CheckValidToken(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => LogOut(authenticationService: GetIt.I()));
-  GetIt.I.registerLazySingleton(() => RetrieveAccessToken(authenticationService: GetIt.I()));
-  GetIt.I.registerLazySingleton(() => RetrieveAuthCode(authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => RetrieveSignupToken(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveLoginToken(authenticationService: GetIt.I()));
 
   GetIt.I.registerLazySingleton<SignupRepository>(

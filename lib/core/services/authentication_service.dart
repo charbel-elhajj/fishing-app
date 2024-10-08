@@ -1,7 +1,6 @@
 import 'package:click_and_fish/core/error/exceptions.dart';
 import 'package:click_and_fish/core/services/local_storage_service.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
 
 class AuthenticationService {
@@ -24,12 +23,6 @@ class AuthenticationService {
 
   String? jwt;
 
-  void redirectToSignUp() async {
-    final uri = Uri.parse(registrationUrl);
-
-    launchUrl(uri, mode: LaunchMode.inAppWebView);
-  }
-
   Future<String?> redirectToLogIn() async {
     final result = await appAuth.authorizeAndExchangeCode(
       AuthorizationTokenRequest(
@@ -38,6 +31,26 @@ class AuthenticationService {
         issuer: ssoIssuer,
         discoveryUrl: discoveryUrl,
         scopes: scopes,
+      ),
+    );
+
+    _saveToken(result);
+
+    return result.accessToken;
+  }
+
+  Future<String?> redirectToSignUp() async {
+    final result = await appAuth.authorizeAndExchangeCode(
+      AuthorizationTokenRequest(
+        clientId,
+        redirectUri,
+        issuer: ssoIssuer,
+        discoveryUrl: discoveryUrl,
+        scopes: scopes,
+        serviceConfiguration: AuthorizationServiceConfiguration(
+          authorizationEndpoint: '$ssoIssuer/protocol/openid-connect/registrations',
+          tokenEndpoint: '$ssoIssuer/protocol/openid-connect/token',
+        ),
       ),
     );
 
@@ -144,7 +157,7 @@ class AuthenticationService {
     _deleteToken();
   }
 
-  String get registrationUrl =>
-      '$ssoIssuer/protocol/openid-connect/registrations?client_id=$clientId&response_type=code&scope=openid%20profile%20email&redirect_uri=$redirectUri';
+  String get registrationAuthorizationEndpoint => '$ssoIssuer/protocol/openid-connect/registrations';
+  String get tokenEndpoint => '$ssoIssuer/protocol/openid-connect/token';
   String get discoveryUrl => '$ssoIssuer/.well-known/openid-configuration';
 }
