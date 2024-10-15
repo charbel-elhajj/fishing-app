@@ -1,18 +1,22 @@
+import 'dart:convert';
+
 import 'package:click_and_fish/core/error/exceptions.dart';
 import 'package:click_and_fish/core/services/local_storage_service.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
-import 'dart:convert';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 
 class AuthenticationService {
   AuthenticationService({
     required this.appAuth,
     required this.localStorageService,
     required this.ssoIssuer,
+    required this.clientSecret,
   });
 
   final FlutterAppAuth appAuth;
   final LocalStorageService localStorageService;
   final String ssoIssuer;
+  final String clientSecret;
 
   static const accessTokenKey = 'accessToken';
   static const refreshTokenKey = 'refreshToken';
@@ -31,6 +35,7 @@ class AuthenticationService {
         issuer: ssoIssuer,
         discoveryUrl: discoveryUrl,
         scopes: scopes,
+        clientSecret: clientSecret,
       ),
     );
 
@@ -47,6 +52,7 @@ class AuthenticationService {
         issuer: ssoIssuer,
         discoveryUrl: discoveryUrl,
         scopes: scopes,
+        clientSecret: clientSecret,
         serviceConfiguration: AuthorizationServiceConfiguration(
           authorizationEndpoint: '$ssoIssuer/protocol/openid-connect/registrations',
           tokenEndpoint: '$ssoIssuer/protocol/openid-connect/token',
@@ -59,6 +65,53 @@ class AuthenticationService {
     return result.accessToken;
   }
 
+  Future<String?> signInWithGoogle() async {
+    final result = await appAuth.authorizeAndExchangeCode(
+      AuthorizationTokenRequest(
+        clientId,
+        redirectUri,
+        issuer: ssoIssuer,
+        discoveryUrl: discoveryUrl,
+        scopes: scopes,
+        clientSecret: clientSecret,
+        additionalParameters: {'kc_idp_hint': 'google'},
+      ),
+    );
+
+    _saveToken(result);
+
+    return result.accessToken;
+  }
+
+  Future<String?> loginWithFacebook() async {
+    final facebookResult = await FacebookAuth.instance.login();
+    if (facebookResult.status == LoginStatus.success) {
+      final result = await appAuth.token(
+        TokenRequest(
+          clientId,
+          redirectUri,
+          issuer: ssoIssuer,
+          discoveryUrl: discoveryUrl,
+          scopes: scopes,
+          clientSecret: clientSecret,
+          additionalParameters: {
+            'kc_idp_hint': 'facebook',
+            'subject_token': facebookResult.accessToken?.tokenString ?? '',
+            'subject_issuer': 'facebook',
+            'subject_token_type': 'urn:ietf:params:oauth:token-type:access_token',
+            'requested_token_type': 'urn:ietf:params:oauth:token-type:access_token',
+          },
+          grantType: 'urn:ietf:params:oauth:grant-type:token-exchange',
+        ),
+      );
+
+      _saveToken(result);
+
+      return result.accessToken;
+    }
+    return null;
+  }
+
   Future<String?> retrieveToken(String code) async {
     final result = await appAuth.token(
       TokenRequest(
@@ -68,6 +121,7 @@ class AuthenticationService {
         authorizationCode: code,
         discoveryUrl: discoveryUrl,
         scopes: scopes,
+        clientSecret: clientSecret,
       ),
     );
 

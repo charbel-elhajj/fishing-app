@@ -1,0 +1,27 @@
+import 'package:dartz/dartz.dart';
+import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/core/services/authentication_service.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
+
+class SigninWithFacebook extends UseCase<Null, NoParams> {
+  SigninWithFacebook({
+    required this.authenticationService,
+  });
+
+  final AuthenticationService authenticationService;
+
+  @override
+  Future<Either<Failure, Null>> call(NoParams params) async {
+    try {
+      final token = await authenticationService.loginWithFacebook();
+
+      if (token == null) {
+        return Left(AthenticationFailure());
+      }
+
+      return Right(null);
+    } on Exception catch (_) {
+      return Left(AthenticationFailure());
+    }
+  }
+}

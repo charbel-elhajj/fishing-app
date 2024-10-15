@@ -10,12 +10,15 @@ connection:
   login_cta: 'Log In'
   signup_cta: 'Sign Up'
 
-login_method_selection:
+connection_method_selection:
   title: 'How would you like to sign in ?'
   signup_question: 'Not a member yet ?'
-  by_email: 'Sign in with your email'
-  with_google: 'Sign in with Google'
-  with_facebook: 'Sign in with Facebook'
+  login_by_email: 'Sign in with your email'
+  login_with_google: 'Sign in with Google'
+  login_with_facebook: 'Sign in with Facebook'
+  signup_by_email: 'Sign up with your email'
+  signup_with_google: 'Sign up with Google'
+  signup_with_facebook: 'Sign up with Facebook'
   signup_link: 'Sign up'
 
 email_login:

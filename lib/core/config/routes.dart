@@ -1,5 +1,6 @@
 import 'package:click_and_fish/core/widgets/bottom_navigation_bar_container.dart';
 import 'package:click_and_fish/features/chat/presentation/views/chat_main_view.dart';
+import 'package:click_and_fish/features/connection/presentation/views/connection_method_view.dart';
 import 'package:click_and_fish/features/connection/presentation/views/connection_view.dart';
 import 'package:click_and_fish/features/country_selection/presentation/views/country_selection_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_details_view.dart';
@@ -42,4 +43,5 @@ final routes = {
   PublishInformationView.routeName: (context) => PublishInformationView(),
   SignupIntegrationView.routeName: (context) => SignupIntegrationView(),
   AgreementsView.routeName: (context) => AgreementsView(),
+  ConnectionMethodView.routeName: (context) => ConnectionMethodView(),
 };
