@@ -53,21 +53,27 @@
 	<array>
 		<string>sms</string>
 		<string>tel</string>
-		<string>google</string>
-    <string>com.googleusercontent.apps.390984546084-0ld537pipr7ae24fbr7gngd4jf0jlkkk</string>
     <string>https</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
-			<dict>
-					<key>CFBundleURLName</key>
-					<string>com.clickandfish.clickandfish</string>
-					<key>CFBundleURLSchemes</key>
-					<array>
-							<string>com.clickandfish.clickandfish</string>
-							<string>com.googleusercontent.apps.390984546084-0ld537pipr7ae24fbr7gngd4jf0jlkkk</string>
-					</array>
-			</dict>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb859076576326838</string>
+			</array>
+		</dict>
+	</array>
+	<key>FacebookAppID</key>
+	<string>859076576326838</string>
+	<key>FacebookClientToken</key>
+	<string>e9a18694fe0ff2f59e7ec4d11e8ca438</string>
+	<key>FacebookDisplayName</key>
+	<string>Click&amp;Fish</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
 	</array>
 </dict>
 </plist>

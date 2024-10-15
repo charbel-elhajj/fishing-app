@@ -15,7 +15,9 @@ import 'package:click_and_fish/features/chat/domain/usecases/fetch_chats.dart';
 import 'package:click_and_fish/features/chat/presentation/bloc/chat_main_bloc.dart';
 import 'package:click_and_fish/features/connection/domain/usecases/retrieve_signup_token.dart';
 import 'package:click_and_fish/features/connection/domain/usecases/retrieve_login_token.dart';
-import 'package:click_and_fish/features/connection/presentation/bloc/connection_bloc.dart';
+import 'package:click_and_fish/features/connection/domain/usecases/signin_with_facebook.dart';
+import 'package:click_and_fish/features/connection/domain/usecases/signin_with_google.dart';
+import 'package:click_and_fish/features/connection/presentation/bloc/connection_method_bloc.dart';
 import 'package:click_and_fish/features/country_selection/domain/usecases/detect_country.dart';
 import 'package:click_and_fish/features/profile/data/data_sources/profile_remote_data_source.dart';
 import 'package:click_and_fish/features/profile/data/repositories/profile_repository_impl.dart';
@@ -66,6 +68,7 @@ import 'package:click_and_fish/features/splash/presentation/bloc/splash_bloc.dar
 
 Future<void> init() async {
   final ssoIssuer = dotenv.get('SSO_ISSUER');
+  final ssoSecret = dotenv.get('SSO_SECRET');
   final apiUrl = dotenv.get('API_URL');
 
   // Cubit
@@ -104,9 +107,11 @@ Future<void> init() async {
   );
   GetIt.I.registerFactory(() => AgreementsBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(
-    () => ConnectionBloc(
+    () => ConnectionMethodBloc(
       retrieveLoginToken: GetIt.I(),
       retrieveSignupToken: GetIt.I(),
+      signinWithGoogle: GetIt.I(),
+      signinWithFacebook: GetIt.I(),
     ),
   );
 
@@ -126,6 +131,8 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => LogOut(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveSignupToken(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveLoginToken(authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SigninWithGoogle(authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SigninWithFacebook(authenticationService: GetIt.I()));
 
   GetIt.I.registerLazySingleton<SignupRepository>(
     () => SignupRepositoryImpl(
@@ -202,6 +209,7 @@ Future<void> init() async {
       appAuth: GetIt.I(),
       localStorageService: GetIt.I(),
       ssoIssuer: ssoIssuer,
+      clientSecret: ssoSecret,
     ),
   );
   GetIt.I.registerLazySingleton(LocationService.new);

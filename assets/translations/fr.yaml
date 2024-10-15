@@ -10,12 +10,15 @@ connection:
   login_cta: "Connexion"
   signup_cta: "Inscription"
 
-login_method_selection:
+connection_method_selection:
   title: "Comment souhaitez-vous vous connecter ?"
   signup_question: "Pas encore membre ?"
-  by_email: "Continuer avec une adresse email"
-  with_google: "Continuer avec Google"
-  with_facebook: "Continuer avec Facebook"
+  login_by_email: "Continuer avec une adresse email"
+  login_with_google: "Continuer avec Google"
+  login_with_facebook: "Continuer avec Facebook"
+  signup_by_email: "Continuer avec une adresse email"
+  signup_with_google: "Continuer avec Google"
+  signup_with_facebook: "Continuer avec Facebook"
   signup_link: "Inscription"
 
 email_login:
@@ -316,3 +319,5 @@ agreements:
   conditions_of_use: "les conditions générales d'utilisation"
   personal_data_processing: "les politiques de confidentialité"
   cta: "Suivant"
+
+

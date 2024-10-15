@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Click&amp;Fish</string>
+    <string name="facebook_app_id">859076576326838</string>
+    <string name="fb_login_protocol_scheme">fb859076576326838</string>
+    <string name="facebook_client_token">e9a18694fe0ff2f59e7ec4d11e8ca438</string>
+</resources>
