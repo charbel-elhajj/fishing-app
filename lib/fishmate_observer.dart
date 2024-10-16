@@ -32,15 +32,15 @@ class FishMateObserver extends BlocObserver {
   @override
   void onClose(BlocBase bloc) {
     if (bloc is PhoneNumberBloc) {
-      _userCubit.updateUserRequest(_currentUserRequest.deleteField(dialCode: true, phone: true));
+      _userCubit.updateUserRequest(_currentUserRequest?.deleteField(dialCode: true, phone: true));
     } else if (bloc is NameInputBloc) {
-      _userCubit.updateUserRequest(_currentUserRequest.deleteField(firstName: true, lastName: true));
+      _userCubit.updateUserRequest(_currentUserRequest?.deleteField(firstName: true, lastName: true));
     } else if (bloc is BirthDateBloc) {
-      _userCubit.updateUserRequest(_currentUserRequest.deleteField(birthdate: true));
+      _userCubit.updateUserRequest(_currentUserRequest?.deleteField(birthdate: true));
     } else if (bloc is GenderSelectionBloc) {
-      _userCubit.updateUserRequest(_currentUserRequest.deleteField(gender: true));
+      _userCubit.updateUserRequest(_currentUserRequest?.deleteField(gender: true));
     } else if (bloc is LevelSelectionBloc) {
-      _userCubit.updateUserRequest(_currentUserRequest.deleteField(level: true));
+      _userCubit.updateUserRequest(_currentUserRequest?.deleteField(level: true));
     }
 
     super.onClose(bloc);
@@ -52,5 +52,6 @@ class FishMateObserver extends BlocObserver {
   }
 
   UserCubit get _userCubit => getIt<UserCubit>();
-  UserRequest get _currentUserRequest => (_userCubit.state as UserSigningUp).user;
+  UserRequest? get _currentUserRequest =>
+      _userCubit.state is UserSigningUp ? (_userCubit.state as UserSigningUp).user : null;
 }

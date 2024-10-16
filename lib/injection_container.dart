@@ -72,7 +72,7 @@ Future<void> init() async {
   final apiUrl = dotenv.get('API_URL');
 
   // Cubit
-  GetIt.I.registerLazySingleton(UserCubit.new);
+  GetIt.I.registerLazySingleton(() => UserCubit(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(SettingsCubit.new);
   GetIt.I.registerLazySingleton(DeepLinkCubit.new);
   GetIt.I.registerLazySingleton(
