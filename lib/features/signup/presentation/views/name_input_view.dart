@@ -21,48 +21,53 @@ class NameInputView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => getIt<NameInputBloc>(),
-      child: Scaffold(
-        appBar: AppBar(),
-        body: BlocListener<NameInputBloc, NameInputState>(
-          listener: (context, state) {
-            if (state is NameInputSuccess) {
-              Navigator.of(context).pushNamed(BirthDateView.routeName);
-            }
-          },
-          child: BlocBuilder<NameInputBloc, NameInputState>(
-            builder: (context, state) {
-              return Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      'name_input.title'.tr(context),
-                      type: TextType.h1,
-                    ),
-                    const SizedBox(height: 16.0),
-                    NameInputForm(
-                      state: state,
-                      formKey: _formKey,
-                      firstNameController: _firstNameController,
-                      lastNameController: _lastNameController,
-                    ),
-                    Expanded(child: Container()),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 16.0),
-                      child: NameInputCta(
+      child: Builder(builder: (context) {
+        _firstNameController.text = BlocProvider.of<NameInputBloc>(context).initialFirstName;
+        _lastNameController.text = BlocProvider.of<NameInputBloc>(context).initialLastName;
+
+        return Scaffold(
+          appBar: AppBar(),
+          body: BlocListener<NameInputBloc, NameInputState>(
+            listener: (context, state) {
+              if (state is NameInputSuccess) {
+                Navigator.of(context).pushNamed(BirthDateView.routeName);
+              }
+            },
+            child: BlocBuilder<NameInputBloc, NameInputState>(
+              builder: (context, state) {
+                return Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        'name_input.title'.tr(context),
+                        type: TextType.h1,
+                      ),
+                      const SizedBox(height: 16.0),
+                      NameInputForm(
+                        state: state,
                         formKey: _formKey,
                         firstNameController: _firstNameController,
                         lastNameController: _lastNameController,
                       ),
-                    ),
-                  ],
-                ),
-              );
-            },
+                      Expanded(child: Container()),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 16.0),
+                        child: NameInputCta(
+                          formKey: _formKey,
+                          firstNameController: _firstNameController,
+                          lastNameController: _lastNameController,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

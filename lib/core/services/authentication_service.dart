@@ -157,6 +157,22 @@ class AuthenticationService {
     return exp < now;
   }
 
+  String? get firstName {
+    if (jwt != null) {
+      final decodedToken = _parseJwt(jwt!);
+      return decodedToken['given_name'];
+    }
+    return null;
+  }
+
+  String? get lastName {
+    if (jwt != null) {
+      final decodedToken = _parseJwt(jwt!);
+      return decodedToken['family_name'];
+    }
+    return null;
+  }
+
   Future<String?> getValidAccessToken() async {
     jwt = await localStorageService.read(accessTokenKey);
 
