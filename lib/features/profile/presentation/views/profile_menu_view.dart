@@ -20,7 +20,7 @@ class ProfileMenuView extends StatelessWidget {
       create: (context) => getIt<ProfileMenuBloc>()..add(PageLoaded()),
       child: BlocListener<ProfileMenuBloc, ProfileMenuState>(
         listener: (context, state) {
-          if (state is LoggingOut) {
+          if (state is LoggingOut || state is AccountDeleted) {
             restartApp(context);
           }
         },

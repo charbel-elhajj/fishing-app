@@ -4,4 +4,5 @@ import 'package:click_and_fish/features/profile/domain/entities/profile.dart';
 
 abstract class ProfileRepository {
   Future<Either<Failure, Profile>> fetchProfile();
+  Future<Either<Failure, Null>> deleteProfile();
 }

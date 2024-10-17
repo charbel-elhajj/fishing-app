@@ -67,7 +67,7 @@ class AccountMenu extends StatelessWidget {
           isDanger: true,
         ),
         MenuListTile(
-          callback: () {},
+          callback: () => BlocProvider.of<ProfileMenuBloc>(context).add(DeleteAccountButtonPushed()),
           text: 'profile.account.close_account'.tr(context),
           isDanger: true,
         ),
