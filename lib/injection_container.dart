@@ -22,6 +22,7 @@ import 'package:click_and_fish/features/country_selection/domain/usecases/detect
 import 'package:click_and_fish/features/profile/data/data_sources/profile_remote_data_source.dart';
 import 'package:click_and_fish/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:click_and_fish/features/profile/domain/repositories/profile_repository.dart';
+import 'package:click_and_fish/features/profile/domain/usecases/delete_account.dart';
 import 'package:click_and_fish/features/profile/domain/usecases/fetch_profile.dart';
 import 'package:click_and_fish/features/profile/domain/usecases/log_out.dart';
 import 'package:click_and_fish/features/profile/presentation/bloc/profile_menu_bloc.dart';
@@ -96,7 +97,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => SearchResultBloc(searchTrip: GetIt.I()));
   GetIt.I.registerFactory(() => LocationSearchBloc(fetchPreviousSearch: GetIt.I(), searchLocation: GetIt.I()));
   GetIt.I.registerFactory(() => UserTripsBloc(fetchTrips: GetIt.I()));
-  GetIt.I.registerFactory(() => ProfileMenuBloc(fetchProfile: GetIt.I(), logOut: GetIt.I()));
+  GetIt.I.registerFactory(() => ProfileMenuBloc(fetchProfile: GetIt.I(), logOut: GetIt.I(), deleteAccount: GetIt.I()));
   GetIt.I.registerFactory(() => ChatMainBloc(fetchChats: GetIt.I()));
   GetIt.I.registerFactory(
     () => SignupIntegrationBloc(
@@ -133,6 +134,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => RetrieveLoginToken(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SigninWithGoogle(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SigninWithFacebook(authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => DeleteAccount(authenticationService: GetIt.I(), profileRepository: GetIt.I()));
 
   GetIt.I.registerLazySingleton<SignupRepository>(
     () => SignupRepositoryImpl(

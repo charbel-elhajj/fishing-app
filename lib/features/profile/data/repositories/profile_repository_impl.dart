@@ -19,4 +19,15 @@ class ProfileRepositoryImpl implements ProfileRepository {
       return Left(ServerFailure());
     }
   }
+
+  @override
+  Future<Either<Failure, Null>> deleteProfile() async {
+    try {
+      await remoteDataSource.deleteProfile();
+
+      return Right(null);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
 }

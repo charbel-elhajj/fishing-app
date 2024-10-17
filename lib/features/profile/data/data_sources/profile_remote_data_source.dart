@@ -1,9 +1,12 @@
 import 'package:click_and_fish/core/services/http_client_service.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:click_and_fish/features/profile/domain/entities/profile.dart';
+import 'package:dio/dio.dart';
 
 abstract class ProfileRemoteDataSource {
   Future<Profile> fetchProfile();
+
+  Future<void> deleteProfile();
 }
 
 class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
@@ -36,5 +39,10 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
       email: 'charbel@gmail.com',
       phone: '+3312345678',
     );
+  }
+
+  @override
+  Future<void> deleteProfile() {
+    return client.delete(RequestOptions(path: '/users/'));
   }
 }

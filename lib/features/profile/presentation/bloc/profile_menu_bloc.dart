@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:click_and_fish/features/profile/domain/usecases/delete_account.dart';
 import 'package:click_and_fish/features/profile/domain/usecases/log_out.dart';
 import 'package:equatable/equatable.dart';
 import 'package:click_and_fish/core/usecases/usecase.dart';
@@ -14,13 +15,16 @@ class ProfileMenuBloc extends Bloc<ProfileMenuEvent, ProfileMenuState> {
   ProfileMenuBloc({
     required this.fetchProfile,
     required this.logOut,
+    required this.deleteAccount,
   }) : super(ProfileMenuLoading()) {
     on<PageLoaded>(_onPageLoaded);
     on<LogoutButtonPushed>(_onLogoutButtonPushed);
+    on<DeleteAccountButtonPushed>(_onDeleteAccountButtonPushed);
   }
 
   final FetchProfile fetchProfile;
   final LogOut logOut;
+  final DeleteAccount deleteAccount;
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<ProfileMenuState> emit) async {
     emit(ProfileMenuLoading());
@@ -35,5 +39,17 @@ class ProfileMenuBloc extends Bloc<ProfileMenuEvent, ProfileMenuState> {
   FutureOr<void> _onLogoutButtonPushed(LogoutButtonPushed event, Emitter<ProfileMenuState> emit) async {
     await logOut(NoParams());
     emit(LoggingOut());
+  }
+
+  FutureOr<void> _onDeleteAccountButtonPushed(DeleteAccountButtonPushed event, Emitter<ProfileMenuState> emit) async {
+    print('object');
+    final currentState = state;
+    emit(ProfileMenuLoading());
+
+    final result = await logOut(NoParams());
+    result.fold(
+      (l) => emit(AccountDeleted()),
+      (r) => emit(currentState),
+    );
   }
 }

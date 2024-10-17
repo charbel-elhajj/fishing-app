@@ -21,3 +21,5 @@ class LocalCommmunicationFailure extends Failure {}
 class IncompleteSignupFormFailure extends Failure {}
 
 class AthenticationFailure extends Failure {}
+
+class ProfileDeletionFailure extends Failure {}

@@ -18,3 +18,5 @@ final class ProfileMenuBrowsing extends ProfileMenuState {
 final class ProfileMenuFailure extends ProfileMenuState {}
 
 final class LoggingOut extends ProfileMenuState {}
+
+final class AccountDeleted extends ProfileMenuState {}
