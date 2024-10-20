@@ -10,7 +10,11 @@ class LogOut extends UseCase<Null, NoParams> {
 
   @override
   Future<Either<Failure, Null>> call(NoParams params) async {
-    authenticationService.endSession();
-    return Right(null);
+    try {
+      await authenticationService.endSession();
+      return Right(null);
+    } on Exception catch (_) {
+      return Left(EndSessionFailure());
+    }
   }
 }

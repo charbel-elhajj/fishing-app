@@ -37,19 +37,23 @@ class ProfileMenuBloc extends Bloc<ProfileMenuEvent, ProfileMenuState> {
   }
 
   FutureOr<void> _onLogoutButtonPushed(LogoutButtonPushed event, Emitter<ProfileMenuState> emit) async {
-    await logOut(NoParams());
+    final currentState = state;
+    final result = await logOut(NoParams());
     emit(LoggingOut());
+    result.fold(
+      (l) => emit(currentState),
+      (r) => emit(LoggingOut()),
+    );
   }
 
   FutureOr<void> _onDeleteAccountButtonPushed(DeleteAccountButtonPushed event, Emitter<ProfileMenuState> emit) async {
-    print('object');
     final currentState = state;
     emit(ProfileMenuLoading());
 
-    final result = await logOut(NoParams());
+    final result = await deleteAccount(NoParams());
     result.fold(
-      (l) => emit(AccountDeleted()),
-      (r) => emit(currentState),
+      (l) => emit(currentState),
+      (r) => emit(AccountDeleted()),
     );
   }
 }
