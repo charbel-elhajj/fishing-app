@@ -15,12 +15,16 @@ class DeleteAccount extends UseCase<Null, NoParams> {
 
   @override
   Future<Either<Failure, Null>> call(NoParams params) async {
-    final result = await profileRepository.deleteProfile();
+    try {
+      final result = await profileRepository.deleteProfile();
 
-    if (result.isLeft()) {
-      authenticationService.endSession();
-      return Right(null);
-    } else {
+      if (result.isRight()) {
+        await authenticationService.endSession();
+        return Right(null);
+      } else {
+        return Left(ProfileDeletionFailure());
+      }
+    } on Exception catch (_) {
       return Left(ProfileDeletionFailure());
     }
   }

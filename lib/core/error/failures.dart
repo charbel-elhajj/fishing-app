@@ -22,4 +22,6 @@ class IncompleteSignupFormFailure extends Failure {}
 
 class AthenticationFailure extends Failure {}
 
+class EndSessionFailure extends Failure {}
+
 class ProfileDeletionFailure extends Failure {}

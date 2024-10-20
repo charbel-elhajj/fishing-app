@@ -219,7 +219,17 @@ class AuthenticationService {
     }
   }
 
-  void endSession() {
+  Future<void> endSession() async {
+    await appAuth.endSession(
+      EndSessionRequest(
+        idTokenHint: await localStorageService.read(idTokenKey),
+        postLogoutRedirectUrl: redirectUri,
+        issuer: ssoIssuer,
+        discoveryUrl: discoveryUrl,
+        additionalParameters: {'client_id': 'mobile-app'},
+      ),
+    );
+
     _deleteToken();
   }
 
