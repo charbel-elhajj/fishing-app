@@ -1,8 +1,9 @@
 import 'package:click_and_fish/core/entities/bank_information.dart';
 import 'package:click_and_fish/core/entities/boat.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
+import 'package:equatable/equatable.dart';
 
-class UserDetails {
+class UserDetails extends Equatable {
   final String firstName;
   final String lastName;
   final int birthDate;
@@ -12,9 +13,9 @@ class UserDetails {
   final String country;
   final String language;
   final List<Boat> boats;
-  final String profilePhoto;
+  final String? profilePhoto;
   final bool hasVerifiedIdentity;
-  final BankInformation bankInformation;
+  final BankInformation? bankInformation;
 
   UserDetails({
     required this.firstName,
@@ -24,10 +25,28 @@ class UserDetails {
     required this.country,
     required this.language,
     required this.boats,
-    required this.profilePhoto,
     required this.hasVerifiedIdentity,
-    required this.bankInformation,
+    this.bankInformation,
     this.phone,
     this.dialCode,
+    this.profilePhoto,
   });
+
+  @override
+  List<Object?> get props => [
+        firstName,
+        lastName,
+        birthDate,
+        level,
+        country,
+        language,
+        boats,
+        hasVerifiedIdentity,
+        bankInformation,
+        phone,
+        dialCode,
+        profilePhoto,
+      ];
+
+  bool get hasPhoneNumber => phone != null && dialCode != null;
 }

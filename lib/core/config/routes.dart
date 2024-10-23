@@ -6,6 +6,8 @@ import 'package:click_and_fish/features/country_selection/presentation/views/cou
 import 'package:click_and_fish/features/profile/presentation/views/profile_details_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_menu_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/birth_date_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/gender_selection_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/level_selection_view.dart';
@@ -44,4 +46,6 @@ final routes = {
   SignupIntegrationView.routeName: (context) => SignupIntegrationView(),
   AgreementsView.routeName: (context) => AgreementsView(),
   ConnectionMethodView.routeName: (context) => ConnectionMethodView(),
+  PublishIntegrationView.routeName: (context) => PublishIntegrationView(),
+  PublishMandatoryInformationView.routeName: (context) => PublishMandatoryInformationView(),
 };

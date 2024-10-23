@@ -1,6 +1,6 @@
 import 'package:click_and_fish/features/chat/presentation/views/chat_main_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_menu_view.dart';
-import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
 import 'package:click_and_fish/features/trip_search/presentation/views/search_view.dart';
 import 'package:click_and_fish/features/trips/presentation/views/user_trips_view.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +26,7 @@ class BottomNavigationBarContainer extends StatelessWidget {
           ),
         ),
         PersistentTabConfig(
-          screen: const PublishInformationView(),
+          screen: const PublishIntegrationView(),
           item: _generateItemConfig(
             context: context,
             icon: const Icon(Icons.add_circle_outline),

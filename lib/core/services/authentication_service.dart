@@ -219,6 +219,16 @@ class AuthenticationService {
     }
   }
 
+  bool get isEmailVerified {
+    if (jwt != null) {
+      final decodedToken = _parseJwt(jwt!);
+
+      return decodedToken['email_verified'] ?? false;
+    } else {
+      return false;
+    }
+  }
+
   Future<void> endSession() async {
     await appAuth.endSession(
       EndSessionRequest(

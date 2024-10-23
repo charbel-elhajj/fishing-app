@@ -29,6 +29,8 @@ import 'package:click_and_fish/features/profile/presentation/bloc/profile_menu_b
 import 'package:click_and_fish/features/publish/data/data_sources/publish_remote_data_source.dart';
 import 'package:click_and_fish/features/publish/data/repositories/publish_repository_impl.dart';
 import 'package:click_and_fish/features/publish/domain/repositories/publish_repository.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/publish_integration_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/publish_mandatory_information_bloc.dart';
 import 'package:click_and_fish/features/signup/data/data_sources/signup_local_data_source.dart';
 import 'package:click_and_fish/features/signup/data/data_sources/signup_remote_data_source.dart';
 import 'package:click_and_fish/features/signup/data/repositories/signup_repository_impl.dart';
@@ -36,6 +38,7 @@ import 'package:click_and_fish/features/signup/domain/repositories/signup_reposi
 import 'package:click_and_fish/features/signup/domain/usecases/check_phone_exists.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/request_signup.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user_details.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/send_phone_confirmation.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/birth_date_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/gender_selection_bloc.dart';
@@ -107,9 +110,9 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => ChatMainBloc(fetchChats: GetIt.I()));
   GetIt.I.registerFactory(
     () => SignupIntegrationBloc(
-      retrieveUser: GetIt.I(),
       userCubit: GetIt.I(),
       settingsCubit: GetIt.I(),
+      retrieveUserDetails: GetIt.I(),
     ),
   );
   GetIt.I.registerFactory(() => AgreementsBloc(userCubit: GetIt.I()));
@@ -119,6 +122,20 @@ Future<void> init() async {
       retrieveSignupToken: GetIt.I(),
       signinWithGoogle: GetIt.I(),
       signinWithFacebook: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerFactory(
+    () => PublishIntegrationBloc(
+      authenticationService: GetIt.I(),
+      userCubit: GetIt.I(),
+      redirectionCubit: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerFactory(
+    () => PublishMandatoryInformationBloc(
+      authenticationService: GetIt.I(),
+      userCubit: GetIt.I(),
+      redirectionCubit: GetIt.I(),
     ),
   );
 
@@ -134,6 +151,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => FetchProfile(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchChats(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveUser(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => RetrieveUserDetails(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => CheckValidToken(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => LogOut(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RetrieveSignupToken(authenticationService: GetIt.I()));

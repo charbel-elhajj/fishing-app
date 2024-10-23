@@ -206,10 +206,10 @@ bottom_nav_bar:
 
 search:
   title: "Partagez une sortie de pêche"
-  location: "Choose a location"
+  location: "Saisissez une localisation"
   date: "Date"
-  people: "The number of persons"
-  children: "The number of children"
+  people: "Le nombre de personnes"
+  children: "Le nombre d'enfants"
   cta: "Rechercher"
   dialog:
     people_title: "Nombre de places que vous souhaitez reserver"
@@ -323,4 +323,10 @@ agreements:
   personal_data_processing: "les politiques de confidentialité"
   cta: "Suivant"
 
-
+mandatory_info:
+  title: "Des informations sont manquantes"
+  subtitle: "Avant de pouvoir publier une sortie vous devez effectuer certaines actions"
+  email_verification: "Confirmez votre email"
+  phone: "Confirmez votre numéro de téléphone"
+  boat: "Renseignez un bateau"
+  cta: "Commencer"

@@ -1,4 +1,6 @@
 import 'package:click_and_fish/core/error/exceptions.dart';
+import 'package:click_and_fish/core/models/user_details_model.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:click_and_fish/features/signup/data/models/user_model.dart';
 import 'package:dio/dio.dart';
 import 'package:click_and_fish/core/models/user_request_model.dart';
@@ -12,6 +14,8 @@ abstract class SignupRemoteDataSource {
   Future<void> requestSignup(UserRequestModel request);
 
   Future<UserModel> retrieveUser();
+
+  Future<UserDetailsModel> retrieveUserDetails();
 }
 
 class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
@@ -57,5 +61,32 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
     } else {
       throw ServerException();
     }
+  }
+
+  @override
+  Future<UserDetailsModel> retrieveUserDetails() async {
+    // final response = await client.get(RequestOptions(path: '/users/details'));
+
+    // if (response.data != null) {
+    //   final json = response.data as Map<String, dynamic>;
+    //   return UserDetailsModel.fromJson(json);
+    // } else {
+    //   throw ServerException();
+    // }
+
+    return UserDetailsModel(
+      firstName: 'firstName',
+      lastName: 'lastName',
+      birthDate: 972327869000,
+      phone: null,
+      dialCode: null,
+      level: Levels.beginner,
+      country: 'FR',
+      language: 'fr',
+      boats: [],
+      profilePhoto: null,
+      hasVerifiedIdentity: false,
+      bankInformation: null,
+    );
   }
 }

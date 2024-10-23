@@ -322,3 +322,11 @@ agreements:
   conditions_of_use: "the terms of service"
   personal_data_processing: "the privacy policy"
   cta: "Next"
+
+mandatory_info:
+  title: "Some information are missing"
+  subtitle: "Before publishing a trip, you must provide the missing information"
+  email_verification: "Verify your email"
+  phone: "Verify your phone number"
+  boat: "Add a boat"
+  cta: "Start"

@@ -1,3 +1,4 @@
+import 'package:click_and_fish/core/models/user_details_model.dart';
 import 'package:click_and_fish/core/models/user_request_model.dart';
 import 'package:click_and_fish/features/signup/data/models/user_model.dart';
 import 'package:dartz/dartz.dart';
@@ -52,6 +53,17 @@ class SignupRepositoryImpl implements SignupRepository {
   Future<Either<Failure, UserModel>> retrieveUser() async {
     try {
       final response = await remoteDataSource.retrieveUser();
+
+      return Right(response);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserDetailsModel>> retrieveUserDetails() async {
+    try {
+      final response = await remoteDataSource.retrieveUserDetails();
 
       return Right(response);
     } on Exception catch (_) {
