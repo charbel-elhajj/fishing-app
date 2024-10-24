@@ -10,46 +10,46 @@ class AgreementsState extends Equatable {
 class Transitionning extends AgreementsState {}
 
 class AgreementsSubmittingChoice extends AgreementsState {
-  final bool hasRefusedNewsLetter;
+  final bool hasSubscribedToNewsLetter;
   final bool checkedConditions;
   final bool checkedPrivacyPolicy;
 
   AgreementsSubmittingChoice({
-    this.hasRefusedNewsLetter = false,
+    this.hasSubscribedToNewsLetter = false,
     this.checkedConditions = false,
     this.checkedPrivacyPolicy = false,
   });
 
   AgreementsSubmittingChoice copyWith({
-    bool? hasRefusedNewsLetter,
+    bool? hasSubscribedToNewsLetter,
     bool? checkedConditions,
     bool? checkedPrivacyPolicy,
   }) {
     return AgreementsSubmittingChoice(
-      hasRefusedNewsLetter: hasRefusedNewsLetter ?? this.hasRefusedNewsLetter,
+      hasSubscribedToNewsLetter: hasSubscribedToNewsLetter ?? this.hasSubscribedToNewsLetter,
       checkedConditions: checkedConditions ?? this.checkedConditions,
       checkedPrivacyPolicy: checkedPrivacyPolicy ?? this.checkedPrivacyPolicy,
     );
   }
 
   @override
-  List<Object> get props => [hasRefusedNewsLetter, checkedConditions, checkedPrivacyPolicy];
+  List<Object> get props => [hasSubscribedToNewsLetter, checkedConditions, checkedPrivacyPolicy];
 }
 
 class AgreementsMissing extends AgreementsSubmittingChoice {
   AgreementsMissing({
-    super.hasRefusedNewsLetter = false,
+    super.hasSubscribedToNewsLetter = false,
     super.checkedConditions = false,
     super.checkedPrivacyPolicy = false,
   });
 
   AgreementsMissing copyWith({
-    bool? hasRefusedNewsLetter,
+    bool? hasSubscribedToNewsLetter,
     bool? checkedConditions,
     bool? checkedPrivacyPolicy,
   }) {
     return AgreementsMissing(
-      hasRefusedNewsLetter: hasRefusedNewsLetter ?? this.hasRefusedNewsLetter,
+      hasSubscribedToNewsLetter: hasSubscribedToNewsLetter ?? this.hasSubscribedToNewsLetter,
       checkedConditions: checkedConditions ?? this.checkedConditions,
       checkedPrivacyPolicy: checkedPrivacyPolicy ?? this.checkedPrivacyPolicy,
     );

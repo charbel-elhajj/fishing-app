@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-const primaryColor = Color(0xff0028f1);
+const primaryColor = Color(0xff0084FF);
 const primaryHoverColor = Color(0xff0024d9);
 const primaryActiveColor = Color(0xff0020c1);
 const secondaryColor = Color(0xffa9e873);
