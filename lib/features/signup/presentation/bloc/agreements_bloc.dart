@@ -19,10 +19,6 @@ class AgreementsBloc extends Bloc<AgreementsEvent, AgreementsState> {
 
   final UserCubit userCubit;
 
-  FutureOr<void> _onNewsletterToggled(NewsletterToggled event, Emitter<AgreementsState> emit) {
-    emit(AgreementsSubmittingChoice(hasSubscribedToNewsLetter: event.value));
-  }
-
   FutureOr<void> _onFormSubmitted(FormSubmitted event, Emitter<AgreementsState> emit) {
     if (userCubit.state is UserSigningUp && state is AgreementsSubmittingChoice && _areAgreementsChecked(emit)) {
       final user = (userCubit.state as UserSigningUp).user;
@@ -69,5 +65,10 @@ class AgreementsBloc extends Bloc<AgreementsEvent, AgreementsState> {
   ) {
     final currentState = state as AgreementsSubmittingChoice;
     emit(currentState.copyWith(checkedPrivacyPolicy: event.value));
+  }
+
+  FutureOr<void> _onNewsletterToggled(NewsletterToggled event, Emitter<AgreementsState> emit) {
+    final currentState = state as AgreementsSubmittingChoice;
+    emit(currentState.copyWith(hasSubscribedToNewsLetter: event.value));
   }
 }

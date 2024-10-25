@@ -3,6 +3,7 @@ import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/features/connection/presentation/bloc/connection_method_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ConnectionOptions extends StatelessWidget {
   const ConnectionOptions({required this.action, super.key});
@@ -38,7 +39,7 @@ class ConnectionOptions extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset('assets/images/png/google-logo.png', height: 20.0),
+                SvgPicture.asset('assets/images/svg/google-logo.svg', height: 20.0),
                 const SizedBox(width: 10),
                 Text('connection_method_selection.${action}_with_google'.tr(context)),
               ],
@@ -57,7 +58,7 @@ class ConnectionOptions extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset('assets/images/png/facebook-logo.png', height: 20.0),
+                SvgPicture.asset('assets/images/svg/facebook-logo.svg', height: 20.0),
                 const SizedBox(width: 10),
                 Text('connection_method_selection.${action}_with_facebook'.tr(context)),
               ],

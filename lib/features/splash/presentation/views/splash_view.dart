@@ -14,6 +14,9 @@ class SplashView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final logoWidth = screenWidth * 4 / 5;
+
     return BlocProvider(
       create: (context) => getIt<SplashBloc>()..add(const SplashStarted()),
       child: Scaffold(
@@ -32,8 +35,7 @@ class SplashView extends StatelessWidget {
               children: [
                 SvgPicture.asset(
                   'assets/images/svg/logo-txt.svg',
-                  height: 84,
-                  width: 200,
+                  width: logoWidth,
                   theme: SvgTheme(currentColor: primaryColor),
                   colorFilter: ColorFilter.mode(primaryColor, BlendMode.srcIn),
                 ),
