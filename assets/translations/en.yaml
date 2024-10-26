@@ -11,7 +11,8 @@ connection:
   signup_cta: 'Sign Up'
 
 connection_method_selection:
-  title: 'How would you like to sign in ?'
+  login_title: 'How would you like to sign in ?'
+  signup_title: 'How would you like to sign up ?'
   signup_question: 'Not a member yet ?'
   login_by_email: 'Sign in with your email'
   login_with_google: 'Sign in with Google'
@@ -20,6 +21,8 @@ connection_method_selection:
   signup_with_google: 'Sign up with Google'
   signup_with_facebook: 'Sign up with Facebook'
   signup_link: 'Sign up'
+  login_question: "Already a member ?"
+  login_link: "Log in"
 
 email_login:
   title: 'Login'

@@ -36,7 +36,7 @@ class AwarenessMessage extends StatelessWidget {
           width: double.infinity,
           child: OutlinedButton(
             onPressed: () {
-              Navigator.pushNamedAndRemoveUntil(context, BottomNavigationBarContainer.routeName, (_) => true);
+              Navigator.pushNamedAndRemoveUntil(context, BottomNavigationBarContainer.routeName, (_) => false);
             },
             child: Text('signup_submission.cta'.tr(context)),
           ),

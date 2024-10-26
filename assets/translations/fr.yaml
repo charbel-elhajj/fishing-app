@@ -11,7 +11,8 @@ connection:
   signup_cta: "Inscription"
 
 connection_method_selection:
-  title: "Comment souhaitez-vous vous connecter ?"
+  login_title: "Comment souhaitez-vous vous connecter ?"
+  signup_title: "Comment souhaitez-vous vous inscrire ?"
   signup_question: "Pas encore membre ?"
   login_by_email: "Continuer avec une adresse email"
   login_with_google: "Continuer avec Google"
@@ -20,6 +21,8 @@ connection_method_selection:
   signup_with_google: "Continuer avec Google"
   signup_with_facebook: "Continuer avec Facebook"
   signup_link: "Inscription"
+  login_question: "Déjà membre ?"
+  login_link: "Connexion"
 
 email_login:
   title: "Connectez-vous"
@@ -313,7 +316,7 @@ publish_info:
 
 agreements:
   title: "Créez votre compte"
-  news_letter_text: "Je souhaite recevoir des informations de bons plans et de cadeaux de Click&Fish."
+  news_letter_text: "Je souhaite recevoir des informations, bons plans et cadeaux de Click&Fish."
   disclaimer: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Click&Fish ou en cliquant sur le lien dans la newsletter."
   i_have_read_and_accept: "J'ai lu et accépté "
   conditions_of_use: "les conditions générales d'utilisation"
