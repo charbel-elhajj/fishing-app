@@ -1,0 +1,34 @@
+import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/mandatory_information_integration_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/views/email_confirmation_view.dart';
+import 'package:click_and_fish/injection_manager.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class MandatoryInformationIntegrationView extends StatelessWidget {
+  const MandatoryInformationIntegrationView({super.key});
+
+  static const routeName = '/mandatory-info/integration';
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => getIt<MandatoryInformationIntegrationBloc>()..add(PageLoaded()),
+      child: BlocListener<MandatoryInformationIntegrationBloc, MandatoryInformationIntegrationState>(
+        listener: (context, state) {
+          if (state is TransitionningToEmail) {
+            Navigator.pushReplacementNamed(context, EmailConfirmationView.routeName);
+          } else if (state is TransitionningToPhone) {
+          } else if (state is TransitionningToBoat) {
+          } else if (state is InfoComplete) {}
+        },
+        child: Scaffold(
+          appBar: AppBar(),
+          body: Center(
+            child: Loader(),
+          ),
+        ),
+      ),
+    );
+  }
+}

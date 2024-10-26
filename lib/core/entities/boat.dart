@@ -9,7 +9,7 @@ class Boat {
   final Measure length;
   final String motor;
   final int nbSeats;
-  final List<String>? Photo;
+  final List<String>? photos;
 
   Boat({
     required this.id,
@@ -19,6 +19,6 @@ class Boat {
     required this.length,
     required this.motor,
     required this.nbSeats,
-    required this.Photo,
+    required this.photos,
   });
 }

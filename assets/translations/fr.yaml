@@ -113,16 +113,6 @@ phone_input:
   search_text: "Pays"
   invalid_number: "Numéro invalide"
 
-email_confirmation:
-  title: "Veuillez saisir le code envoyé par Email."
-  code_placeholder: "Code à 6 chiffres"
-  body_text: "Nous avons envoyé un code à l’adresse: {email}"
-  error: 
-    validator: "Saisissez un code à 6 chiffres"
-    server: "Une erreur est survenue"
-    incorrect: "Le code est incorrect"
-  cta: "Suivant"
-
 phone_confirmation:
   title: "Veuillez saisir le code envoyé par SMS."
   code_placeholder: "Code à 6 chiffres"
@@ -330,3 +320,8 @@ mandatory_info:
   phone: "Confirmez votre numéro de téléphone"
   boat: "Renseignez un bateau"
   cta: "Commencer"
+
+email_confirmation:
+  title: "Veuillez cliquer sur le lien que vous avez reçu"
+  description: "Nous avons envoyé un lien à {email}"
+  resend: "Renvoyer le lien"

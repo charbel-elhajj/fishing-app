@@ -7,9 +7,11 @@ class HyperLink extends StatelessWidget {
     this.text, {
     super.key,
     this.callback,
+    this.isBold = false,
   });
 
   final String text;
+  final bool isBold;
   final void Function()? callback;
 
   @override
@@ -17,7 +19,7 @@ class HyperLink extends StatelessWidget {
     return RichText(
       text: TextSpan(
         text: text,
-        style: linkStyle,
+        style: linkStyle.copyWith(fontWeight: isBold ? FontWeight.bold : null),
         recognizer: TapGestureRecognizer()..onTap = callback ?? () {},
       ),
     );

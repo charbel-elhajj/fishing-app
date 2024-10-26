@@ -14,7 +14,7 @@ BoatModel _$BoatModelFromJson(Map json) => BoatModel(
       length: MeasureModel.fromJson(Map<String, dynamic>.from(json['length'] as Map)),
       motor: json['motor'] as String,
       nbSeats: (json['nbSeats'] as num).toInt(),
-      Photo: (json['Photo'] as List<dynamic>?)?.map((e) => e as String).toList(),
+      photos: (json['photos'] as List<dynamic>?)?.map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$BoatModelToJson(BoatModel instance) => <String, dynamic>{
@@ -25,5 +25,5 @@ Map<String, dynamic> _$BoatModelToJson(BoatModel instance) => <String, dynamic>{
       'length': instance.length.toJson(),
       'motor': instance.motor,
       'nbSeats': instance.nbSeats,
-      'Photo': instance.Photo,
+      'photos': instance.photos,
     };

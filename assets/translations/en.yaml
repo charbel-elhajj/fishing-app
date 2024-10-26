@@ -113,16 +113,6 @@ phone_input:
   search_text: 'Country'
   invalid_number: 'Invalid number'
 
-email_confirmation:
-  title: 'Enter the code sent to you by email.'
-  code_placeholder: '6 digits code'
-  body_text: 'We have sent an email to the following email: {email}'
-  error: 
-    validator: 'Enter 6 digits'
-    server: 'An error has occured'
-    incorrect: 'Incorrect code'
-  cta: 'Next'
-
 phone_confirmation:
   title: 'Enter the code sent to you by sms.'
   code_placeholder: '6 digits code'
@@ -206,10 +196,10 @@ bottom_nav_bar:
 
 search:
   title: "Share a fishing trip"
-  location: "Saisissez une localisation"
+  location: "Add a location"
   date: "Date"
-  people: "Le nombre de personnes"
-  children: "Nombre d'enfants"
+  people: "Number of people"
+  children: "Number of children"
   cta: "Search"
   dialog:
     people_title: "Number of places you want to book"
@@ -330,3 +320,8 @@ mandatory_info:
   phone: "Verify your phone number"
   boat: "Add a boat"
   cta: "Start"
+
+email_confirmation:
+  title: "Click on the link sent by email"
+  description: "A validation link was sent to {email}"
+  resend: "Resend link"

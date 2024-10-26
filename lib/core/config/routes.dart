@@ -9,8 +9,10 @@ import 'package:click_and_fish/features/publish/presentation/views/publish_infor
 import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/birth_date_view.dart';
+import 'package:click_and_fish/features/signup/presentation/views/email_confirmation_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/gender_selection_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/level_selection_view.dart';
+import 'package:click_and_fish/features/signup/presentation/views/mandatory_information_integration_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/name_input_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/agreements_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/phone_confirmation_view.dart';
@@ -48,4 +50,6 @@ final routes = {
   ConnectionMethodView.routeName: (context) => ConnectionMethodView(),
   PublishIntegrationView.routeName: (context) => PublishIntegrationView(),
   PublishMandatoryInformationView.routeName: (context) => PublishMandatoryInformationView(),
+  MandatoryInformationIntegrationView.routeName: (context) => MandatoryInformationIntegrationView(),
+  EmailConfirmationView.routeName: (context) => EmailConfirmationView(),
 };

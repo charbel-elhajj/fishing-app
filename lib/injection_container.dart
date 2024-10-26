@@ -41,8 +41,10 @@ import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user.dar
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user_details.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/send_phone_confirmation.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/birth_date_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/email_confirmation_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/gender_selection_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/level_selection_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/bloc/mandatory_information_integration_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/name_input_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/agreements_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
@@ -136,6 +138,17 @@ Future<void> init() async {
       authenticationService: GetIt.I(),
       userCubit: GetIt.I(),
       redirectionCubit: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerFactory(
+    () => MandatoryInformationIntegrationBloc(
+      authenticationService: GetIt.I(),
+      userCubit: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerFactory(
+    () => EmailConfirmationBloc(
+      authenticationService: GetIt.I(),
     ),
   );
 

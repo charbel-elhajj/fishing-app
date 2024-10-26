@@ -1,9 +1,11 @@
+import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/information_list_tile.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_mandatory_information_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/views/mandatory_information_integration_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -61,7 +63,9 @@ class PublishMandatoryInformationView extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton(
-                          onPressed: () {},
+                          onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(
+                            MandatoryInformationIntegrationView.routeName,
+                          ),
                           child: Text('mandatory_info.cta'.tr(context)),
                         ),
                       ),

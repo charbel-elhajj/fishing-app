@@ -17,9 +17,11 @@ class RedirectionCubit extends Cubit<RedirectionState> {
   void restartApp() {
     authenticationService.resetToken();
     emit(RestartingApp());
+    emit(RedirectionInitial());
   }
 
-  void goToInitialState() {
+  void navigateTo(String route, [dynamic arguments]) {
+    emit(NavigatingToView(route: route, arguments: arguments));
     emit(RedirectionInitial());
   }
 }

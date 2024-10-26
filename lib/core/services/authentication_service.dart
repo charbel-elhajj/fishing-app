@@ -229,6 +229,16 @@ class AuthenticationService {
     }
   }
 
+  String? get email {
+    if (jwt != null) {
+      final decodedToken = _parseJwt(jwt!);
+
+      return decodedToken['email'];
+    } else {
+      return null;
+    }
+  }
+
   Future<void> endSession() async {
     await appAuth.endSession(
       EndSessionRequest(
