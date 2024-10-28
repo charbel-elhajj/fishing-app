@@ -325,3 +325,6 @@ email_confirmation:
   title: "Veuillez cliquer sur le lien que vous avez reçu"
   description: "Nous avons envoyé un lien à {email}"
   resend: "Renvoyer le lien"
+  already_sent: "Un email a été envoyé"
+  resend_error: "Une erreur est survenue lors de l'envoie de l'email"
+  cta: "Suivant"

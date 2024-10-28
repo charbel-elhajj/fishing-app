@@ -39,6 +39,7 @@ import 'package:click_and_fish/features/signup/domain/usecases/check_phone_exist
 import 'package:click_and_fish/features/signup/domain/usecases/request_signup.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user_details.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/send_email_confirmation.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/send_phone_confirmation.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/birth_date_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/email_confirmation_bloc.dart';
@@ -149,6 +150,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(
     () => EmailConfirmationBloc(
       authenticationService: GetIt.I(),
+      sendEmailConfirmation: GetIt.I(),
     ),
   );
 
@@ -172,7 +174,9 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SigninWithGoogle(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SigninWithFacebook(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => DeleteAccount(authenticationService: GetIt.I(), profileRepository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SendEmailConfirmation(authenticationService: GetIt.I()));
 
+  // Repositories
   GetIt.I.registerLazySingleton<SignupRepository>(
     () => SignupRepositoryImpl(
       remoteDataSource: GetIt.I(),

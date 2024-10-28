@@ -25,3 +25,5 @@ class AthenticationFailure extends Failure {}
 class EndSessionFailure extends Failure {}
 
 class ProfileDeletionFailure extends Failure {}
+
+class SendEmailConfirmationFailure extends Failure {}

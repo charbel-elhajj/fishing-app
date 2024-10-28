@@ -325,3 +325,6 @@ email_confirmation:
   title: "Click on the link sent by email"
   description: "A validation link was sent to {email}"
   resend: "Resend link"
+  already_sent: "An email was sent"
+  resend_error: "An error occured while sending the email"
+  cta: "Next"

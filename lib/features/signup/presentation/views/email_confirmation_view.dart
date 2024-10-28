@@ -1,9 +1,9 @@
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
-import 'package:click_and_fish/core/widgets/hyper_link.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/email_confirmation_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/resend_email_link.dart';
 import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -40,10 +40,16 @@ class EmailConfirmationView extends StatelessWidget {
                       copyWith: TextStyle(color: greyTextColor),
                     ),
                     const SizedBox(height: 16.0),
-                    HyperLink(
-                      'email_confirmation.resend'.tr(context),
-                      isBold: true,
+                    ResendEmailLink(hasError: state.hasError, alreadySent: state.alreadySent),
+                    Expanded(child: Container()),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        onPressed: () => BlocProvider.of<EmailConfirmationBloc>(context).add(ButtonPushed()),
+                        child: Text('email_confirmation.cta'.tr(context)),
+                      ),
                     ),
+                    const SizedBox(height: 16.0),
                   ],
                 ),
               ),

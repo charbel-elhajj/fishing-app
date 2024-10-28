@@ -8,3 +8,7 @@ class EmailConfirmationEvent extends Equatable {
 }
 
 class PageLoaded extends EmailConfirmationEvent {}
+
+class ButtonPushed extends EmailConfirmationEvent {}
+
+class ResendEmailPushed extends EmailConfirmationEvent {}
