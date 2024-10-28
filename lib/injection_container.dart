@@ -88,7 +88,13 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => CountrySelectionBloc(detectCountry: GetIt.I(), settingsCubit: GetIt.I()));
   GetIt.I.registerFactory(() => PhoneNumberBloc(checkPhoneExists: GetIt.I(), userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => PhoneConfirmationBloc(sendEamilConfirmation: GetIt.I()));
-  GetIt.I.registerFactory(() => NameInputBloc(userCubit: GetIt.I(), settingsCubit: GetIt.I()));
+  GetIt.I.registerFactory(
+    () => NameInputBloc(
+      userCubit: GetIt.I(),
+      settingsCubit: GetIt.I(),
+      authenticationService: GetIt.I(),
+    ),
+  );
   GetIt.I.registerFactory(() => BirthDateBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => GenderSelectionBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => LevelSelectionBloc(userCubit: GetIt.I()));

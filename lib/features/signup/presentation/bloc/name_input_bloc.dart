@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:click_and_fish/core/cubits/settings_cubit.dart';
-import 'package:click_and_fish/core/entities/user_request.dart';
+import 'package:click_and_fish/core/services/authentication_service.dart';
 import 'package:equatable/equatable.dart';
 import 'package:click_and_fish/core/cubits/user_cubit.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +14,14 @@ class NameInputBloc extends Bloc<NameInputEvent, NameInputState> {
   NameInputBloc({
     required this.userCubit,
     required this.settingsCubit,
+    required this.authenticationService,
   }) : super(NameInputFillingForm()) {
     on<NameInputSubmitted>(_onNameInputSubmitted);
   }
 
   final UserCubit userCubit;
   final SettingsCubit settingsCubit;
+  final AuthenticationService authenticationService;
 
   FutureOr<void> _onNameInputSubmitted(
     NameInputSubmitted event,
@@ -50,8 +52,6 @@ class NameInputBloc extends Bloc<NameInputEvent, NameInputState> {
     }
   }
 
-  UserRequest? get _userRequest => (userCubit.state is UserSigningUp) ? (userCubit.state as UserSigningUp).user : null;
-
-  String get initialFirstName => _userRequest?.firstName ?? '';
-  String get initialLastName => _userRequest?.lastName ?? '';
+  String get initialFirstName => authenticationService.firstName ?? '';
+  String get initialLastName => authenticationService.lastName ?? '';
 }
