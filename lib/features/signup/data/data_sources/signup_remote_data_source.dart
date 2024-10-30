@@ -9,13 +9,15 @@ import 'package:click_and_fish/core/services/http_client_service.dart';
 abstract class SignupRemoteDataSource {
   Future<bool> checkPhoneExitance(String phoneNumber);
 
-  Future<bool> sendPhoneConfirmation(String phone, String code);
+  Future<bool> sendPhoneConfirmation(String dialCode, String phone, String code);
 
   Future<void> requestSignup(UserRequestModel request);
 
   Future<UserModel> retrieveUser();
 
   Future<UserDetailsModel> retrieveUserDetails();
+
+  Future<void> sendConfirmationSms(String dialCode, String phone);
 }
 
 class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
@@ -31,7 +33,7 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
   }
 
   @override
-  Future<bool> sendPhoneConfirmation(String phone, String code) async {
+  Future<bool> sendPhoneConfirmation(String dialCode, String phone, String code) async {
     await Future.delayed(const Duration(seconds: 2));
 
     if (code == '000000') {
@@ -88,5 +90,10 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
       hasVerifiedIdentity: false,
       bankInformation: null,
     );
+  }
+
+  @override
+  Future<void> sendConfirmationSms(String dialCode, String phone) async {
+    await Future.delayed(const Duration(seconds: 1));
   }
 }

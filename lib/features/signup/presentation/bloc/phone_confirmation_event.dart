@@ -21,10 +21,13 @@ class PhoneConfirmationSent extends PhoneConfirmationEvent {
 }
 
 class PageLoaded extends PhoneConfirmationEvent {
+  final String dialCode;
   final String phone;
 
-  const PageLoaded(this.phone);
+  const PageLoaded(this.dialCode, this.phone);
 
   @override
   List<Object> get props => [phone];
 }
+
+class ResendLinkPushed extends PhoneConfirmationEvent {}

@@ -41,7 +41,7 @@ reset_password:
   error: 
     validator: 'Incorrect format'
     server: 'An error has occured'
-    unknown: 'An error has occured'
+    unknown: 'An error has occured while sending the confirmation SMS'
   cta: 'Send'
 
 reset_password_sent:
@@ -117,6 +117,9 @@ phone_confirmation:
   title: 'Enter the code sent to you by sms.'
   code_placeholder: '6 digits code'
   body_text: 'We have sent an sms to the following number: {phone}'
+  already_sent: "An SMS has been sent"
+  sms_error: "A problem occured while sending the SMS"
+  sms_link: "Resend SMS"
   error: 
     validator: 'Enter 6 digits'
     server: 'An error has occured'

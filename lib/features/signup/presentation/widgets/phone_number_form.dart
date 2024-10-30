@@ -12,12 +12,14 @@ class PhoneNumberForm extends StatelessWidget {
     required this.state,
     required this.formKey,
     required this.phoneController,
+    required this.isMandatory,
     super.key,
   });
 
   final GlobalKey<FormState> formKey;
   final TextEditingController phoneController;
   final PhoneNumberState state;
+  final bool isMandatory;
 
   @override
   Widget build(BuildContext context) {
@@ -39,18 +41,19 @@ class PhoneNumberForm extends StatelessWidget {
               CountryCodeChanged(dialCode, countryCode),
             ),
           ),
-          ListTile(
-            contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-            title: CustomText(
-              'phone_number.later'.tr(context),
-              copyWith: TextStyle(color: primaryColor, fontWeight: FontWeight.bold),
+          if (!isMandatory)
+            ListTile(
+              contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+              title: CustomText(
+                'phone_number.later'.tr(context),
+                copyWith: TextStyle(color: primaryColor, fontWeight: FontWeight.bold),
+              ),
+              trailing: Icon(
+                Icons.arrow_forward_ios,
+                color: primaryColor,
+              ),
+              onTap: () => Navigator.of(context).pushNamed(NameInputView.routeName),
             ),
-            trailing: Icon(
-              Icons.arrow_forward_ios,
-              color: primaryColor,
-            ),
-            onTap: () => Navigator.of(context).pushNamed(NameInputView.routeName),
-          ),
         ],
       ),
     );

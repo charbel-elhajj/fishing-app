@@ -19,6 +19,9 @@ class PhoneNumberView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)!.settings.arguments as List?;
+    final mode = args?[0] as String?;
+
     return BlocProvider(
       create: (context) => getIt<PhoneNumberBloc>(),
       child: Scaffold(
@@ -28,7 +31,7 @@ class PhoneNumberView extends StatelessWidget {
             if (state is PhoneNumberSuccess) {
               Navigator.of(context).pushNamed(
                 PhoneConfirmationView.routeName,
-                arguments: ['+${state.dialCode}${_phoneController.text}'],
+                arguments: [state.dialCode, _phoneController.text, mode],
               );
             }
           },
@@ -51,6 +54,7 @@ class PhoneNumberView extends StatelessWidget {
                       state: state,
                       formKey: _formKey,
                       phoneController: _phoneController,
+                      isMandatory: mode == 'mandatory',
                     ),
                     Expanded(child: Container()),
                     Padding(

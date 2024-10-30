@@ -11,6 +11,6 @@ class SendPhoneConfirmation extends UseCase<bool, PhoneConfirmationRequest> {
 
   @override
   Future<Either<Failure, bool>> call(PhoneConfirmationRequest params) {
-    return repository.sendPhoneConfirmation(params.phone, params.code);
+    return repository.sendPhoneConfirmation(params.dialCode, params.phone, params.code);
   }
 }

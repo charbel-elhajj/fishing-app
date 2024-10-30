@@ -41,7 +41,7 @@ reset_password:
   error: 
     validator: "Format erroné"
     server: "Une erreur est survenue"
-    unknown: "Une erreur est survenue"
+    unknown: "Une erreur est survenue lors de l'envoie de SMS"
   cta: "Envoyer"
 
 reset_password_sent:
@@ -117,6 +117,9 @@ phone_confirmation:
   title: "Veuillez saisir le code envoyé par SMS."
   code_placeholder: "Code à 6 chiffres"
   body_text: "Nous avons envoyé un code au numéro: {phone}"
+  already_sent: "Un SMS a été envoyé"
+  sms_error: "Un problème est survenu lors de l'envoie de SMS"
+  sms_link: "Renvoyer le code"
   error: 
     validator: "Saisissez un code à 6 chiffres"
     server: "Une erreur est survenue"

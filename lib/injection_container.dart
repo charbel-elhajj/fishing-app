@@ -39,6 +39,7 @@ import 'package:click_and_fish/features/signup/domain/usecases/check_phone_exist
 import 'package:click_and_fish/features/signup/domain/usecases/request_signup.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user_details.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/send_confirmation_sms.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/send_email_confirmation.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/send_phone_confirmation.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/birth_date_bloc.dart';
@@ -92,8 +93,13 @@ Future<void> init() async {
   // Bloc
   GetIt.I.registerFactory(() => SplashBloc(checkValidToken: GetIt.I()));
   GetIt.I.registerFactory(() => CountrySelectionBloc(detectCountry: GetIt.I(), settingsCubit: GetIt.I()));
-  GetIt.I.registerFactory(() => PhoneNumberBloc(checkPhoneExists: GetIt.I(), userCubit: GetIt.I()));
-  GetIt.I.registerFactory(() => PhoneConfirmationBloc(sendEamilConfirmation: GetIt.I()));
+  GetIt.I.registerFactory(() => PhoneNumberBloc(sendConfirmationSms: GetIt.I(), userCubit: GetIt.I()));
+  GetIt.I.registerFactory(
+    () => PhoneConfirmationBloc(
+      sendPhoneConfirmation: GetIt.I(),
+      sendConfirmationSms: GetIt.I(),
+    ),
+  );
   GetIt.I.registerFactory(
     () => NameInputBloc(
       userCubit: GetIt.I(),
@@ -175,6 +181,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SigninWithFacebook(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => DeleteAccount(authenticationService: GetIt.I(), profileRepository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendEmailConfirmation(authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SendConfirmationSms(repository: GetIt.I()));
 
   // Repositories
   GetIt.I.registerLazySingleton<SignupRepository>(
