@@ -1,4 +1,11 @@
 import 'package:click_and_fish/core/widgets/bottom_navigation_bar_container.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_length_input_view.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_photos_input_view.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_seats_input_view.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_type_selection_view.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_year_input_view.dart';
+import 'package:click_and_fish/features/boats/presentation/views/brand_input_view.dart';
+import 'package:click_and_fish/features/boats/presentation/views/motor_input_view.dart';
 import 'package:click_and_fish/features/chat/presentation/views/chat_main_view.dart';
 import 'package:click_and_fish/features/connection/presentation/views/connection_method_view.dart';
 import 'package:click_and_fish/features/connection/presentation/views/connection_view.dart';
@@ -52,4 +59,11 @@ final routes = {
   PublishMandatoryInformationView.routeName: (context) => PublishMandatoryInformationView(),
   MandatoryInformationIntegrationView.routeName: (context) => MandatoryInformationIntegrationView(),
   EmailConfirmationView.routeName: (context) => EmailConfirmationView(),
+  BoatTypeSelectionView.routeName: (context) => BoatTypeSelectionView(),
+  BrandInputView.routeName: (context) => BrandInputView(),
+  BoatYearInputView.routeName: (context) => BoatYearInputView(),
+  BoatLengthInputView.routeName: (context) => BoatLengthInputView(),
+  MotorInputView.routeName: (context) => MotorInputView(),
+  BoatSeatsInputView.routeName: (context) => BoatSeatsInputView(),
+  BoatPhotosInputView.routeName: (context) => BoatPhotosInputView(),
 };

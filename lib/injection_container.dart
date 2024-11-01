@@ -8,6 +8,16 @@ import 'package:click_and_fish/core/services/coutry_detection_service.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
 import 'package:click_and_fish/core/services/local_storage_service.dart';
 import 'package:click_and_fish/core/services/location_service.dart';
+import 'package:click_and_fish/features/boats/data/data_sources/boats_remote_data_source.dart';
+import 'package:click_and_fish/features/boats/data/repositories/boats_repository_impl.dart';
+import 'package:click_and_fish/features/boats/domain/repositories/boats_repository.dart';
+import 'package:click_and_fish/features/boats/domain/usecases/fetch_boat_types.dart';
+import 'package:click_and_fish/features/boats/presentation/bloc/boat_length_input_bloc.dart';
+import 'package:click_and_fish/features/boats/presentation/bloc/boat_photos_input_bloc.dart';
+import 'package:click_and_fish/features/boats/presentation/bloc/boat_type_selection_bloc.dart';
+import 'package:click_and_fish/features/boats/presentation/bloc/boat_year_input_bloc.dart';
+import 'package:click_and_fish/features/boats/presentation/bloc/brand_input_bloc.dart';
+import 'package:click_and_fish/features/boats/presentation/bloc/motor_input_bloc.dart';
 import 'package:click_and_fish/features/chat/data/data_sources/chat_remote_data_source.dart';
 import 'package:click_and_fish/features/chat/data/repositories/chat_repository_impl.dart';
 import 'package:click_and_fish/features/chat/domain/repositories/chat_repository.dart';
@@ -159,6 +169,16 @@ Future<void> init() async {
       sendEmailConfirmation: GetIt.I(),
     ),
   );
+  GetIt.I.registerFactory(
+    () => BoatTypeSelectionBloc(
+      fetchBoatTypes: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerFactory(BrandInputBloc.new);
+  GetIt.I.registerFactory(BoatYearInputBloc.new);
+  GetIt.I.registerFactory(BoatLengthInputBloc.new);
+  GetIt.I.registerFactory(MotorInputBloc.new);
+  GetIt.I.registerFactory(BoatPhotosInputBloc.new);
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));
@@ -182,6 +202,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => DeleteAccount(authenticationService: GetIt.I(), profileRepository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendEmailConfirmation(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendConfirmationSms(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => FetchBoatTypes(repository: GetIt.I()));
 
   // Repositories
   GetIt.I.registerLazySingleton<SignupRepository>(
@@ -215,6 +236,11 @@ Future<void> init() async {
       remoteDataSource: GetIt.I(),
     ),
   );
+  GetIt.I.registerLazySingleton<BoatsRepository>(
+    () => BoatsRepositoryImpl(
+      remoteDataSource: GetIt.I(),
+    ),
+  );
 
   // Data sources
   GetIt.I.registerLazySingleton<SignupRemoteDataSource>(
@@ -237,6 +263,9 @@ Future<void> init() async {
   );
   GetIt.I.registerLazySingleton<PublishRemoteDataSource>(
     () => PublishRemoteDataSourceImpl(client: GetIt.I()),
+  );
+  GetIt.I.registerLazySingleton<BoatsRemoteDataSource>(
+    () => BoatsRemoteDataSourceImpl(client: GetIt.I()),
   );
 
   //! Core

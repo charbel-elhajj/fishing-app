@@ -75,5 +75,9 @@
 		<string>fbapi</string>
 		<string>fb-messenger-share-api</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Used to upload photos</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Used to upload photos</string>
 </dict>
 </plist>

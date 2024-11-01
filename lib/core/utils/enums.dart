@@ -8,6 +8,8 @@ enum BoatTypes { sailboat, motorboat, yacht }
 
 enum IdProofTypes { passport, idCard, driversLicense }
 
+enum ImageUploadMethod { gallery, camera }
+
 String levelToString(Levels level) => EnumToString.convertToString(level);
 Levels stringToLevel(String str) => EnumToString.fromString(Levels.values, str)!;
 String idProofTypesToString(IdProofTypes proofType) => EnumToString.convertToString(proofType);

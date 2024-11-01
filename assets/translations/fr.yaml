@@ -331,3 +331,62 @@ email_confirmation:
   already_sent: "Un email a été envoyé"
   resend_error: "Une erreur est survenue lors de l'envoie de l'email"
   cta: "Suivant"
+
+boat_type_selection:
+  title: "Type d'embarcation"
+  load_error: "Une erreur est survenue lors du chargement des types d'embarcation. Veuillez réessayer ultérieurement"
+  popup_cta: "Ok"
+
+boat_brand_input:
+  title: "Marque et modèle"
+  label: "Marque et modèle"
+  cta: "Suivant"
+  error: 
+    mandatory: "Ce champ est obligatoire"
+
+boat_year_input:
+  title: "Année de construction"
+  cta: "Suivant"
+  error: 
+    invalid: "Année invalide"
+
+boat_length_input:
+  title: "Longueur du Bateau"
+  label: "Longueur du Bateau (en centimètre)"
+  cta: "Suivant"
+  error: 
+    invalid: "Longueur invalide"
+
+boat_motor_input:
+  title: "Motorisation"
+  label: "Motorisation"
+  cta: "Suivant"
+  error: 
+    mandatory: "Ce champ est obligatoire"
+
+boat_seats_input:
+  title: "Nombre de places maximum"
+  cta: "Suivant"
+
+upload_box:
+  title: "Cliquez pour télécharger"
+  subtitle: "(Taille maximale du fichier : {size} Mo)"
+
+boat_photos_input:
+  title: "Ajouter des Photos"
+  cta: "Soumettre"
+  skip: "Je le ferais plus tard"
+  load_error: "Une erreur c'est produite lors du téléchargement du fichier"
+  popup_cta: "OK"
+
+file_length:
+  B: o
+  KB: Ko
+  MB: Mo
+  GB: Go
+  TB: To
+
+upload_method:
+  camera: "Apareille photo"
+  gallerie: "Galerie"
+  

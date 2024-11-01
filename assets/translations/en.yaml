@@ -331,3 +331,61 @@ email_confirmation:
   already_sent: "An email was sent"
   resend_error: "An error occured while sending the email"
   cta: "Next"
+
+boat_type_selection:
+  title: "Boat type"
+  load_error: "An error occurred while loading the boat types. Please try again later."
+  popup_cta: "Ok"
+
+boat_brand_input:
+  title: "Brand and model"
+  label: "Brand and model"
+  cta: "Next"
+  error:
+    mandatory: "This field is mandatory"
+
+boat_year_input:
+  title: "Construction year"
+  cta: "Next"
+  error: 
+    invalid: "Invalid year"
+
+boat_length_input:
+  title: "The boat's length"
+  label: "The boat's length (en centimeters)"
+  cta: "Next"
+  error: 
+    invalid: "Invalid length"
+
+boat_motor_input:
+  title: "Engine"
+  label: "Engine"
+  cta: "Next"
+  error: 
+    mandatory: "This field is mandatory"
+
+boat_seats_input:
+  title: "Maximum seats number"
+  cta: "Next"
+
+upload_box:
+  title: "Click to upload"
+  subtitle: "(Max file length : {size} MB)"
+
+boat_photos_input:
+  title: "Add Photos"
+  cta: "Submit"
+  skip: "I will do it later"
+  load_error: "An error occured while uploading the file"
+  popup_cta: "OK"
+
+file_length:
+  B: B
+  KB: KB
+  MB: MB
+  GB: GB
+  TB: TB
+
+upload_method:
+  camera: "Camera"
+  gallery: "Gallery"

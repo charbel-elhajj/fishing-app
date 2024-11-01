@@ -1,4 +1,5 @@
 import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_type_selection_view.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/mandatory_information_integration_bloc.dart';
 import 'package:click_and_fish/features/signup/presentation/views/email_confirmation_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/phone_number_view.dart';
@@ -22,6 +23,7 @@ class MandatoryInformationIntegrationView extends StatelessWidget {
           } else if (state is TransitionningToPhone) {
             Navigator.pushReplacementNamed(context, PhoneNumberView.routeName, arguments: ['mandatory']);
           } else if (state is TransitionningToBoat) {
+            Navigator.pushReplacementNamed(context, BoatTypeSelectionView.routeName);
           } else if (state is InfoComplete) {}
         },
         child: Scaffold(
