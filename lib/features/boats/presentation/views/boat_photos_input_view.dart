@@ -7,6 +7,8 @@ import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/core/widgets/upload_box.dart';
 import 'package:click_and_fish/features/boats/domain/entities/boat_form_request.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_photos_input_bloc.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_creation_integration_view.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_photos_preview_view.dart';
 import 'package:click_and_fish/features/boats/presentation/widgets/boat_photos_input_cta.dart';
 import 'package:click_and_fish/features/boats/presentation/widgets/boat_photos_input_list.dart';
 import 'package:click_and_fish/injection_manager.dart';
@@ -35,6 +37,10 @@ class BoatPhotosInputView extends StatelessWidget {
                 _showSelectionModal(context);
               } else if (state is UploadError) {
                 _showUploadErrorDIalog(context);
+              } else if (state is Skipping) {
+                Navigator.of(context).pushNamed(BoatCreationIntegrationView.routeName, arguments: [request]);
+              } else if (state is TransitioningToPreview) {
+                Navigator.of(context).pushReplacementNamed(BoatPhotosPreviewView.routeName, arguments: [state.request]);
               }
             },
             child: BlocBuilder<BoatPhotosInputBloc, BoatPhotosInputState>(
@@ -48,11 +54,13 @@ class BoatPhotosInputView extends StatelessWidget {
                         type: TextType.h1,
                       ),
                       const SizedBox(height: 32.0),
-                      UploadBox(
-                        maxSize: 25,
-                        callback: () => BlocProvider.of<BoatPhotosInputBloc>(context).add(UploadBoxPressed()),
-                      ),
-                      const SizedBox(height: 16.0),
+                      if (!state.hasReachedLimit) ...[
+                        UploadBox(
+                          maxSize: 25,
+                          callback: () => BlocProvider.of<BoatPhotosInputBloc>(context).add(UploadBoxPressed()),
+                        ),
+                        const SizedBox(height: 16.0),
+                      ],
                       Expanded(child: BoatPhotosInputList(photos: state.photos)),
                       const SizedBox(height: 32.0),
                       BoatPhotosInputCta(state: state),

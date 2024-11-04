@@ -389,3 +389,12 @@ file_length:
 upload_method:
   camera: "Camera"
   gallery: "Gallery"
+
+boat_photos_preview:
+  title: "Verify your photos"
+  cta: "Submit"
+  delete:
+    title: "Are you sure you want to delete this image ?"
+    main_cta: "Cancel"
+    secondary_cta: "Confirm"
+  

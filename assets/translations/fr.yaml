@@ -389,4 +389,11 @@ file_length:
 upload_method:
   camera: "Apareille photo"
   gallerie: "Galerie"
-  
+
+boat_photos_preview:
+  title: "Vérifiez les photos"
+  cta: "Soumettre"
+  delete:
+    title: "Êtes-vous sûr de vouloir supprimer cette image ?"
+    main_cta: "je ne veux pas"
+    secondary_cta: "Oui, je suis sûr"

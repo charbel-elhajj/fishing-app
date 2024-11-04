@@ -30,6 +30,7 @@ class AddingPhotos extends BoatPhotosInputState {
   List<Object> get props => [photos, photos.length];
 
   bool get hasPhotos => photos.isNotEmpty;
+  bool get hasReachedLimit => photos.length >= 4;
 }
 
 class SelectingUpladMethod extends AddingPhotos {

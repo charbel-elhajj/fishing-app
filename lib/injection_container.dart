@@ -14,6 +14,7 @@ import 'package:click_and_fish/features/boats/domain/repositories/boats_reposito
 import 'package:click_and_fish/features/boats/domain/usecases/fetch_boat_types.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_length_input_bloc.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_photos_input_bloc.dart';
+import 'package:click_and_fish/features/boats/presentation/bloc/boat_photos_preview_bloc.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_type_selection_bloc.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_year_input_bloc.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/brand_input_bloc.dart';
@@ -179,6 +180,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(BoatLengthInputBloc.new);
   GetIt.I.registerFactory(MotorInputBloc.new);
   GetIt.I.registerFactory(BoatPhotosInputBloc.new);
+  GetIt.I.registerFactory(BoatPhotosPreviewBloc.new);
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));

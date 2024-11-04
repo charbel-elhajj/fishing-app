@@ -1,6 +1,8 @@
 import 'package:click_and_fish/core/widgets/bottom_navigation_bar_container.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_creation_integration_view.dart';
 import 'package:click_and_fish/features/boats/presentation/views/boat_length_input_view.dart';
 import 'package:click_and_fish/features/boats/presentation/views/boat_photos_input_view.dart';
+import 'package:click_and_fish/features/boats/presentation/views/boat_photos_preview_view.dart';
 import 'package:click_and_fish/features/boats/presentation/views/boat_seats_input_view.dart';
 import 'package:click_and_fish/features/boats/presentation/views/boat_type_selection_view.dart';
 import 'package:click_and_fish/features/boats/presentation/views/boat_year_input_view.dart';
@@ -66,4 +68,6 @@ final routes = {
   MotorInputView.routeName: (context) => MotorInputView(),
   BoatSeatsInputView.routeName: (context) => BoatSeatsInputView(),
   BoatPhotosInputView.routeName: (context) => BoatPhotosInputView(),
+  BoatCreationIntegrationView.routeName: (context) => BoatCreationIntegrationView(),
+  BoatPhotosPreviewView.routeName: (context) => BoatPhotosPreviewView(),
 };

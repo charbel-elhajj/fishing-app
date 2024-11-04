@@ -43,8 +43,10 @@ class BoatPhotosInputBloc extends Bloc<BoatPhotosInputEvent, BoatPhotosInputStat
   FutureOr<void> _onUploadBoxPressed(UploadBoxPressed event, Emitter<BoatPhotosInputState> emit) async {
     if (state is AddingPhotos) {
       final currentState = state as AddingPhotos;
-      emit(SelectingUpladMethod(photos: currentState.photos, request: currentState.request));
-      emit(currentState);
+      if (!currentState.hasReachedLimit) {
+        emit(SelectingUpladMethod(photos: currentState.photos, request: currentState.request));
+        emit(currentState);
+      }
     }
   }
 
