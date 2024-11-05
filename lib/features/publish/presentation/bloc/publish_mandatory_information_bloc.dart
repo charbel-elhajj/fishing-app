@@ -22,19 +22,26 @@ class PublishMandatoryInformationBloc extends Bloc<PublishMandatoryInformationEv
   final RedirectionCubit redirectionCubit;
   final AuthenticationService authenticationService;
 
-  FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<PublishMandatoryInformationState> emit) {
+  FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<PublishMandatoryInformationState> emit) async {
+    emit(PublishMandatoryInformationInitial());
     if (userCubit.state is UserLoggedIn) {
-      emit(
-        DisplayingMissingInformation(
-          emailVerified: authenticationService.isEmailVerified,
-          hasPhone: _userDetails.hasPhoneNumber,
-          hasBoat: _userDetails.boats.isNotEmpty,
-        ),
-      );
+      if (_isComplete) {
+        emit(TransitionningToIntegrationView());
+      } else {
+        emit(
+          DisplayingMissingInformation(
+            emailVerified: authenticationService.isEmailVerified,
+            hasPhone: _userDetails.hasPhoneNumber,
+            hasBoat: _userDetails.boats.isNotEmpty,
+          ),
+        );
+      }
     } else {
       redirectionCubit.restartApp();
     }
   }
 
   UserDetails get _userDetails => (userCubit.state as UserLoggedIn).userDetails;
+  bool get _isComplete =>
+      authenticationService.isEmailVerified && _userDetails.hasPhoneNumber && _userDetails.boats.isNotEmpty;
 }

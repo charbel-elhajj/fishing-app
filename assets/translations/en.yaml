@@ -402,3 +402,6 @@ boat_submission:
   error_dialog:
     message: "An error occured while registering the boat. Please try again later."
     ok: "OK"
+  success_dialog:
+    message: "Your boat was sccessfully registered."
+    ok: "OK"

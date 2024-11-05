@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
-// import 'package:click_and_fish/core/entities/boat.dart';
-// import 'package:click_and_fish/core/entities/boat_type.dart';
-// import 'package:click_and_fish/core/entities/measure.dart';
+import 'package:click_and_fish/core/entities/boat.dart';
+import 'package:click_and_fish/core/entities/boat_type.dart';
+import 'package:click_and_fish/core/entities/measure.dart';
 import 'package:click_and_fish/core/entities/user_details.dart';
 import 'package:click_and_fish/core/services/authentication_service.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
@@ -18,22 +18,22 @@ class UserCubit extends Cubit<UserState> {
           firstName: 'firstName',
           lastName: 'lastName',
           birthDate: 972327869000,
-          phone: null,
-          dialCode: null,
+          phone: 'null',
+          dialCode: 'null',
           level: Levels.beginner,
           country: 'FR',
           language: 'fr',
           boats: [
-            // Boat(
-            //   id: 'id',
-            //   boatType: BoatType(id: 'id', displayName: 'displayName'),
-            //   brandAndModel: 'brandAndModel',
-            //   constructionYear: 0,
-            //   length: Measure(value: 1, unit: 'm'),
-            //   motor: 'motor',
-            //   nbSeats: 2,
-            //   photos: [],
-            // ),
+            Boat(
+              id: 'id',
+              boatType: BoatType(id: 'id', displayName: 'displayName'),
+              brandAndModel: 'brandAndModel',
+              constructionYear: 0,
+              length: Measure(value: 1, unit: 'm'),
+              motor: 'motor',
+              nbSeats: 2,
+              photos: [],
+            ),
           ],
           profilePhoto: null,
           hasVerifiedIdentity: false,

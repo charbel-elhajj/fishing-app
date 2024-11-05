@@ -402,3 +402,6 @@ boat_submission:
   error_dialog:
     message: "Une erreur est survenue au cours de l'enregistrement du bateau. Veuillez réessayer utltérieurement."
     ok: "OK"
+  success_dialog:
+    message: "Votre bateau a été enregistré avec succès."
+    ok: "OK"

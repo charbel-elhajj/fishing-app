@@ -20,7 +20,10 @@ class BottomNavigationBarContainer extends StatelessWidget {
     return BlocListener<RedirectionCubit, RedirectionState>(
       listener: (context, state) {
         if (state is NavigatingToView) {
-          Navigator.of(context).pushNamed(state.route, arguments: state.arguments);
+          final navigation = Navigator.of(context).pushNamed(state.route, arguments: state.arguments);
+          if (state.onPop != null) {
+            navigation.then(state.onPop!);
+          }
         }
       },
       child: PersistentTabView(

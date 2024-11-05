@@ -28,8 +28,6 @@ class BoatsRemoteDataSourceImpl implements BoatsRemoteDataSource {
 
   @override
   Future<void> submitBoat(BoatRequestModel request) async {
-    // TODO: implement success
     await Future.delayed(const Duration(seconds: 2));
-    throw Exception();
   }
 }

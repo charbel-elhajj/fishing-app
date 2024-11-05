@@ -24,7 +24,10 @@ class MandatoryInformationIntegrationView extends StatelessWidget {
             Navigator.pushReplacementNamed(context, PhoneNumberView.routeName, arguments: ['mandatory']);
           } else if (state is TransitionningToBoat) {
             Navigator.pushReplacementNamed(context, BoatTypeSelectionView.routeName);
-          } else if (state is InfoComplete) {}
+          } else if (state is InfoComplete) {
+            print('test');
+            Navigator.pop(context);
+          }
         },
         child: Scaffold(
           appBar: AppBar(),

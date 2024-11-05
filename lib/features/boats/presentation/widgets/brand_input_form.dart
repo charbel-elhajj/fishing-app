@@ -24,7 +24,6 @@ class BrandInputForm extends StatelessWidget {
               labelText: 'boat_brand_input.label'.tr(context),
             ),
             controller: controller,
-            keyboardType: TextInputType.name,
             textCapitalization: TextCapitalization.words,
             validator: (value) => mandatoryFieldValidator(value, 'boat_brand_input.error.mandatory'.tr(context)),
             maxLength: 30,
