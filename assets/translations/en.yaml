@@ -397,4 +397,8 @@ boat_photos_preview:
     title: "Are you sure you want to delete this image ?"
     main_cta: "Cancel"
     secondary_cta: "Confirm"
-  
+
+boat_submission:
+  error_dialog:
+    message: "An error occured while registering the boat. Please try again later."
+    ok: "OK"

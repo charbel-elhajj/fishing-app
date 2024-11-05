@@ -27,3 +27,5 @@ class EndSessionFailure extends Failure {}
 class ProfileDeletionFailure extends Failure {}
 
 class SendEmailConfirmationFailure extends Failure {}
+
+class MissingParamsFailure extends Failure {}

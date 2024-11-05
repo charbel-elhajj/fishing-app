@@ -1,13 +1,12 @@
 import 'dart:io';
 
-import 'package:click_and_fish/core/entities/boat_request.dart';
 import 'package:click_and_fish/core/models/measure_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'boat_request_model.g.dart';
 
 @JsonSerializable()
-class BoatRequestModel implements BoatRequest {
+class BoatRequestModel {
   final String typeId;
   final String brandAndModel;
   final int constructionYear;

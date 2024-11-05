@@ -12,6 +12,8 @@ import 'package:click_and_fish/features/boats/data/data_sources/boats_remote_dat
 import 'package:click_and_fish/features/boats/data/repositories/boats_repository_impl.dart';
 import 'package:click_and_fish/features/boats/domain/repositories/boats_repository.dart';
 import 'package:click_and_fish/features/boats/domain/usecases/fetch_boat_types.dart';
+import 'package:click_and_fish/features/boats/domain/usecases/submit_boat.dart';
+import 'package:click_and_fish/features/boats/presentation/bloc/boat_creation_integration_bloc.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_length_input_bloc.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_photos_input_bloc.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_photos_preview_bloc.dart';
@@ -170,17 +172,14 @@ Future<void> init() async {
       sendEmailConfirmation: GetIt.I(),
     ),
   );
-  GetIt.I.registerFactory(
-    () => BoatTypeSelectionBloc(
-      fetchBoatTypes: GetIt.I(),
-    ),
-  );
+  GetIt.I.registerFactory(() => BoatTypeSelectionBloc(fetchBoatTypes: GetIt.I()));
   GetIt.I.registerFactory(BrandInputBloc.new);
   GetIt.I.registerFactory(BoatYearInputBloc.new);
   GetIt.I.registerFactory(BoatLengthInputBloc.new);
   GetIt.I.registerFactory(MotorInputBloc.new);
   GetIt.I.registerFactory(BoatPhotosInputBloc.new);
   GetIt.I.registerFactory(BoatPhotosPreviewBloc.new);
+  GetIt.I.registerFactory(() => BoatCreationIntegrationBloc(submitBoat: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));
@@ -205,6 +204,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SendEmailConfirmation(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendConfirmationSms(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchBoatTypes(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SubmitBoat(repository: GetIt.I()));
 
   // Repositories
   GetIt.I.registerLazySingleton<SignupRepository>(

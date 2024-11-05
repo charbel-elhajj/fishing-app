@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:click_and_fish/core/entities/measure.dart';
+import 'package:click_and_fish/core/entities/measure_request.dart';
 
 class BoatFormRequest {
   final String? typeId;
   final String? brandAndModel;
   final int? constructionYear;
-  final Measure? length;
+  final MeasureRequest? length;
   final String? motor;
   final int? nbSeats;
   final List<File>? photos;
@@ -25,7 +25,7 @@ class BoatFormRequest {
     String? typeId,
     String? brandAndModel,
     int? constructionYear,
-    Measure? length,
+    MeasureRequest? length,
     String? motor,
     int? nbSeats,
     List<File>? photos,
@@ -50,4 +50,13 @@ class BoatFormRequest {
         this.nbSeats,
         this.photos,
       ].toString();
+
+  bool get hasMandatoryParameters => ![
+        this.typeId,
+        this.brandAndModel,
+        this.constructionYear,
+        this.length,
+        this.motor,
+        this.nbSeats,
+      ].contains(null);
 }

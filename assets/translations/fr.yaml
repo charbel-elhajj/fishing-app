@@ -397,3 +397,8 @@ boat_photos_preview:
     title: "Êtes-vous sûr de vouloir supprimer cette image ?"
     main_cta: "je ne veux pas"
     secondary_cta: "Oui, je suis sûr"
+
+boat_submission:
+  error_dialog:
+    message: "Une erreur est survenue au cours de l'enregistrement du bateau. Veuillez réessayer utltérieurement."
+    ok: "OK"

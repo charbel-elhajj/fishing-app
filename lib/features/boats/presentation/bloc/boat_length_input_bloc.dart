@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:click_and_fish/core/entities/measure.dart';
+import 'package:click_and_fish/core/entities/measure_request.dart';
 import 'package:click_and_fish/features/boats/domain/entities/boat_form_request.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +27,7 @@ class BoatLengthInputBloc extends Bloc<BoatLengthInputEvent, BoatLengthInputStat
       if (isValid) {
         final length = double.tryParse(event.length);
         if (length != null) {
-          final measure = Measure(value: length, unit: 'cm');
+          final measure = MeasureRequest(value: length, unit: 'cm');
           final request = currentState.request.copyWith(length: measure);
 
           emit(BoatLengthInputSuccess(request: request));

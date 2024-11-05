@@ -1,8 +1,11 @@
+import 'package:click_and_fish/core/models/boat_request_model.dart';
 import 'package:click_and_fish/core/models/boat_type_model.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
 
 abstract class BoatsRemoteDataSource {
   Future<List<BoatTypeModel>> fetchBoatTypes();
+
+  Future<void> submitBoat(BoatRequestModel request);
 }
 
 class BoatsRemoteDataSourceImpl implements BoatsRemoteDataSource {
@@ -21,5 +24,12 @@ class BoatsRemoteDataSourceImpl implements BoatsRemoteDataSource {
       BoatTypeModel(id: '4', displayName: 'Barque'),
       BoatTypeModel(id: '5', displayName: 'Voilier'),
     ];
+  }
+
+  @override
+  Future<void> submitBoat(BoatRequestModel request) async {
+    // TODO: implement success
+    await Future.delayed(const Duration(seconds: 2));
+    throw Exception();
   }
 }

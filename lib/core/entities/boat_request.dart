@@ -1,12 +1,12 @@
 import 'dart:io';
+import 'package:click_and_fish/core/entities/measure_request.dart';
+import 'package:click_and_fish/core/models/boat_request_model.dart';
 
-import 'package:click_and_fish/core/entities/measure.dart';
-
-class BoatRequest {
+class BoatRequest implements BoatRequestModel {
   final String typeId;
   final String brandAndModel;
   final int constructionYear;
-  final Measure length;
+  final MeasureRequest length;
   final String motor;
   final int nbSeats;
   final List<File>? photos;
@@ -20,4 +20,7 @@ class BoatRequest {
     required this.nbSeats,
     required this.photos,
   });
+
+  @override
+  Map<String, dynamic> toJson() => {};
 }
