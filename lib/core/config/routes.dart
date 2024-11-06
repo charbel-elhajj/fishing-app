@@ -17,6 +17,7 @@ import 'package:click_and_fish/features/profile/presentation/views/profile_menu_
 import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/publish_optional_information_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/birth_date_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/email_confirmation_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/gender_selection_view.dart';
@@ -70,4 +71,5 @@ final routes = {
   BoatPhotosInputView.routeName: (context) => BoatPhotosInputView(),
   BoatCreationIntegrationView.routeName: (context) => BoatCreationIntegrationView(),
   BoatPhotosPreviewView.routeName: (context) => BoatPhotosPreviewView(),
+  PublishOptionalInformationView.routeName: (context) => PublishOptionalInformationView(),
 };

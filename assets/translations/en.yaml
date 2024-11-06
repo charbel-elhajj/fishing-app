@@ -405,3 +405,11 @@ boat_submission:
   success_dialog:
     message: "Your boat was sccessfully registered."
     ok: "OK"
+
+optional_info:
+  title: "Identity"
+  subtitle: "Increase your credibility throough the following steps"
+  profile_picture: "Add a profile picture"
+  profile_verification: "Verify your identity"
+  cta: "Start"
+  skip: "I will do it later"

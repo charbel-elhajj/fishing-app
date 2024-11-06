@@ -39,11 +39,15 @@ import 'package:click_and_fish/features/profile/domain/usecases/delete_account.d
 import 'package:click_and_fish/features/profile/domain/usecases/fetch_profile.dart';
 import 'package:click_and_fish/features/profile/domain/usecases/log_out.dart';
 import 'package:click_and_fish/features/profile/presentation/bloc/profile_menu_bloc.dart';
+import 'package:click_and_fish/features/publish/data/data_sources/publish_local_data_source.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_remote_data_source.dart';
 import 'package:click_and_fish/features/publish/data/repositories/publish_repository_impl.dart';
 import 'package:click_and_fish/features/publish/domain/repositories/publish_repository.dart';
+import 'package:click_and_fish/features/publish/domain/usecases/check_optional_information.dart';
+import 'package:click_and_fish/features/publish/domain/usecases/mark_optional_information.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_integration_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_mandatory_information_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/publish_optional_information_bloc.dart';
 import 'package:click_and_fish/features/signup/data/data_sources/signup_local_data_source.dart';
 import 'package:click_and_fish/features/signup/data/data_sources/signup_remote_data_source.dart';
 import 'package:click_and_fish/features/signup/data/repositories/signup_repository_impl.dart';
@@ -161,6 +165,14 @@ Future<void> init() async {
     ),
   );
   GetIt.I.registerFactory(
+    () => PublishOptionalInformationBloc(
+      userCubit: GetIt.I(),
+      redirectionCubit: GetIt.I(),
+      markOptionalInformation: GetIt.I(),
+      checkOptionalInformation: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerFactory(
     () => MandatoryInformationIntegrationBloc(
       authenticationService: GetIt.I(),
       userCubit: GetIt.I(),
@@ -205,6 +217,8 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SendConfirmationSms(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchBoatTypes(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SubmitBoat(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => MarkOptionalInformation(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => CheckOptionalInformation(repository: GetIt.I()));
 
   // Repositories
   GetIt.I.registerLazySingleton<SignupRepository>(
@@ -236,6 +250,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton<PublishRepository>(
     () => PublishRepositoryImpl(
       remoteDataSource: GetIt.I(),
+      localDataSource: GetIt.I(),
     ),
   );
   GetIt.I.registerLazySingleton<BoatsRepository>(
@@ -265,6 +280,9 @@ Future<void> init() async {
   );
   GetIt.I.registerLazySingleton<PublishRemoteDataSource>(
     () => PublishRemoteDataSourceImpl(client: GetIt.I()),
+  );
+  GetIt.I.registerLazySingleton<PublishLocalDataSource>(
+    () => PublishLocalDataSourceImpl(service: GetIt.I()),
   );
   GetIt.I.registerLazySingleton<BoatsRemoteDataSource>(
     () => BoatsRemoteDataSourceImpl(client: GetIt.I()),
