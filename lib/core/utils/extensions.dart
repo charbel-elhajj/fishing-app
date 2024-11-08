@@ -1,3 +1,5 @@
+import 'package:click_and_fish/core/utils/enums.dart';
+import 'package:enum_to_string/enum_to_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_i18n/flutter_i18n.dart';
 import 'package:intl/intl.dart';
@@ -31,4 +33,10 @@ extension HumanReadable on DateTime {
 
     return formattedDate;
   }
+}
+
+extension IdProofTypeTranslation on IdProofTypes {
+  String get _trKey => EnumToString.convertToString(this);
+  String displayTitle(BuildContext context) => 'id_proof_upload.$_trKey.title'.tr(context);
+  String displaySubtitle(BuildContext context) => 'id_proof_upload.$_trKey.subtitle'.tr(context);
 }

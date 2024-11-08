@@ -38,7 +38,13 @@ import 'package:click_and_fish/features/profile/domain/repositories/profile_repo
 import 'package:click_and_fish/features/profile/domain/usecases/delete_account.dart';
 import 'package:click_and_fish/features/profile/domain/usecases/fetch_profile.dart';
 import 'package:click_and_fish/features/profile/domain/usecases/log_out.dart';
+import 'package:click_and_fish/features/profile/domain/usecases/submit_identity_proof.dart';
+import 'package:click_and_fish/features/profile/domain/usecases/submit_profile_picture.dart';
+import 'package:click_and_fish/features/profile/presentation/bloc/identity_proof_upload_bloc.dart';
+import 'package:click_and_fish/features/profile/presentation/bloc/identity_verification_bloc.dart';
+import 'package:click_and_fish/features/profile/presentation/bloc/optional_information_integration_bloc.dart';
 import 'package:click_and_fish/features/profile/presentation/bloc/profile_menu_bloc.dart';
+import 'package:click_and_fish/features/profile/presentation/bloc/profile_picture_input_bloc.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_local_data_source.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_remote_data_source.dart';
 import 'package:click_and_fish/features/publish/data/repositories/publish_repository_impl.dart';
@@ -192,6 +198,14 @@ Future<void> init() async {
   GetIt.I.registerFactory(BoatPhotosInputBloc.new);
   GetIt.I.registerFactory(BoatPhotosPreviewBloc.new);
   GetIt.I.registerFactory(() => BoatCreationIntegrationBloc(submitBoat: GetIt.I()));
+  GetIt.I.registerFactory(
+    () => OptionalInformationIntegrationBloc(
+      userCubit: GetIt.I(),
+    ),
+  );
+  GetIt.I.registerFactory(() => ProfilePictureInputBloc(submitProfilePicture: GetIt.I()));
+  GetIt.I.registerFactory(() => IdentityVerificationBloc(userCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => IdentityProofUploadBloc(submitIdentityProof: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));
@@ -219,6 +233,8 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SubmitBoat(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => MarkOptionalInformation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => CheckOptionalInformation(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SubmitProfilePicture(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SubmitIdentityProof(repository: GetIt.I()));
 
   // Repositories
   GetIt.I.registerLazySingleton<SignupRepository>(

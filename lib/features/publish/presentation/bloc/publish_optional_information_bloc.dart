@@ -29,6 +29,7 @@ class PublishOptionalInformationBloc extends Bloc<PublishOptionalInformationEven
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<PublishOptionalInformationState> emit) {
     emit(PublishOptionalInformationInitial());
     // TODO: add checking and marking flag mechanism
+    // await markOptionalInformation(NoParams());
     if (userCubit.state is UserLoggedIn) {
       if (_isComplete) {
         emit(TransitionningToIntegrationView());

@@ -413,3 +413,47 @@ optional_info:
   profile_verification: "Verify your identity"
   cta: "Start"
   skip: "I will do it later"
+
+profile_picture_input:
+  cta: 'Add a picture'
+  hint: "Look staight ahead."
+  change_cta: "Change the picture"
+  continue: "Continue"
+  error_dialog: 
+    message: "An error occured while uploading your profile picture."
+    cta: "OK"
+  submit: 
+    error_dialog: 
+      message: "An error occured while uploading your profile picture."
+      cta: "OK"
+    success_dialog: 
+      message: "Your profile picture was updated successfully"
+      cta: "OK"
+
+id_verification_name:
+  title: "First provide us the exact name that appears on your document."
+  first_name_placeholder: 'First name'
+  last_name_placeholder: 'Last name'
+  error: 
+    mandatory: 'This field is mandatory'
+    unknown: 'An error has occured'
+  cta: 'Next'
+
+id_proof_upload:
+  title: "Which document would you like to provide?"
+  passport:
+    title: "Passeport"
+    subtitle: "Page with photo"
+  idCard:
+    title: "Id Card"
+    subtitle: "Only for EU citizens"
+  driversLicense:
+    title: "Driving license"
+    subtitle: "Both sides"
+  submit: 
+    error_dialog: 
+      message: "An error occured while uploading your document."
+      cta: "OK"
+    success_dialog: 
+      message: "Your document was sent successfully."
+      cta: "OK"

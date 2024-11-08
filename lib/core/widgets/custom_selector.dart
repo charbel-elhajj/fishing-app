@@ -7,11 +7,13 @@ class CustomSelector<T> extends StatelessWidget {
     required this.onSelection,
     required this.display,
     required this.items,
+    this.subtitleDisplay,
     super.key,
   });
 
   final void Function(T value) onSelection;
   final String Function(T value) display;
+  final String Function(T value)? subtitleDisplay;
   final List<T> items;
 
   @override
@@ -28,6 +30,7 @@ class CustomSelector<T> extends StatelessWidget {
   Widget? _buildItems(BuildContext context, int index) {
     final item = items[index];
     final displayText = display(item);
+    final subtitleText = subtitleDisplay?.call(item);
 
     return ListTile(
       title: CustomText(
@@ -35,6 +38,7 @@ class CustomSelector<T> extends StatelessWidget {
         type: TextType.h4,
         copyWith: TextStyle(color: primaryColor, fontWeight: FontWeight.bold),
       ),
+      subtitle: subtitleText != null ? CustomText(subtitleText) : null,
       trailing: Icon(
         Icons.keyboard_arrow_right,
         color: primaryColor,

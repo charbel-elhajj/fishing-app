@@ -25,7 +25,6 @@ class MandatoryInformationIntegrationView extends StatelessWidget {
           } else if (state is TransitionningToBoat) {
             Navigator.pushReplacementNamed(context, BoatTypeSelectionView.routeName);
           } else if (state is InfoComplete) {
-            print('test');
             Navigator.pop(context);
           }
         },

@@ -413,3 +413,47 @@ optional_info:
   profile_verification: "Vérifiez votre identié"
   cta: "Commencer"
   skip: "Je le ferais plus tard"
+
+profile_picture_input:
+  cta: "Ajouter une photo"
+  hint: "Regardez bien devant vous."
+  change_cta: "Changer la photo"
+  continue: "Continuer"
+  error_dialog: 
+    message: "Une erreur s'est produite lors de l'ajout de la photo de profile."
+    cta: "OK"
+  submit: 
+    error_dialog: 
+      message: "Une erreur s'est produite lors du téléchargement de votre photo de profile."
+      cta: "OK"
+    success_dialog: 
+      message: "Votre photo de profile a été mise à jour avec succès."
+      cta: "OK"
+
+id_verification_name:
+  title: "Dites nous d'abord votre nom tels qu'il apparaît exactement sur votre document."
+  first_name_placeholder: "Prénom"
+  last_name_placeholder: "Nom"
+  error: 
+    mandatory: "Ce champ est obligatoire"
+    unknown: "Une erreur est survenue"
+  cta: "Suivant"
+
+id_proof_upload:
+  title: "Quel document souhaitez vous télécharger ?"
+  passport:
+    title: "Passeport"
+    subtitle: "Page avec photo"
+  idCard:
+    title: "Carte d'identité"
+    subtitle: "Uniquement les cartes d'identité de l'UE"
+  driversLicense:
+    title: "Permis de conduire"
+    subtitle: "Recto et verso"
+  submit: 
+    error_dialog: 
+      message: "Une erreur s'est produite lors du téléchargement de votre document."
+      cta: "OK"
+    success_dialog: 
+      message: "Votre document a été envoyé avec succès."
+      cta: "OK"

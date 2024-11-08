@@ -1,9 +1,12 @@
+import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/information_list_tile.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
+import 'package:click_and_fish/features/profile/presentation/views/optional_information_integration_view.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_optional_information_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,14 +44,14 @@ class PublishOptionalInformationView extends StatelessWidget {
                         const SizedBox(height: 32.0),
                         if (!state.hasPhoto) ...[
                           InformationListTile(
-                            icon: Icon(Icons.mark_email_unread_outlined, color: primaryColor, size: 32),
+                            icon: Icon(Icons.account_circle_outlined, color: primaryColor, size: 32),
                             text: 'optional_info.profile_picture'.tr(context),
                           ),
                           const SizedBox(height: 32.0),
                         ],
                         if (!state.isVerified) ...[
                           InformationListTile(
-                            icon: Icon(Icons.sms, color: primaryColor, size: 32),
+                            icon: Icon(Icons.badge, color: primaryColor, size: 32),
                             text: 'optional_info.profile_verification'.tr(context),
                           ),
                           const SizedBox(height: 32.0),
@@ -57,11 +60,10 @@ class PublishOptionalInformationView extends StatelessWidget {
                         SizedBox(
                           width: double.infinity,
                           child: OutlinedButton(
-                            // onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(
-                            //   OptionalInformationIntegrationView.routeName,
-                            //   onPop: (_) => BlocProvider.of<PublishOptionalInformationBloc>(context).add(PageLoaded()),
-                            // ),
-                            onPressed: () {},
+                            onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(
+                              OptionalInformationIntegrationView.routeName,
+                              onPop: (_) => BlocProvider.of<PublishOptionalInformationBloc>(context).add(PageLoaded()),
+                            ),
                             child: Text('optional_info.cta'.tr(context)),
                           ),
                         ),
@@ -69,11 +71,7 @@ class PublishOptionalInformationView extends StatelessWidget {
                         SizedBox(
                           width: double.infinity,
                           child: TextButton(
-                            // onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(
-                            //   OptionalInformationIntegrationView.routeName,
-                            //   onPop: (_) => BlocProvider.of<PublishOptionalInformationBloc>(context).add(PageLoaded()),
-                            // ),
-                            onPressed: () {},
+                            onPressed: () => Navigator.pushReplacementNamed(context, PublishIntegrationView.routeName),
                             child: Text('optional_info.skip'.tr(context)),
                           ),
                         ),

@@ -1,8 +1,8 @@
 import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/show_selection_modal.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/generic_error_dialog.dart';
-import 'package:click_and_fish/core/widgets/image_upload_method_selector.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/core/widgets/upload_box.dart';
 import 'package:click_and_fish/features/boats/domain/entities/boat_form_request.dart';
@@ -90,22 +90,10 @@ class BoatPhotosInputView extends StatelessWidget {
   }
 
   void _showSelectionModal(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (_) => ImageUploadMethodSelector(
-        cameraCallback: () {
-          BlocProvider.of<BoatPhotosInputBloc>(context).add(UploadMethodSelected(ImageUploadMethod.camera));
-          Navigator.of(context).pop();
-        },
-        galleryCallback: () {
-          BlocProvider.of<BoatPhotosInputBloc>(context).add(UploadMethodSelected(ImageUploadMethod.gallery));
-          Navigator.of(context).pop();
-        },
-      ),
+    showSelectionModal(
+      context,
+      () => BlocProvider.of<BoatPhotosInputBloc>(context).add(UploadMethodSelected(ImageUploadMethod.camera)),
+      () => BlocProvider.of<BoatPhotosInputBloc>(context).add(UploadMethodSelected(ImageUploadMethod.gallery)),
     );
   }
 }

@@ -12,8 +12,12 @@ import 'package:click_and_fish/features/chat/presentation/views/chat_main_view.d
 import 'package:click_and_fish/features/connection/presentation/views/connection_method_view.dart';
 import 'package:click_and_fish/features/connection/presentation/views/connection_view.dart';
 import 'package:click_and_fish/features/country_selection/presentation/views/country_selection_view.dart';
+import 'package:click_and_fish/features/profile/presentation/views/identity_proof_upload_view.dart';
+import 'package:click_and_fish/features/profile/presentation/views/identity_verification_view.dart';
+import 'package:click_and_fish/features/profile/presentation/views/optional_information_integration_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_details_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_menu_view.dart';
+import 'package:click_and_fish/features/profile/presentation/views/profile_picture_input_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
@@ -72,4 +76,8 @@ final routes = {
   BoatCreationIntegrationView.routeName: (context) => BoatCreationIntegrationView(),
   BoatPhotosPreviewView.routeName: (context) => BoatPhotosPreviewView(),
   PublishOptionalInformationView.routeName: (context) => PublishOptionalInformationView(),
+  OptionalInformationIntegrationView.routeName: (context) => OptionalInformationIntegrationView(),
+  ProfilePictureInputView.routeName: (context) => ProfilePictureInputView(),
+  IdentityVerificationView.routeName: (context) => IdentityVerificationView(),
+  IdentityProofUploadView.routeName: (context) => IdentityProofUploadView(),
 };
