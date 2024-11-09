@@ -1,4 +1,5 @@
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
@@ -24,7 +25,7 @@ class PhoneConfirmationView extends StatelessWidget {
     final args = ModalRoute.of(context)!.settings.arguments as List;
     final dialCode = args[0] as String;
     final phone = args[1] as String;
-    final mode = args[2] as String?;
+    final source = args[2] as PhoneNumberInputSource;
 
     return BlocProvider(
       create: (context) => getIt<PhoneConfirmationBloc>()..add(PageLoaded(dialCode, phone)),
@@ -33,11 +34,15 @@ class PhoneConfirmationView extends StatelessWidget {
         body: BlocListener<PhoneConfirmationBloc, PhoneConfirmationState>(
           listener: (context, state) {
             if (state is PhoneConfirmationSuccess) {
-              if (mode == 'mandatory') {
-                Navigator.of(context).pop();
-                Navigator.of(context).pushReplacementNamed(MandatoryInformationIntegrationView.routeName);
-              } else {
-                Navigator.of(context).pushNamed(NameInputView.routeName);
+              switch (source) {
+                case PhoneNumberInputSource.mandatoryInfo:
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pushReplacementNamed(MandatoryInformationIntegrationView.routeName);
+                case PhoneNumberInputSource.profile:
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pop();
+                case PhoneNumberInputSource.signup:
+                  Navigator.of(context).pushNamed(NameInputView.routeName);
               }
             }
           },

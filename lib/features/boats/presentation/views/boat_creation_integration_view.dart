@@ -1,4 +1,5 @@
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/generic_error_dialog.dart';
 import 'package:click_and_fish/core/widgets/generic_success_dialog.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
@@ -19,13 +20,14 @@ class BoatCreationIntegrationView extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
     final request = args?[0] as BoatFormRequest;
+    final source = args?[1] as BoatCreationSource;
 
     return BlocProvider(
       create: (context) => getIt<BoatCreationIntegrationBloc>()..add(PageLoaded(request)),
       child: BlocListener<BoatCreationIntegrationBloc, BoatCreationIntegrationState>(
         listener: (context, state) {
           if (state is Succeeded) {
-            _showSuccessDialog(context);
+            _showSuccessDialog(context, source);
           } else if (state is ShowingError) {
             _showErrorDialog(context);
           }
@@ -54,7 +56,7 @@ class BoatCreationIntegrationView extends StatelessWidget {
     );
   }
 
-  void _showSuccessDialog(BuildContext context) {
+  void _showSuccessDialog(BuildContext context, BoatCreationSource source) {
     showDialog(
       context: context,
       builder: (_) => GenericSuccessDialog(
@@ -62,7 +64,12 @@ class BoatCreationIntegrationView extends StatelessWidget {
         ctaText: 'boat_submission.success_dialog.ok'.tr(context),
         dismissCallback: () {
           Navigator.of(context).popUntil(ModalRoute.withName(BoatTypeSelectionView.routeName));
-          Navigator.of(context).pushReplacementNamed(MandatoryInformationIntegrationView.routeName);
+          switch (source) {
+            case BoatCreationSource.mandatoryInfo:
+              Navigator.of(context).pushReplacementNamed(MandatoryInformationIntegrationView.routeName);
+            case BoatCreationSource.profile:
+              Navigator.of(context).pop();
+          }
         },
       ),
       barrierDismissible: false,

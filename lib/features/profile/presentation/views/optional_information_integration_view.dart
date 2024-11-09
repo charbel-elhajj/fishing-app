@@ -1,3 +1,4 @@
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/profile/presentation/bloc/optional_information_integration_bloc.dart';
 import 'package:click_and_fish/features/profile/presentation/views/identity_verification_view.dart';
@@ -18,9 +19,15 @@ class OptionalInformationIntegrationView extends StatelessWidget {
       child: BlocListener<OptionalInformationIntegrationBloc, OptionalInformationIntegrationState>(
         listener: (context, state) {
           if (state is TransitionningToProfilePicture) {
-            Navigator.of(context).pushReplacementNamed(ProfilePictureInputView.routeName);
+            Navigator.of(context).pushReplacementNamed(
+              ProfilePictureInputView.routeName,
+              arguments: [ProfilePictureUpdateSource.optionInfo],
+            );
           } else if (state is TransitionningToIdVerification) {
-            Navigator.of(context).pushReplacementNamed(IdentityVerificationView.routeName);
+            Navigator.of(context).pushReplacementNamed(
+              IdentityVerificationView.routeName,
+              arguments: [IdentityProofSubmissionProofSource.optionInfo],
+            );
           } else if (state is InfoComplete) {
             Navigator.pop(context);
           }

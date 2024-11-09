@@ -21,6 +21,7 @@ class BoatPhotosPreviewView extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
     final request = args?[0] as BoatFormRequest;
+    final source = args?[1];
 
     return Scaffold(
       appBar: AppBar(),
@@ -31,7 +32,7 @@ class BoatPhotosPreviewView extends StatelessWidget {
             if (state is DisplayingDeleteDialog) {
               _showDeletionDialog(context);
             } else if (state is DisplayingImages && state.images.isEmpty) {
-              Navigator.of(context).popAndPushNamed(BoatPhotosInputView.routeName, arguments: [state.request]);
+              Navigator.of(context).popAndPushNamed(BoatPhotosInputView.routeName, arguments: [state.request, source]);
             }
           },
           child: BlocBuilder<BoatPhotosPreviewBloc, BoatPhotosPreviewState>(
@@ -61,7 +62,7 @@ class BoatPhotosPreviewView extends StatelessWidget {
                           onPressed: () {
                             Navigator.of(context).pushNamed(
                               BoatCreationIntegrationView.routeName,
-                              arguments: [state.request],
+                              arguments: [state.request, source],
                             );
                           },
                           child: Text('boat_photos_preview.cta'.tr(context)),

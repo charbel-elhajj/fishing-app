@@ -1,5 +1,6 @@
 import 'package:click_and_fish/core/entities/boat_type.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/generic_error_dialog.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
@@ -17,6 +18,9 @@ class BoatTypeSelectionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)!.settings.arguments as List?;
+    final source = args?[0] as BoatCreationSource? ?? BoatCreationSource.profile;
+
     return BlocProvider(
       create: (context) => getIt<BoatTypeSelectionBloc>()..add(PageLoaded()),
       child: Scaffold(
@@ -24,7 +28,7 @@ class BoatTypeSelectionView extends StatelessWidget {
         body: BlocListener<BoatTypeSelectionBloc, BoatTypeSelectionState>(
           listener: (context, state) {
             if (state is BoatTypeSelectionSuccess) {
-              Navigator.of(context).pushNamed(BrandInputView.routeName, arguments: [state.request]);
+              Navigator.of(context).pushNamed(BrandInputView.routeName, arguments: [state.request, source]);
             }
             if (state is BoatTypeLoadError) {
               showDialog(

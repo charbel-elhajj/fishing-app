@@ -1,4 +1,5 @@
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_number_bloc.dart';
@@ -20,7 +21,7 @@ class PhoneNumberView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
-    final mode = args?[0] as String?;
+    final source = args?[0] as PhoneNumberInputSource? ?? PhoneNumberInputSource.signup;
 
     return BlocProvider(
       create: (context) => getIt<PhoneNumberBloc>(),
@@ -31,7 +32,7 @@ class PhoneNumberView extends StatelessWidget {
             if (state is PhoneNumberSuccess) {
               Navigator.of(context).pushNamed(
                 PhoneConfirmationView.routeName,
-                arguments: [state.dialCode, _phoneController.text, mode],
+                arguments: [state.dialCode, _phoneController.text, source],
               );
             }
           },
@@ -54,7 +55,7 @@ class PhoneNumberView extends StatelessWidget {
                       state: state,
                       formKey: _formKey,
                       phoneController: _phoneController,
-                      isMandatory: mode == 'mandatory',
+                      isMandatory: source != PhoneNumberInputSource.signup,
                     ),
                     Expanded(child: Container()),
                     Padding(

@@ -1,5 +1,6 @@
 import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/utils/show_selection_modal.dart';
 import 'package:click_and_fish/core/widgets/generic_error_dialog.dart';
 import 'package:click_and_fish/core/widgets/generic_success_dialog.dart';
@@ -17,6 +18,8 @@ class ProfilePictureInputView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)!.settings.arguments as List?;
+    final source = args?[0] as ProfilePictureUpdateSource? ?? ProfilePictureUpdateSource.profile;
     final size = MediaQuery.of(context).size;
 
     return BlocProvider(
@@ -28,7 +31,7 @@ class ProfilePictureInputView extends StatelessWidget {
           } else if (state is SubmitError) {
             _showSubmitErrorDialog(context);
           } else if (state is SubmitSuccess) {
-            _showSuccessDialog(context);
+            _showSuccessDialog(context, source);
           }
         },
         child: BlocBuilder<ProfilePictureInputBloc, ProfilePictureInputState>(
@@ -129,7 +132,7 @@ class ProfilePictureInputView extends StatelessWidget {
     );
   }
 
-  void _showSuccessDialog(BuildContext context) {
+  void _showSuccessDialog(BuildContext context, ProfilePictureUpdateSource source) {
     showDialog(
       barrierDismissible: false,
       context: context,
@@ -138,7 +141,12 @@ class ProfilePictureInputView extends StatelessWidget {
         ctaText: 'profile_picture_input.submit.success_dialog.cta'.tr(context),
         dismissCallback: () {
           Navigator.pop(context);
-          Navigator.of(context).pushReplacementNamed(OptionalInformationIntegrationView.routeName);
+          switch (source) {
+            case ProfilePictureUpdateSource.optionInfo:
+              Navigator.of(context).pushReplacementNamed(OptionalInformationIntegrationView.routeName);
+            case ProfilePictureUpdateSource.profile:
+              Navigator.pop(context);
+          }
         },
       ),
     );

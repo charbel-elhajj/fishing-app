@@ -1,3 +1,4 @@
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/boats/presentation/views/boat_type_selection_view.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/mandatory_information_integration_bloc.dart';
@@ -19,11 +20,23 @@ class MandatoryInformationIntegrationView extends StatelessWidget {
       child: BlocListener<MandatoryInformationIntegrationBloc, MandatoryInformationIntegrationState>(
         listener: (context, state) {
           if (state is TransitionningToEmail) {
-            Navigator.pushReplacementNamed(context, EmailConfirmationView.routeName);
+            Navigator.pushReplacementNamed(
+              context,
+              EmailConfirmationView.routeName,
+              arguments: [EmailConfirmationSource.mandatoryInfo],
+            );
           } else if (state is TransitionningToPhone) {
-            Navigator.pushReplacementNamed(context, PhoneNumberView.routeName, arguments: ['mandatory']);
+            Navigator.pushReplacementNamed(
+              context,
+              PhoneNumberView.routeName,
+              arguments: [PhoneNumberInputSource.mandatoryInfo],
+            );
           } else if (state is TransitionningToBoat) {
-            Navigator.pushReplacementNamed(context, BoatTypeSelectionView.routeName);
+            Navigator.pushReplacementNamed(
+              context,
+              BoatTypeSelectionView.routeName,
+              arguments: [BoatCreationSource.mandatoryInfo],
+            );
           } else if (state is InfoComplete) {
             Navigator.pop(context);
           }

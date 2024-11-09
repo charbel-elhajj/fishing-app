@@ -1,5 +1,6 @@
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
+// import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/email_confirmation_bloc.dart';
@@ -15,6 +16,9 @@ class EmailConfirmationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // final args = ModalRoute.of(context)!.settings.arguments as List?;
+    // final source = args?[0] as EmailConfirmationSource? ?? EmailConfirmationSource.profile;
+
     return BlocProvider(
       create: (context) => getIt<EmailConfirmationBloc>()..add(PageLoaded()),
       child: BlocBuilder<EmailConfirmationBloc, EmailConfirmationState>(

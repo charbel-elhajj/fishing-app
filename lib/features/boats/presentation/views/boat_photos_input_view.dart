@@ -24,6 +24,7 @@ class BoatPhotosInputView extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
     final request = args?[0] as BoatFormRequest;
+    final source = args?[1];
 
     return Scaffold(
       appBar: AppBar(),
@@ -38,9 +39,12 @@ class BoatPhotosInputView extends StatelessWidget {
               } else if (state is UploadError) {
                 _showUploadErrorDIalog(context);
               } else if (state is Skipping) {
-                Navigator.of(context).pushNamed(BoatCreationIntegrationView.routeName, arguments: [request]);
+                Navigator.of(context).pushNamed(BoatCreationIntegrationView.routeName, arguments: [request, source]);
               } else if (state is TransitioningToPreview) {
-                Navigator.of(context).pushReplacementNamed(BoatPhotosPreviewView.routeName, arguments: [state.request]);
+                Navigator.of(context).pushReplacementNamed(
+                  BoatPhotosPreviewView.routeName,
+                  arguments: [state.request, source],
+                );
               }
             },
             child: BlocBuilder<BoatPhotosInputBloc, BoatPhotosInputState>(

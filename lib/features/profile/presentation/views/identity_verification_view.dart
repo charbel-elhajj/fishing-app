@@ -1,4 +1,5 @@
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/features/profile/presentation/bloc/identity_verification_bloc.dart';
 import 'package:click_and_fish/features/profile/presentation/views/identity_proof_upload_view.dart';
@@ -19,6 +20,9 @@ class IdentityVerificationView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)!.settings.arguments as List?;
+    final source = args?[0] as IdentityProofSubmissionProofSource? ?? IdentityProofSubmissionProofSource.profile;
+
     return BlocProvider(
       create: (context) => getIt<IdentityVerificationBloc>(),
       child: Builder(builder: (context) {
@@ -30,7 +34,7 @@ class IdentityVerificationView extends StatelessWidget {
           body: BlocListener<IdentityVerificationBloc, IdentityVerificationState>(
             listener: (context, state) {
               if (state is SubmittingForm) {
-                Navigator.of(context).pushNamed(IdentityProofUploadView.routeName, arguments: [state.fullName]);
+                Navigator.of(context).pushNamed(IdentityProofUploadView.routeName, arguments: [state.fullName, source]);
               }
             },
             child: BlocBuilder<IdentityVerificationBloc, IdentityVerificationState>(

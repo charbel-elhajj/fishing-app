@@ -1,11 +1,13 @@
 import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/custom_selector.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/generic_error_dialog.dart';
 import 'package:click_and_fish/core/widgets/generic_success_dialog.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/profile/presentation/bloc/identity_proof_upload_bloc.dart';
+import 'package:click_and_fish/features/profile/presentation/views/identity_verification_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/optional_information_integration_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +22,7 @@ class IdentityProofUploadView extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
     final fullName = args?[0] as String;
+    final source = args?[1] as IdentityProofSubmissionProofSource;
 
     return BlocProvider(
       create: (context) => getIt<IdentityProofUploadBloc>()..add(PageLoaded(fullName)),
@@ -30,7 +33,7 @@ class IdentityProofUploadView extends StatelessWidget {
             if (state is SubmitError) {
               _showSubmitErrorDialog(context);
             } else if (state is SubmitSuccess) {
-              _showSuccessDialog(context);
+              _showSuccessDialog(context, source);
             }
           },
           child: BlocBuilder<IdentityProofUploadBloc, IdentityProofUploadState>(
@@ -82,7 +85,7 @@ class IdentityProofUploadView extends StatelessWidget {
     );
   }
 
-  void _showSuccessDialog(BuildContext context) {
+  void _showSuccessDialog(BuildContext context, IdentityProofSubmissionProofSource source) {
     showDialog(
       barrierDismissible: false,
       context: context,
@@ -90,8 +93,13 @@ class IdentityProofUploadView extends StatelessWidget {
         bodyText: 'id_proof_upload.submit.success_dialog.message'.tr(context),
         ctaText: 'id_proof_upload.submit.success_dialog.cta'.tr(context),
         dismissCallback: () {
-          Navigator.pop(context);
-          Navigator.of(context).pushReplacementNamed(OptionalInformationIntegrationView.routeName);
+          Navigator.of(context).popUntil(ModalRoute.withName(IdentityVerificationView.routeName));
+          switch (source) {
+            case IdentityProofSubmissionProofSource.optionInfo:
+              Navigator.of(context).pushReplacementNamed(OptionalInformationIntegrationView.routeName);
+            case IdentityProofSubmissionProofSource.profile:
+              Navigator.pop(context);
+          }
         },
       ),
     );

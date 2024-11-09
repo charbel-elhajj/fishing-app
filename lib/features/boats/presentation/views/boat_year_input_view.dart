@@ -22,6 +22,7 @@ class BoatYearInputView extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
     final request = args?[0] as BoatFormRequest;
+    final source = args?[1];
 
     return Scaffold(
       appBar: AppBar(),
@@ -30,7 +31,7 @@ class BoatYearInputView extends StatelessWidget {
         child: BlocListener<BoatYearInputBloc, BoatYearInputState>(
           listener: (context, state) {
             if (state is BoatYearInputSuccess) {
-              Navigator.pushNamed(context, BoatLengthInputView.routeName, arguments: [state.request]);
+              Navigator.pushNamed(context, BoatLengthInputView.routeName, arguments: [state.request, source]);
             }
           },
           child: BlocBuilder<BoatYearInputBloc, BoatYearInputState>(

@@ -13,13 +13,14 @@ class BoatSeatsInputView extends StatelessWidget {
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
     final request = args?[0] as BoatFormRequest;
+    final source = args?[1];
 
     return Scaffold(
       appBar: AppBar(),
       body: NumberSelector(
         callback: (value) {
           final updatedRequest = request.copyWith(nbSeats: value);
-          Navigator.of(context).pushNamed(BoatPhotosInputView.routeName, arguments: [updatedRequest]);
+          Navigator.of(context).pushNamed(BoatPhotosInputView.routeName, arguments: [updatedRequest, source]);
         },
         title: 'boat_seats_input.title'.tr(context),
         ctaText: 'boat_seats_input.cta'.tr(context),
