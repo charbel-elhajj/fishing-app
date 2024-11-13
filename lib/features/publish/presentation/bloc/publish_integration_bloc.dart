@@ -30,7 +30,9 @@ class PublishIntegrationBloc extends Bloc<PublishIntegrationEvent, PublishIntegr
           if (_hasBankInformation) {
             emit(TransitionningToPublishInformation());
           } else {
-            emit(TransitionningToBankInformationForm());
+            // TODO: replace by actual redirection
+            emit(TransitionningToPublishInformation());
+            // emit(TransitionningToBankInformationForm());
           }
         } else {
           emit(TransitionningToOptionalInformationForm());

@@ -54,7 +54,7 @@ class AccountMenu extends StatelessWidget {
         ),
         MenuListTile(
           callback: () {},
-          text: 'profile.account.licences'.tr(context),
+          text: 'profile.account.licenses'.tr(context),
         ),
         MenuListTile(
           callback: () {},

@@ -3,6 +3,7 @@ import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/cubits/settings_cubit.dart';
 import 'package:click_and_fish/core/cubits/user_cubit.dart';
 import 'package:click_and_fish/core/interceptors/http_interceptor.dart';
+import 'package:click_and_fish/core/services/address_search_service.dart';
 import 'package:click_and_fish/core/services/authentication_service.dart';
 import 'package:click_and_fish/core/services/coutry_detection_service.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
@@ -50,10 +51,18 @@ import 'package:click_and_fish/features/publish/data/data_sources/publish_remote
 import 'package:click_and_fish/features/publish/data/repositories/publish_repository_impl.dart';
 import 'package:click_and_fish/features/publish/domain/repositories/publish_repository.dart';
 import 'package:click_and_fish/features/publish/domain/usecases/check_optional_information.dart';
+import 'package:click_and_fish/features/publish/domain/usecases/fetch_fishing_types.dart';
 import 'package:click_and_fish/features/publish/domain/usecases/mark_optional_information.dart';
+import 'package:click_and_fish/features/publish/domain/usecases/search_address.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/boat_selection_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/fishing_type_selection_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_integration_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_mandatory_information_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_optional_information_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/trip_address_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/trip_end_time_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/trip_level_selection_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/trip_start_time_bloc.dart';
 import 'package:click_and_fish/features/signup/data/data_sources/signup_local_data_source.dart';
 import 'package:click_and_fish/features/signup/data/data_sources/signup_remote_data_source.dart';
 import 'package:click_and_fish/features/signup/data/repositories/signup_repository_impl.dart';
@@ -206,6 +215,12 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => ProfilePictureInputBloc(submitProfilePicture: GetIt.I()));
   GetIt.I.registerFactory(() => IdentityVerificationBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => IdentityProofUploadBloc(submitIdentityProof: GetIt.I()));
+  GetIt.I.registerFactory(() => BoatSelectionBloc(userCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => TripAddressBloc(searchAddress: GetIt.I()));
+  GetIt.I.registerFactory(TripStartTimeBloc.new);
+  GetIt.I.registerFactory(TripEndTimeBloc.new);
+  GetIt.I.registerFactory(() => FishingTypeSelectionBloc(fetchFishingTypes: GetIt.I()));
+  GetIt.I.registerFactory(TripLevelSelectionBloc.new);
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));
@@ -235,6 +250,8 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => CheckOptionalInformation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SubmitProfilePicture(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SubmitIdentityProof(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SearchAddress(addressSearchService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => FetchFishingTypes(repository: GetIt.I()));
 
   // Repositories
   GetIt.I.registerLazySingleton<SignupRepository>(
@@ -328,6 +345,7 @@ Future<void> init() async {
     ),
   );
   GetIt.I.registerLazySingleton(LocationService.new);
+  GetIt.I.registerLazySingleton(AddressSearchService.new);
 
   //! External Dependencies
   GetIt.I.registerSingleton<FlutterAppAuth>(FlutterAppAuth());

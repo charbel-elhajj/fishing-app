@@ -1,4 +1,4 @@
-enum BoatCreationSource { mandatoryInfo, profile }
+enum BoatCreationSource { mandatoryInfo, profile, publish }
 
 enum ProfilePictureUpdateSource { optionInfo, profile }
 

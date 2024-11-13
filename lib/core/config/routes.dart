@@ -18,10 +18,20 @@ import 'package:click_and_fish/features/profile/presentation/views/optional_info
 import 'package:click_and_fish/features/profile/presentation/views/profile_details_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_menu_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_picture_input_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/boat_selection_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/fishing_type_selection_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_optional_information_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_address_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_date_selection_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_description_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_end_time_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_level_selection_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_participants_number_input_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_price_input_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_start_time_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/birth_date_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/email_confirmation_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/gender_selection_view.dart';
@@ -80,4 +90,14 @@ final routes = {
   ProfilePictureInputView.routeName: (context) => ProfilePictureInputView(),
   IdentityVerificationView.routeName: (context) => IdentityVerificationView(),
   IdentityProofUploadView.routeName: (context) => IdentityProofUploadView(),
+  BoatSelectionView.routeName: (context) => BoatSelectionView(),
+  TripAddressView.routeName: (context) => TripAddressView(),
+  TripDateSelectionView.routeName: (context) => TripDateSelectionView(),
+  TripStartTimeView.routeName: (context) => TripStartTimeView(),
+  TripEndTimeView.routeName: (context) => TripEndTimeView(),
+  FishingTypeSelectionView.routeName: (context) => FishingTypeSelectionView(),
+  TripDescriptionView.routeName: (context) => TripDescriptionView(),
+  TripLevelSelectionView.routeName: (context) => TripLevelSelectionView(),
+  TripParticipantsNumberInputView.routeName: (context) => TripParticipantsNumberInputView(),
+  TripPriceInputView.routeName: (context) => TripPriceInputView(),
 };

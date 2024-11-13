@@ -1,8 +1,11 @@
+import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
+import 'package:click_and_fish/features/publish/presentation/views/boat_selection_view.dart';
 import 'package:click_and_fish/features/publish/presentation/widgets/safety_item_list_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PublishInformationView extends StatelessWidget {
   const PublishInformationView({super.key});
@@ -17,7 +20,7 @@ class PublishInformationView extends StatelessWidget {
         padding: EdgeInsets.all(8.0),
         width: double.infinity,
         child: OutlinedButton(
-          onPressed: () {},
+          onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(BoatSelectionView.routeName),
           child: Text('publish_info.cta'.tr(context)),
         ),
       ),

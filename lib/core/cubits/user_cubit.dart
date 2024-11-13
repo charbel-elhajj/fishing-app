@@ -31,12 +31,12 @@ class UserCubit extends Cubit<UserState> {
               constructionYear: 0,
               length: Measure(value: 1, unit: 'm'),
               motor: 'motor',
-              nbSeats: 2,
+              nbSeats: 4,
               photos: [],
             ),
           ],
           profilePhoto: 'https://t3.ftcdn.net/jpg/02/99/04/20/360_F_299042079_vGBD7wIlSeNl7vOevWHiL93G4koMM967.jpg',
-          hasVerifiedIdentity: false,
+          hasVerifiedIdentity: true,
           bankInformation: null,
         )));
 

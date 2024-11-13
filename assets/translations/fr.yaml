@@ -68,7 +68,7 @@ reset_password_validation:
   password_placeholder: "Nouveau Mot de Passe"
   password_confirmation_placeholder: "Confirmer le Mot de Passe"
   error: 
-    validator: "Format éronné"
+    validator: "Format erroné"
     unequal_password: "Les entrées sont différentes"
     unknown: "Une erreur est survenue"
   cta: "Réinitialiser le Mot de Passe"
@@ -83,18 +83,18 @@ signup_method_selection:
   with_google: "Continuer avec Google"
   with_facebook: "Continuer avec Facebook"
   login_link: "Connexion"
-  i_have_read_and_accept: "J'ai lu et accépté "
+  i_have_read_and_accept: "J'ai lu et accepté "
   conditions_of_use: "les conditions générales d'utilisation"
   personal_data_processing: "les politiques de confidentialité"
-  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Fishmate."
+  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Click&Fish."
 
 email_signup:
   title: "Quel est votre email ?"
   email_placeholder: "Email"
-  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Fishmate."
-  disclaimer_text: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Fishmate ou en cliquant sur le lien dans la newsletter."
+  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Click&Fish."
+  disclaimer_text: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Click&Fish ou en cliquant sur le lien dans la newsletter."
   error: 
-    validator: "Format éronné"
+    validator: "Format erroné"
     already_exists: "Ce compte existe déjà"
     unknown: "Une erreur est survenue"
   cta: "Suivant"
@@ -132,7 +132,7 @@ password_creation:
   password_placeholder: "Nouveau Mot de Passe"
   password_confirmation_placeholder: "Confirmer le Mot de Passe"
   error: 
-    validator: "Format éronné"
+    validator: "Format erroné"
     unequal_password: "Les entrées sont différentes"
     unknown: "Une erreur est survenue"
   cta: "Suivant"
@@ -183,11 +183,11 @@ signup_submission:
   title: "Aidez-nous à vous protéger contre les arnaques"
   body:
     text_1: "Protégez-vous des conducteurs malveillants avec ces règles :"
-    text_2: "- Ne cliquez jamais sur des liens envoyés par des conducteurs pour transférer de l'argent. Ils peuvent rediriger vers des sites frauduleux qui ressemblent à Fishmate."
+    text_2: "- Ne cliquez jamais sur des liens envoyés par des conducteurs pour transférer de l'argent. Ils peuvent rediriger vers des sites frauduleux qui ressemblent à Click&Fish."
     text_3: "- Payez votre sortie uniquement via notre application et nulle part ailleurs."
   cta: "C'est compris!"
   error_dialog:
-    message: "Une erreur est survenue au cours de l'inscription. Veuillez réessayer utltérieurement."
+    message: "Une erreur est survenue au cours de l'inscription. Veuillez réessayer ultérieurement."
     ok: "OK"
 
 bottom_nav_bar:
@@ -265,7 +265,7 @@ profile:
     help: "Aide"
     conditions_of_use: "Conditions générales"
     personal_data_processing: "Protection des données"
-    licences: "Licences"
+    licenses: "Licences"
     logout: "Déconnexion"
     close_account: "Fermer le compte"
 
@@ -274,7 +274,7 @@ profile_details:
   age: '{value} ans'
   level: "Niveau d'expérience : "
   profile_verification: "Vérification du profile de {name}"
-  descripton: 'Faites connaissance avec {name}'
+  description: 'Faites connaissance avec {name}'
   member_since: 'Membre depuis {date}'
   published_trips: '{value} trajets publiés'
   report_profile: 'Signaler ce profil'
@@ -311,7 +311,7 @@ agreements:
   title: "Créez votre compte"
   news_letter_text: "Je souhaite recevoir des informations, bons plans et cadeaux de Click&Fish."
   disclaimer: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Click&Fish ou en cliquant sur le lien dans la newsletter."
-  i_have_read_and_accept: "J'ai lu et accépté "
+  i_have_read_and_accept: "J'ai lu et accepté "
   conditions_of_use: "les conditions générales d'utilisation"
   personal_data_processing: "les politiques de confidentialité"
   cta: "Suivant"
@@ -387,7 +387,7 @@ file_length:
   TB: To
 
 upload_method:
-  camera: "Apareille photo"
+  camera: "Appareille photo"
   gallerie: "Galerie"
 
 boat_photos_preview:
@@ -400,7 +400,7 @@ boat_photos_preview:
 
 boat_submission:
   error_dialog:
-    message: "Une erreur est survenue au cours de l'enregistrement du bateau. Veuillez réessayer utltérieurement."
+    message: "Une erreur est survenue au cours de l'enregistrement du bateau. Veuillez réessayer ultérieurement."
     ok: "OK"
   success_dialog:
     message: "Votre bateau a été enregistré avec succès."
@@ -410,7 +410,7 @@ optional_info:
   title: "Identité"
   subtitle: "Augmentez votre crédibilité grace aux étapes suivantes"
   profile_picture: "Prenez une photo de profile"
-  profile_verification: "Vérifiez votre identié"
+  profile_verification: "Vérifiez votre identité"
   cta: "Commencer"
   skip: "Je le ferais plus tard"
 
@@ -457,3 +457,48 @@ id_proof_upload:
     success_dialog: 
       message: "Votre document a été envoyé avec succès."
       cta: "OK"
+
+boat_selection:
+  title: "Sélectionnez une embarcation"
+  add: "Ajouter une embarcation"
+
+trip_address:
+  title: "D'où partez-vous"
+  hint: "Saisissez un lieux précis"
+
+trip_date:
+  title: "Quand partez-vous?"
+
+trip_start_time:
+  title: "A quelle heure partez-vous?"
+  subtitle: "Saisissez l'heure de départ"
+  cta: "Suivant"
+
+trip_end_time:
+  title: "A quelle heure rentrez-vous?"
+  subtitle: "Saisissez l'heure de retour"
+  cta: "Suivant"
+  error_dialog: 
+    message: "L'heure de retour ne peut pas être inférieur à celle de départ."
+    cta: "OK"
+
+fishing_type:
+  title: "Quel type de pêche comptez vous faire?"
+  cta: "Suivant"
+  error_dialog: 
+    message: "Une erreur est survenue lors du chargement des types de pêche."
+    cta: "OK"
+
+trip_description:
+  title: "Ajoutez des détails"
+  hint: "Décrivez le type de pêche que vous comptez pratiquer, le déroulé de votre sortie, ect."
+  cta: "Suivant"
+  skip: "Ignorer"
+
+trip_level:
+  title: "Quels niveau d'expérience acceptez-vous?"
+  cta: "Suivant"
+  
+trip_participants_number:
+  title: "Combien de personnes voulez-vous acceptez?"
+  cta: "Suivant"

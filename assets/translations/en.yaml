@@ -40,8 +40,8 @@ reset_password:
   email_placeholder: 'Email'
   error: 
     validator: 'Incorrect format'
-    server: 'An error has occured'
-    unknown: 'An error has occured while sending the confirmation SMS'
+    server: 'An error has occurred'
+    unknown: 'An error has occurred while sending the confirmation SMS'
   cta: 'Send'
 
 reset_password_sent:
@@ -54,11 +54,11 @@ reset_password_confirmation:
   body_text: 'We have sent an email to the following email: {email}'
   count_down_text: 'Please wait {seconds} seconds before asking for a new code.'
   already_sent_text: 'The code has already been sent.'
-  resend_problem_text: 'A problem occured while resending the code'
+  resend_problem_text: 'A problem occurred while resending the code'
   resend_link: 'Resend code'
   error: 
     validator: 'Enter 6 digits'
-    server: 'An error has occured'
+    server: 'An error has occurred'
     incorrect: 'The code is incorrect'
   cta: 'Send'
 
@@ -70,7 +70,7 @@ reset_password_validation:
   error: 
     validator: 'Incorrect format'
     unequal_password: 'The passwords are different'
-    unknown: 'An error has occured'
+    unknown: 'An error has occurred'
   cta: 'Reset Password'
   dialog:
     text: 'Your password was successfully updated.'
@@ -86,17 +86,17 @@ signup_method_selection:
   i_have_read_and_accept: "I have read and agreed to "
   conditions_of_use: "the terms of service"
   personal_data_processing: "the privacy policy"
-  news_letter_text: 'I would like to recieve information about offers and Fishmate gifts.'
+  news_letter_text: 'I would like to receive information about offers and Click&Fish gifts.'
 
 email_signup:
   title: 'What is your email ?'
   email_placeholder: 'Email'
-  news_letter_text: 'I would like to recieve information about offers and Fishmate gifts.'
-  disclaimer_text: 'As a subscriber, I can unsubscribe at any moment by contacting Fishmate or by clicking on the link in the newsletter email.'
+  news_letter_text: 'I would like to receive information about offers and Click&Fish gifts.'
+  disclaimer_text: 'As a subscriber, I can unsubscribe at any moment by contacting Click&Fish or by clicking on the link in the newsletter email.'
   error: 
     validator: 'Incorrect format'
     already_exists: 'This account already exists'
-    unknown: 'An error has occured'
+    unknown: 'An error has occurred'
   cta: 'Next'
 
 phone_number:
@@ -105,7 +105,7 @@ phone_number:
   later: 'I will do it later'
   error: 
     already_exists: 'This account already exists'
-    unknown: 'An error has occured'
+    unknown: 'An error has occurred'
     required_field: 'Phone number must be provided'
   cta: 'Next'
 
@@ -118,11 +118,11 @@ phone_confirmation:
   code_placeholder: '6 digits code'
   body_text: 'We have sent an sms to the following number: {phone}'
   already_sent: "An SMS has been sent"
-  sms_error: "A problem occured while sending the SMS"
+  sms_error: "A problem occurred while sending the SMS"
   sms_link: "Resend SMS"
   error: 
     validator: 'Enter 6 digits'
-    server: 'An error has occured'
+    server: 'An error has occurred'
     incorrect: 'Incorrect code'
   cta: 'Next'
 
@@ -134,7 +134,7 @@ password_creation:
   error: 
     validator: 'Incorrect format'
     unequal_password: 'The passwords are different'
-    unknown: 'An error has occured'
+    unknown: 'An error has occurred'
   cta: 'Next'
 
 name_input:
@@ -143,14 +143,14 @@ name_input:
   last_name_placeholder: 'Last name'
   error: 
     mandatory: 'This field is mandatory'
-    unknown: 'An error has occured'
+    unknown: 'An error has occurred'
   cta: 'Next'
 
 birth_date:
   title: 'What is your birth date ?'
   error: 
     mandatory: 'This field is mandatory'
-    unknown: 'An error has occured'
+    unknown: 'An error has occurred'
   cta: 'Next'
 
 date_picker:
@@ -183,11 +183,11 @@ signup_submission:
   title: 'Help us protect you from scams'
   body:
     text_1: 'Protect yourself from malicious drivers with these rules:'
-    text_2: '- Never click on links sent by drivers to transfer money. They may redirect to fraudulent sites that look like Fishmate.'
+    text_2: '- Never click on links sent by drivers to transfer money. They may redirect to fraudulent sites that look like Click&Fish.'
     text_3: '- Pay for your ride only through our app and nowhere else.'
   cta: 'Understood!'
   error_dialog:
-    message: 'An error has occured during signup. Please try again later.'
+    message: 'An error has occurred during signup. Please try again later.'
     ok: 'OK'
 
 bottom_nav_bar:
@@ -219,7 +219,7 @@ search_result:
   start_time: "Start"
   end_time: "End"
   filter: "Filter"
-  passenger: "{value} passager(s)"
+  passenger: "{value} passenger(s)"
   details:
     places: "{value} Seat(s) available"
     accepts_children: "Children accepted"
@@ -233,13 +233,13 @@ level_tag:
   professional: 'Professional'
 
 user_trips: 
-  loading_error: 'An error occured while loading your trips. Please try again later.'
+  loading_error: 'An error occurred while loading your trips. Please try again later.'
   no_trips:
     title: 'Your future trips are on this page.'
     body_text: 'Share your trips as well as unforgettable memories.'
 
 profile:
-  loading_error: 'An error occured while loading your profile. Please try again later.'
+  loading_error: 'An error occurred while loading your profile. Please try again later.'
   personal_information:
     title: 'About you'
     update_profile_picture: 'Update profile picture'
@@ -265,7 +265,7 @@ profile:
     help: 'Help'
     conditions_of_use: "Terms of service"
     personal_data_processing: "Privacy policy"
-    licences: 'Licences'
+    licenses: 'Licenses'
     logout: 'Log out'
     close_account: 'Close account'
 
@@ -274,13 +274,13 @@ profile_details:
   age: '{value} years old'
   level: 'Level: '
   profile_verification: "{name} 's profile verification"
-  descripton: 'Get to know {name}'
+  description: 'Get to know {name}'
   member_since: 'Member since {date}'
   published_trips: '{value} published trip(s)'
   report_profile: 'Report profile'
 
 verification_list_tile:
-  email: 'Email adress'
+  email: 'Email address'
   phone: 'Phone number'
   id: 'ID'
 
@@ -288,11 +288,11 @@ chat_main:
   empty:
     title: 'Inbox'
     body: "No messages at the moment.\nBook or post a ride to contact other members. If you already have a trip planned, don't hesitate to contact the people you are traveling with!"
-  loading_error: 'An error has occured while loading your conversations. Please try again later.'
+  loading_error: 'An error has occurred while loading your conversations. Please try again later.'
 
 publish_info:
   title: "Add a new fishing trip"
-  subtitle: "To insure your safety during the trip, please includeyour safety equipments details, as:"
+  subtitle: "To insure your safety during the trip, please include your safety equipments details, as:"
   jacket:
     title: "Life jackets: "
     body: "Number of life jackets available for participants."
@@ -309,7 +309,7 @@ publish_info:
 
 agreements:
   title: "Create your account"
-  news_letter_text: 'I would like to recieve information about offers and Click&Fish gifts.'
+  news_letter_text: 'I would like to receive information about offers and Click&Fish gifts.'
   disclaimer: "As a subscriber, I can unsubscribe at any moment by clicking on the link in the newsletter."
   i_have_read_and_accept: "I have read and agreed to "
   conditions_of_use: "the terms of service"
@@ -329,7 +329,7 @@ email_confirmation:
   description: "A validation link was sent to {email}"
   resend: "Resend link"
   already_sent: "An email was sent"
-  resend_error: "An error occured while sending the email"
+  resend_error: "An error occurred while sending the email"
   cta: "Next"
 
 boat_type_selection:
@@ -376,7 +376,7 @@ boat_photos_input:
   title: "Add Photos"
   cta: "Submit"
   skip: "I will do it later"
-  load_error: "An error occured while uploading the file"
+  load_error: "An error occurred while uploading the file"
   popup_cta: "OK"
 
 file_length:
@@ -400,7 +400,7 @@ boat_photos_preview:
 
 boat_submission:
   error_dialog:
-    message: "An error occured while registering the boat. Please try again later."
+    message: "An error occurred while registering the boat. Please try again later."
     ok: "OK"
   success_dialog:
     message: "Your boat was sccessfully registered."
@@ -408,7 +408,7 @@ boat_submission:
 
 optional_info:
   title: "Identity"
-  subtitle: "Increase your credibility throough the following steps"
+  subtitle: "Increase your credibility through the following steps"
   profile_picture: "Add a profile picture"
   profile_verification: "Verify your identity"
   cta: "Start"
@@ -416,15 +416,15 @@ optional_info:
 
 profile_picture_input:
   cta: 'Add a picture'
-  hint: "Look staight ahead."
+  hint: "Look straight ahead."
   change_cta: "Change the picture"
   continue: "Continue"
   error_dialog: 
-    message: "An error occured while uploading your profile picture."
+    message: "An error occurred while uploading your profile picture."
     cta: "OK"
   submit: 
     error_dialog: 
-      message: "An error occured while uploading your profile picture."
+      message: "An error occurred while uploading your profile picture."
       cta: "OK"
     success_dialog: 
       message: "Your profile picture was updated successfully"
@@ -436,13 +436,13 @@ id_verification_name:
   last_name_placeholder: 'Last name'
   error: 
     mandatory: 'This field is mandatory'
-    unknown: 'An error has occured'
+    unknown: 'An error has occurred'
   cta: 'Next'
 
 id_proof_upload:
   title: "Which document would you like to provide?"
   passport:
-    title: "Passeport"
+    title: "Passport"
     subtitle: "Page with photo"
   idCard:
     title: "Id Card"
@@ -452,8 +452,53 @@ id_proof_upload:
     subtitle: "Both sides"
   submit: 
     error_dialog: 
-      message: "An error occured while uploading your document."
+      message: "An error occurred while uploading your document."
       cta: "OK"
     success_dialog: 
       message: "Your document was sent successfully."
       cta: "OK"
+
+boat_selection:
+  title: "Pick a boat"
+  add: "Add a boat"
+
+trip_address:
+  title: "Where will it start?"
+  hint: "Type a precise location"
+
+trip_date:
+  title: "Pick the trip's date"
+
+trip_start_time:
+  title: "At what time are you leaving?"
+  subtitle: "Select the time the trip starts"
+  cta: "Next"
+
+trip_end_time:
+  title: "At what time are you coming back?"
+  subtitle: "Select the time the trip ends"
+  cta: "Next"
+  error_dialog: 
+    message: "The trip's end time cannot be lesser than its start time."
+    cta: "OK"
+
+fishing_type:
+  title: "Which type of fishing would you like to do on your trip?"
+  cta: "Next"
+  error_dialog: 
+    message: "An error occured while loading fishing types."
+    cta: "OK"
+
+trip_description:
+  title: "Add details"
+  hint: "Describe what type of fishing will you do, the trip plan, ect."
+  cta: "Next"
+  skip: "Ignore"
+
+trip_level:
+  title: "What levels do you accept?"
+  cta: "Next"
+
+trip_participants_number:
+  title: "How many people are you willing to receive?"
+  cta: "Next"

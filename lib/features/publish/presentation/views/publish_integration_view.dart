@@ -1,5 +1,6 @@
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_integration_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_optional_information_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
@@ -23,7 +24,9 @@ class PublishIntegrationView extends StatelessWidget {
             } else if (state is TransitionningToOptionalInformationForm) {
               Navigator.pushReplacementNamed(context, PublishOptionalInformationView.routeName);
             } else if (state is TransitionningToBankInformationForm) {
-            } else if (state is TransitionningToPublishInformation) {}
+            } else if (state is TransitionningToPublishInformation) {
+              Navigator.pushReplacementNamed(context, PublishInformationView.routeName);
+            }
           },
           child: Center(child: Loader()),
         ),

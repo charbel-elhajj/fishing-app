@@ -2,35 +2,82 @@ import 'package:click_and_fish/core/entities/address.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
 
 class TripRequest {
-  final String boatId;
-  final Address address;
-  final int startTime;
-  final int endTime;
-  final List<String> fishingTypes;
+  final String? boatId;
+  final Address? address;
+  final int? startTime;
+  final int? endTime;
+  final List<String>? fishingTypes;
   final String? description;
-  final List<Levels> acceptedLevels;
-  final int nbSeats;
-  final int seatPrice;
-  final bool acceptsChildren;
-  final int maxChildren;
+  final List<Levels>? acceptedLevels;
+  final int? nbSeats;
+  final int? seatPrice;
+  final bool? acceptsChildren;
+  final int? maxChildren;
   final int? childSeatPrice;
-  final bool providesEquipment;
+  final bool? providesEquipment;
   final int? equipmentPrice;
 
   TripRequest({
-    required this.boatId,
-    required this.address,
-    required this.startTime,
-    required this.endTime,
-    required this.fishingTypes,
-    required this.acceptedLevels,
-    required this.nbSeats,
-    required this.seatPrice,
-    required this.acceptsChildren,
-    required this.maxChildren,
-    required this.providesEquipment,
+    this.boatId,
+    this.address,
+    this.startTime,
+    this.endTime,
+    this.fishingTypes,
+    this.acceptedLevels,
+    this.nbSeats,
+    this.seatPrice,
+    this.acceptsChildren,
+    this.maxChildren,
+    this.providesEquipment,
     this.description,
     this.childSeatPrice,
     this.equipmentPrice,
   });
+
+  TripRequest copyWith({
+    String? boatId,
+    Address? address,
+    int? startTime,
+    int? endTime,
+    List<String>? fishingTypes,
+    String? description,
+    List<Levels>? acceptedLevels,
+    int? nbSeats,
+    int? seatPrice,
+    bool? acceptsChildren,
+    int? maxChildren,
+    int? childSeatPrice,
+    bool? providesEquipment,
+    int? equipmentPrice,
+  }) {
+    return TripRequest(
+      boatId: boatId ?? this.boatId,
+      address: address ?? this.address,
+      startTime: startTime ?? this.startTime,
+      endTime: endTime ?? this.endTime,
+      fishingTypes: fishingTypes ?? this.fishingTypes,
+      acceptedLevels: acceptedLevels ?? this.acceptedLevels,
+      nbSeats: nbSeats ?? this.nbSeats,
+      seatPrice: seatPrice ?? this.seatPrice,
+      acceptsChildren: acceptsChildren ?? this.acceptsChildren,
+      maxChildren: maxChildren ?? this.maxChildren,
+      providesEquipment: providesEquipment ?? this.providesEquipment,
+      description: description ?? this.description,
+      childSeatPrice: childSeatPrice ?? this.childSeatPrice,
+      equipmentPrice: equipmentPrice ?? this.equipmentPrice,
+    );
+  }
+
+  bool get hasAllInfo => ![
+        boatId,
+        address,
+        startTime,
+        endTime,
+        fishingTypes,
+        acceptedLevels,
+        nbSeats,
+        seatPrice,
+        acceptsChildren,
+        maxChildren,
+      ].contains(null);
 }

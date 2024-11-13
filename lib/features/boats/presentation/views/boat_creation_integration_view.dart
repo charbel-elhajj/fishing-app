@@ -68,6 +68,7 @@ class BoatCreationIntegrationView extends StatelessWidget {
             case BoatCreationSource.mandatoryInfo:
               Navigator.of(context).pushReplacementNamed(MandatoryInformationIntegrationView.routeName);
             case BoatCreationSource.profile:
+            case BoatCreationSource.publish:
               Navigator.of(context).pop();
           }
         },

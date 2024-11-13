@@ -29,3 +29,5 @@ class ProfileDeletionFailure extends Failure {}
 class SendEmailConfirmationFailure extends Failure {}
 
 class MissingParamsFailure extends Failure {}
+
+class AddressSearchFailure extends Failure {}
