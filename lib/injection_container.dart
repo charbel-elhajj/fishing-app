@@ -62,6 +62,7 @@ import 'package:click_and_fish/features/publish/presentation/bloc/publish_option
 import 'package:click_and_fish/features/publish/presentation/bloc/trip_address_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/trip_end_time_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/trip_level_selection_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/trip_publish_form_verification_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/trip_start_time_bloc.dart';
 import 'package:click_and_fish/features/signup/data/data_sources/signup_local_data_source.dart';
 import 'package:click_and_fish/features/signup/data/data_sources/signup_remote_data_source.dart';
@@ -221,6 +222,7 @@ Future<void> init() async {
   GetIt.I.registerFactory(TripEndTimeBloc.new);
   GetIt.I.registerFactory(() => FishingTypeSelectionBloc(fetchFishingTypes: GetIt.I()));
   GetIt.I.registerFactory(TripLevelSelectionBloc.new);
+  GetIt.I.registerFactory(TripPublishFormVerificationBloc.new);
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));

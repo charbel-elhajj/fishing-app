@@ -68,16 +68,20 @@ class TripRequest {
     );
   }
 
-  bool get hasAllInfo => ![
-        boatId,
-        address,
-        startTime,
-        endTime,
-        fishingTypes,
-        acceptedLevels,
-        nbSeats,
-        seatPrice,
-        acceptsChildren,
-        maxChildren,
-      ].contains(null);
+  bool get hasAllInfo {
+    final requiredParams = [
+      boatId,
+      address,
+      startTime,
+      endTime,
+      fishingTypes,
+      acceptedLevels,
+      nbSeats,
+      seatPrice,
+      acceptsChildren,
+      maxChildren,
+    ];
+
+    return !(requiredParams.contains(null));
+  }
 }

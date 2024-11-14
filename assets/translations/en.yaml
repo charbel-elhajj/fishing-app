@@ -502,3 +502,37 @@ trip_level:
 trip_participants_number:
   title: "How many people are you willing to receive?"
   cta: "Next"
+
+trip_price:
+  title: "Enter the price per seat"
+  cta: "Next"
+
+accept_children:
+  title: "Do you accept children?"
+  subtitle: "(less than 14 years old)"
+  yes: "Yes"
+  no: "No"
+
+max_children:
+  title: "Max number of children on board?"
+  cta: "Next"
+
+children_seat_pricing:
+  title: "How will you price children seats?"
+  normal: "Normal pricing"
+  special: "Special Pricing"
+  free: "Free"
+
+children_seat_price:
+  title: "Select Price"
+  cta: "Next"
+
+provide_equipment:
+  title: "Do you provide equipment?"
+  yes: "Yes"
+  no: "No"
+
+publish_form_verification:
+  error_dialog:
+    title: "There are missing information."
+    cta: "OK"

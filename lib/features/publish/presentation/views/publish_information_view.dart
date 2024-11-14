@@ -20,7 +20,13 @@ class PublishInformationView extends StatelessWidget {
         padding: EdgeInsets.all(8.0),
         width: double.infinity,
         child: OutlinedButton(
-          onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(BoatSelectionView.routeName),
+          onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(
+            BoatSelectionView.routeName,
+            onPop: (result) {
+              // TODO submit trip request
+              print(result.runtimeType);
+            },
+          ),
           child: Text('publish_info.cta'.tr(context)),
         ),
       ),

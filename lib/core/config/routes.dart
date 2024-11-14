@@ -18,8 +18,15 @@ import 'package:click_and_fish/features/profile/presentation/views/optional_info
 import 'package:click_and_fish/features/profile/presentation/views/profile_details_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_menu_view.dart';
 import 'package:click_and_fish/features/profile/presentation/views/profile_picture_input_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/accept_children_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/boat_selection_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/children_seat_price_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/children_seat_pricing_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/equipment_price_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/equipment_pricing_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/fishing_type_selection_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/max_children_input_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/provide_equipment_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
@@ -31,6 +38,7 @@ import 'package:click_and_fish/features/publish/presentation/views/trip_end_time
 import 'package:click_and_fish/features/publish/presentation/views/trip_level_selection_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/trip_participants_number_input_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/trip_price_input_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/trip_publish_form_verification_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/trip_start_time_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/birth_date_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/email_confirmation_view.dart';
@@ -100,4 +108,12 @@ final routes = {
   TripLevelSelectionView.routeName: (context) => TripLevelSelectionView(),
   TripParticipantsNumberInputView.routeName: (context) => TripParticipantsNumberInputView(),
   TripPriceInputView.routeName: (context) => TripPriceInputView(),
+  AcceptChildrenView.routeName: (context) => AcceptChildrenView(),
+  ProvideEquipmentView.routeName: (context) => ProvideEquipmentView(),
+  MaxChildrenInputView.routeName: (context) => MaxChildrenInputView(),
+  ChildrenSeatPricingView.routeName: (context) => ChildrenSeatPricingView(),
+  ChildrenSeatPriceView.routeName: (context) => ChildrenSeatPriceView(),
+  EquipmentPricingView.routeName: (context) => EquipmentPricingView(),
+  EquipmentPriceView.routeName: (context) => EquipmentPriceView(),
+  TripPublishFormVerificationView.routeName: (context) => TripPublishFormVerificationView(),
 };

@@ -502,3 +502,37 @@ trip_level:
 trip_participants_number:
   title: "Combien de personnes voulez-vous acceptez?"
   cta: "Suivant"
+
+trip_price:
+  title: "Fixez le Prix de la participation par place"
+  cta: "Suivant"
+
+accept_children:
+  title: "Acceptez vous les enfants?"
+  subtitle: "(moins de 14 ans)"
+  yes: "Oui"
+  no: "Non"
+
+max_children:
+  title: "Nombre maximum d'enfants à bord ?"
+  cta: "Suivant"
+
+children_seat_pricing:
+  title: "Quel tarif pour un enfant?"
+  normal: "Tarif adulte"
+  special: "Tarif réduit"
+  free: "Gratuit"
+
+children_seat_price:
+  title: "Définir le tarif"
+  cta: "Suivant"
+
+provide_equipment:
+  title: "Fournissez vous de matériel"
+  yes: "Oui"
+  no: "Non"
+
+publish_form_verification:
+  error_dialog:
+    title: "Des information sont manquantes."
+    cta: "OK"

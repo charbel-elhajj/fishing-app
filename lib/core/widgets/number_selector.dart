@@ -8,6 +8,7 @@ class NumberSelector extends StatefulWidget {
     required this.ctaText,
     this.max,
     this.min = 0,
+    this.unit,
     super.key,
   });
 
@@ -19,6 +20,7 @@ class NumberSelector extends StatefulWidget {
   final String ctaText;
   final int? max;
   final int min;
+  final String? unit;
 }
 
 class _NumberSelectorState extends State<NumberSelector> {
@@ -56,7 +58,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                 icon: Icon(Icons.remove_circle_outline, size: 32),
               ),
               CustomText(
-                '$_currentValue',
+                '$_currentValue${widget.unit ?? ''}',
                 copyWith: TextStyle(fontSize: 32),
                 type: TextType.h1,
               ),
