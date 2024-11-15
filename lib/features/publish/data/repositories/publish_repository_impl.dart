@@ -1,4 +1,5 @@
 import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/core/models/trip_request_model.dart';
 import 'package:click_and_fish/core/models/trip_type_model.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_local_data_source.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_remote_data_source.dart';
@@ -42,6 +43,28 @@ class PublishRepositoryImpl implements PublishRepository {
       final result = await remoteDataSource.fetchFishingTypes();
 
       return Right(result);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Null>> submitTripForm(TripRequestModel request) async {
+    try {
+      await remoteDataSource.submitTripForm(request);
+
+      return Right(null);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Null>> submitFeedback(String feedback) async {
+    try {
+      await remoteDataSource.submitFeedback(feedback);
+
+      return Right(null);
     } on Exception catch (_) {
       return Left(ServerFailure());
     }

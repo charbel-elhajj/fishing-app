@@ -1,19 +1,13 @@
-class Address {
-  final String streetAddress;
-  final String city;
-  final String state;
-  final String postalCode;
-  final String country;
-  final String latitude;
-  final String longitude;
+import 'package:click_and_fish/core/models/address_request_model.dart';
 
+class Address extends AddressRequestModel {
   Address({
-    required this.streetAddress,
-    required this.city,
-    required this.state,
-    required this.postalCode,
-    required this.country,
-    required this.latitude,
-    required this.longitude,
+    required super.streetAddress,
+    required super.city,
+    required super.state,
+    required super.postalCode,
+    required super.country,
+    required super.latitude,
+    required super.longitude,
   });
 }

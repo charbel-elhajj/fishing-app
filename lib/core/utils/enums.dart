@@ -16,3 +16,5 @@ String idProofTypesToString(IdProofTypes proofType) => EnumToString.convertToStr
 IdProofTypes stringToIdProofTypes(String str) => EnumToString.fromString(IdProofTypes.values, str)!;
 List<String> levelToStringList(List<Levels> levels) => levels.map(levelToString).toList();
 List<Levels> stringToLevelList(List<String> strings) => strings.map(stringToLevel).toList();
+List<String>? levelToStringListNullable(List<Levels>? levels) => levels?.map(levelToString).toList();
+List<Levels>? stringToLevelListNullable(List<String>? strings) => strings?.map(stringToLevel).toList();

@@ -54,8 +54,12 @@ import 'package:click_and_fish/features/publish/domain/usecases/check_optional_i
 import 'package:click_and_fish/features/publish/domain/usecases/fetch_fishing_types.dart';
 import 'package:click_and_fish/features/publish/domain/usecases/mark_optional_information.dart';
 import 'package:click_and_fish/features/publish/domain/usecases/search_address.dart';
+import 'package:click_and_fish/features/publish/domain/usecases/submit_feedback.dart';
+import 'package:click_and_fish/features/publish/domain/usecases/submit_trip_form.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/boat_selection_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/fishing_type_selection_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/publish_feedback_bloc.dart';
+import 'package:click_and_fish/features/publish/presentation/bloc/publish_information_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_integration_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_mandatory_information_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_optional_information_bloc.dart';
@@ -223,6 +227,8 @@ Future<void> init() async {
   GetIt.I.registerFactory(() => FishingTypeSelectionBloc(fetchFishingTypes: GetIt.I()));
   GetIt.I.registerFactory(TripLevelSelectionBloc.new);
   GetIt.I.registerFactory(TripPublishFormVerificationBloc.new);
+  GetIt.I.registerFactory(() => PublishInformationBloc(submitTripForm: GetIt.I()));
+  GetIt.I.registerFactory(() => PublishFeedbackBloc(submitFeedback: GetIt.I()));
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));
@@ -254,6 +260,8 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SubmitIdentityProof(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SearchAddress(addressSearchService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchFishingTypes(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SubmitTripForm(repository: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SubmitFeedback(repository: GetIt.I()));
 
   // Repositories
   GetIt.I.registerLazySingleton<SignupRepository>(

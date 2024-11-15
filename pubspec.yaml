@@ -7,6 +7,7 @@ environment:
 dependencies:
   app_links: ^6.3.1
   carousel_slider: ^5.0.0
+  confetti: ^0.8.0
   dartz: ^0.10.1
   dio: ^5.4.3+1
   dotted_border: ^2.1.0

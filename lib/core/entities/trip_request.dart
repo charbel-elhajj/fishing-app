@@ -1,7 +1,8 @@
 import 'package:click_and_fish/core/entities/address.dart';
+import 'package:click_and_fish/core/models/trip_request_model.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
 
-class TripRequest {
+class TripRequest implements TripRequestModel {
   final String? boatId;
   final Address? address;
   final int? startTime;
@@ -84,4 +85,7 @@ class TripRequest {
 
     return !(requiredParams.contains(null));
   }
+
+  @override
+  Map<String, dynamic> toJson() => {};
 }

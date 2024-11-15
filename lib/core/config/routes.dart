@@ -24,9 +24,11 @@ import 'package:click_and_fish/features/publish/presentation/views/children_seat
 import 'package:click_and_fish/features/publish/presentation/views/children_seat_pricing_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/equipment_price_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/equipment_pricing_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/feedback_success_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/fishing_type_selection_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/max_children_input_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/provide_equipment_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/publish_feedback_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_integration_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
@@ -116,4 +118,6 @@ final routes = {
   EquipmentPricingView.routeName: (context) => EquipmentPricingView(),
   EquipmentPriceView.routeName: (context) => EquipmentPriceView(),
   TripPublishFormVerificationView.routeName: (context) => TripPublishFormVerificationView(),
+  PublishFeedbackView.routeName: (context) => PublishFeedbackView(),
+  FeedbackSuccessView.routeName: (context) => FeedbackSuccessView(),
 };

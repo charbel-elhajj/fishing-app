@@ -292,7 +292,9 @@ chat_main:
 
 publish_info:
   title: "Ajouter une Nouvelle Sortie de Pêche"
+  submit_title: "Informations importantes"
   subtitle: "Pour assurer la sécurité de votre sortie, veuillez inclure les détails sur les équipements de sécurité à bord, tels que :"
+  submit_subtitle: "Pour assurer la sécurité des futurs participants, veuillez vous assurer que vous disposez bien des équipements de sécurité nécessaire."
   jacket:
     title: "Gilets de sauvetage : "
     body: "Nombre de gilets de sauvetage disponibles pour les participants."
@@ -305,7 +307,21 @@ publish_info:
   communication:
     title: "Système de communication : "
     body: "un moyen de communication fonctionnel (radio ou téléphone portable étanche)."
-  cta: "Publier Un Sortie"
+  basic:
+    title: "Basique : "
+    body: "Jusqu'à 2 miles d'un abri"
+  cost:
+    title: "Côtier : "
+    body: "Jusqu'à 6 miles d'un abri"
+  mid_shore:
+    title: "Semi-hauturier : "
+    body: "Entre 6 et 60 miles d'un abri"
+  cta: "Publier une Sortie"
+  submit_cta: "Publier la Sortie"
+  conditions: "Je certifie avoir les équipements de sécurité nécessaires à la sortie que je compte publier."
+  error_dialog:
+    content: "Une erreur est survenue lors de la publication de votre sortie. Veuillez réessayer ultérieurement."
+    cta: "OK"
 
 agreements:
   title: "Créez votre compte"
@@ -536,3 +552,13 @@ publish_form_verification:
   error_dialog:
     title: "Des information sont manquantes."
     cta: "OK"
+
+publish_feedback:
+  title: "Bravo vous venez de publier votre première sortie!"
+  hint: "Avez vous des recommandations à nous faire?"
+  send_cta: "Envoyer"
+  skip_cta: "Tout s'est bien passé!"
+
+feedback_success:
+  title: "Merci pour votre aide!\nVotre retour va être analysé par notre équipe."
+  cta: "Terminer"

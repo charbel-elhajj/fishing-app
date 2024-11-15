@@ -292,7 +292,9 @@ chat_main:
 
 publish_info:
   title: "Add a new fishing trip"
+  submit_title: "Important information"
   subtitle: "To insure your safety during the trip, please include your safety equipments details, as:"
+  submit_subtitle: "To insure the future participants' safety, please include the required safety equipments."
   jacket:
     title: "Life jackets: "
     body: "Number of life jackets available for participants."
@@ -305,7 +307,21 @@ publish_info:
   communication:
     title: "Communication system: "
     body: "a functional means of communication (radio or waterproof cell phone)."
-  cta: "Publish a trip"
+  basic:
+    title: "Basic : "
+    body: "Up to 2 miles from a shelter"
+  cost:
+    title: "Costal : "
+    body: "Up to 6 miles from a shelter"
+  mid_shore:
+    title: "Mid-shore : "
+    body: "Between 6 and 60 miles from a shelter"
+  cta: "Publier a Sortie"
+  submit_cta: "Publier the Sortie"
+  conditions: "I certify that I have the necessary safety equipment for the trip I intend to publish."
+  error_dialog:
+    content: "An error occured while publishing your trip. Please try again later."
+    cta: "OK"
 
 agreements:
   title: "Create your account"
@@ -536,3 +552,13 @@ publish_form_verification:
   error_dialog:
     title: "There are missing information."
     cta: "OK"
+
+publish_feedback:
+  title: "Congratulations on your first trip!"
+  hint: "Do you have any suggestions for us?"
+  send_cta: "Send"
+  skip_cta: "All went well!"
+
+feedback_success:
+  title: "Thank you for your help!\nYour feedback will be processed by our team."
+  cta: "Finish"
