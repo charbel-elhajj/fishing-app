@@ -23,11 +23,11 @@ class MandatoryInformationIntegrationBloc
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<MandatoryInformationIntegrationState> emit) {
     if (!authenticationService.isEmailVerified) {
-      emit(TransitionningToEmail());
+      emit(TransitioningToEmail());
     } else if (!_userDetails.hasPhoneNumber) {
-      emit(TransitionningToPhone());
-    } else if (_userDetails.boats.isEmpty) {
-      emit(TransitionningToBoat());
+      emit(TransitioningToPhone());
+    } else if (!_userDetails.hasBoats) {
+      emit(TransitioningToBoat());
     } else {
       emit(InfoComplete());
     }

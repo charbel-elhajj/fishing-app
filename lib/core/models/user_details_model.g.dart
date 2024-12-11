@@ -13,9 +13,10 @@ UserDetailsModel _$UserDetailsModelFromJson(Map json) => UserDetailsModel(
       level: stringToLevel(json['level'] as String),
       country: json['country'] as String,
       language: json['language'] as String,
-      boats:
-          (json['boats'] as List<dynamic>).map((e) => BoatModel.fromJson(Map<String, dynamic>.from(e as Map))).toList(),
       hasVerifiedIdentity: json['hasVerifiedIdentity'] as bool,
+      boats: (json['boats'] as List<dynamic>?)
+          ?.map((e) => BoatModel.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList(),
       bankInformation: json['bankInformation'] == null
           ? null
           : BankInformationModel.fromJson(Map<String, dynamic>.from(json['bankInformation'] as Map)),
@@ -33,7 +34,7 @@ Map<String, dynamic> _$UserDetailsModelToJson(UserDetailsModel instance) => <Str
       'level': levelToString(instance.level),
       'country': instance.country,
       'language': instance.language,
-      'boats': instance.boats.map((e) => e.toJson()).toList(),
+      'boats': instance.boats?.map((e) => e.toJson()).toList(),
       'profilePhoto': instance.profilePhoto,
       'hasVerifiedIdentity': instance.hasVerifiedIdentity,
       'bankInformation': instance.bankInformation?.toJson(),

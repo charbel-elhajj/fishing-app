@@ -9,10 +9,10 @@ class MandatoryInformationIntegrationState extends Equatable {
 
 class MandatoryInformationIntegrationInitial extends MandatoryInformationIntegrationState {}
 
-class TransitionningToEmail extends MandatoryInformationIntegrationState {}
+class TransitioningToEmail extends MandatoryInformationIntegrationState {}
 
-class TransitionningToPhone extends MandatoryInformationIntegrationState {}
+class TransitioningToPhone extends MandatoryInformationIntegrationState {}
 
-class TransitionningToBoat extends MandatoryInformationIntegrationState {}
+class TransitioningToBoat extends MandatoryInformationIntegrationState {}
 
 class InfoComplete extends MandatoryInformationIntegrationState {}

@@ -1,10 +1,9 @@
-import 'package:click_and_fish/core/entities/address.dart';
 import 'package:click_and_fish/core/models/trip_request_model.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
 
 class TripRequest implements TripRequestModel {
   final String? boatId;
-  final Address? address;
+  final String? placeId;
   final int? startTime;
   final int? endTime;
   final List<String>? fishingTypes;
@@ -20,7 +19,7 @@ class TripRequest implements TripRequestModel {
 
   TripRequest({
     this.boatId,
-    this.address,
+    this.placeId,
     this.startTime,
     this.endTime,
     this.fishingTypes,
@@ -37,7 +36,7 @@ class TripRequest implements TripRequestModel {
 
   TripRequest copyWith({
     String? boatId,
-    Address? address,
+    String? placeId,
     int? startTime,
     int? endTime,
     List<String>? fishingTypes,
@@ -53,7 +52,7 @@ class TripRequest implements TripRequestModel {
   }) {
     return TripRequest(
       boatId: boatId ?? this.boatId,
-      address: address ?? this.address,
+      placeId: placeId ?? this.placeId,
       startTime: startTime ?? this.startTime,
       endTime: endTime ?? this.endTime,
       fishingTypes: fishingTypes ?? this.fishingTypes,
@@ -72,7 +71,7 @@ class TripRequest implements TripRequestModel {
   bool get hasAllInfo {
     final requiredParams = [
       boatId,
-      address,
+      placeId,
       startTime,
       endTime,
       fishingTypes,

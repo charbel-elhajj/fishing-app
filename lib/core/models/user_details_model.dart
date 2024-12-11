@@ -18,7 +18,7 @@ class UserDetailsModel implements UserDetails {
   final Levels level;
   final String country;
   final String language;
-  final List<BoatModel> boats;
+  final List<BoatModel>? boats;
   final String? profilePhoto;
   final bool hasVerifiedIdentity;
   final BankInformationModel? bankInformation;
@@ -30,8 +30,8 @@ class UserDetailsModel implements UserDetails {
     required this.level,
     required this.country,
     required this.language,
-    required this.boats,
     required this.hasVerifiedIdentity,
+    this.boats,
     this.bankInformation,
     this.phone,
     this.dialCode,
@@ -52,4 +52,6 @@ class UserDetailsModel implements UserDetails {
 
   @override
   bool get hasPhoneNumber => phone != null && dialCode != null;
+
+  bool get hasBoats => boats?.isNotEmpty ?? false;
 }

@@ -9,8 +9,8 @@ class OptionalInformationIntegrationState extends Equatable {
 
 class OptionalInformationIntegrationInitial extends OptionalInformationIntegrationState {}
 
-class TransitionningToProfilePicture extends OptionalInformationIntegrationState {}
+class TransitioningToProfilePicture extends OptionalInformationIntegrationState {}
 
-class TransitionningToIdVerification extends OptionalInformationIntegrationState {}
+class TransitioningToIdVerification extends OptionalInformationIntegrationState {}
 
 class InfoComplete extends OptionalInformationIntegrationState {}

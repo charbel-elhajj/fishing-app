@@ -1,15 +1,12 @@
 import 'package:click_and_fish/core/error/exceptions.dart';
 import 'package:click_and_fish/core/models/user_details_model.dart';
-import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:click_and_fish/features/signup/data/models/user_model.dart';
 import 'package:dio/dio.dart';
 import 'package:click_and_fish/core/models/user_request_model.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
 
 abstract class SignupRemoteDataSource {
-  Future<bool> checkPhoneExitance(String phoneNumber);
-
-  Future<bool> sendPhoneConfirmation(String dialCode, String phone, String code);
+  Future<void> sendPhoneConfirmation(String dialCode, String phone, String code);
 
   Future<void> requestSignup(UserRequestModel request);
 
@@ -18,6 +15,8 @@ abstract class SignupRemoteDataSource {
   Future<UserDetailsModel> retrieveUserDetails();
 
   Future<void> sendConfirmationSms(String dialCode, String phone);
+
+  Future<void> sendEmailConfirmation();
 }
 
 class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
@@ -26,21 +25,19 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
   final HttpClientService client;
 
   @override
-  Future<bool> checkPhoneExitance(String phoneNumber) async {
-    await Future.delayed(const Duration(seconds: 1));
+  Future<void> sendPhoneConfirmation(String dialCode, String phone, String code) async {
+    try {
+      final formData = {
+        'phone': phone,
+        'dialCode': dialCode,
+        'code': code,
+      };
 
-    return phoneNumber == '+33612345678';
-  }
-
-  @override
-  Future<bool> sendPhoneConfirmation(String dialCode, String phone, String code) async {
-    await Future.delayed(const Duration(seconds: 2));
-
-    if (code == '000000') {
-      return true;
+      final response = await client.post(RequestOptions(path: '/users/phone/verify', data: formData));
+      print(response);
+    } on Exception catch (_) {
+      throw ServerException();
     }
-
-    return false;
   }
 
   @override
@@ -67,33 +64,37 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
 
   @override
   Future<UserDetailsModel> retrieveUserDetails() async {
-    // final response = await client.get(RequestOptions(path: '/users/details'));
+    final response = await client.get(RequestOptions(path: '/users/details'));
 
-    // if (response.data != null) {
-    //   final json = response.data as Map<String, dynamic>;
-    //   return UserDetailsModel.fromJson(json);
-    // } else {
-    //   throw ServerException();
-    // }
-
-    return UserDetailsModel(
-      firstName: 'firstName',
-      lastName: 'lastName',
-      birthDate: 972327869000,
-      phone: null,
-      dialCode: null,
-      level: Levels.beginner,
-      country: 'FR',
-      language: 'fr',
-      boats: [],
-      profilePhoto: null,
-      hasVerifiedIdentity: false,
-      bankInformation: null,
-    );
+    if (response.data != null) {
+      final json = response.data as Map<String, dynamic>;
+      return UserDetailsModel.fromJson(json);
+    } else {
+      throw ServerException();
+    }
   }
 
   @override
   Future<void> sendConfirmationSms(String dialCode, String phone) async {
-    await Future.delayed(const Duration(seconds: 1));
+    try {
+      final formData = {
+        'phone': phone,
+        'dialCode': dialCode,
+      };
+
+      final response = await client.post(RequestOptions(path: '/users/phone/sendVerificationCode', data: formData));
+      print(response);
+    } on Exception catch (_) {
+      throw ServerException();
+    }
+  }
+
+  @override
+  Future<void> sendEmailConfirmation() async {
+    try {
+      await client.post(RequestOptions(path: '/users/email/sendEmailConfirmation'));
+    } on Exception catch (_) {
+      throw ServerException();
+    }
   }
 }

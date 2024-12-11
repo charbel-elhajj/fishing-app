@@ -24,4 +24,4 @@ class DisplayingMissingInformation extends PublishMandatoryInformationState {
   List<Object> get props => [emailVerified, hasPhone, hasBoat];
 }
 
-class TransitionningToIntegrationView extends PublishMandatoryInformationState {}
+class TransitioningToIntegrationView extends PublishMandatoryInformationState {}

@@ -72,7 +72,6 @@ import 'package:click_and_fish/features/signup/data/data_sources/signup_local_da
 import 'package:click_and_fish/features/signup/data/data_sources/signup_remote_data_source.dart';
 import 'package:click_and_fish/features/signup/data/repositories/signup_repository_impl.dart';
 import 'package:click_and_fish/features/signup/domain/repositories/signup_repository.dart';
-import 'package:click_and_fish/features/signup/domain/usecases/check_phone_exists.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/request_signup.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user.dart';
 import 'package:click_and_fish/features/signup/domain/usecases/retrieve_user_details.dart';
@@ -232,7 +231,6 @@ Future<void> init() async {
 
   // Use cases
   GetIt.I.registerLazySingleton(() => DetectCountry(locationService: GetIt.I()));
-  GetIt.I.registerLazySingleton(() => CheckPhoneExists(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendPhoneConfirmation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => RequestSignup(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchPreviousSearch(repository: GetIt.I()));
@@ -250,7 +248,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => SigninWithGoogle(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SigninWithFacebook(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(() => DeleteAccount(authenticationService: GetIt.I(), profileRepository: GetIt.I()));
-  GetIt.I.registerLazySingleton(() => SendEmailConfirmation(authenticationService: GetIt.I()));
+  GetIt.I.registerLazySingleton(() => SendEmailConfirmation(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SendConfirmationSms(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => FetchBoatTypes(repository: GetIt.I()));
   GetIt.I.registerLazySingleton(() => SubmitBoat(repository: GetIt.I()));
@@ -341,7 +339,7 @@ Future<void> init() async {
     () => HttpClientService(
       url: apiUrl,
       authenticationService: GetIt.I(),
-      inteterceptors: [GetIt.I<HttpInterceptor>()],
+      interceptors: [GetIt.I<HttpInterceptor>()],
     ),
   );
   GetIt.I.registerLazySingleton(LocalStorageService.new);

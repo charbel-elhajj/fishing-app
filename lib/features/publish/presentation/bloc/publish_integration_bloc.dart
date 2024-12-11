@@ -28,17 +28,15 @@ class PublishIntegrationBloc extends Bloc<PublishIntegrationEvent, PublishIntegr
       if (_hasMandatoryInformation) {
         if (_hasOptionalInformation) {
           if (_hasBankInformation) {
-            emit(TransitionningToPublishInformation());
+            emit(TransitioningToPublishInformation());
           } else {
-            // TODO: replace by actual redirection
-            emit(TransitionningToPublishInformation());
-            // emit(TransitionningToBankInformationForm());
+            emit(TransitioningToPublishInformation());
           }
         } else {
-          emit(TransitionningToOptionalInformationForm());
+          emit(TransitioningToOptionalInformationForm());
         }
       } else {
-        emit(TransitionningToMandatoryInformationForm());
+        emit(TransitioningToMandatoryInformationForm());
       }
     } else {
       redirectionCubit.restartApp();
@@ -46,7 +44,7 @@ class PublishIntegrationBloc extends Bloc<PublishIntegrationEvent, PublishIntegr
   }
 
   bool get _hasMandatoryInformation =>
-      authenticationService.isEmailVerified && _userDetails.hasPhoneNumber && _userDetails.boats.isNotEmpty;
+      authenticationService.isEmailVerified && _userDetails.hasPhoneNumber && _userDetails.hasBoats;
 
   bool get _hasOptionalInformation => _userDetails.profilePhoto != null && _userDetails.hasVerifiedIdentity;
   bool get _hasBankInformation => _userDetails.bankInformation != null;

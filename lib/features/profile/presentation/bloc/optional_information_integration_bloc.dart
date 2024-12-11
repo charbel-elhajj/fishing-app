@@ -20,9 +20,9 @@ class OptionalInformationIntegrationBloc
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<OptionalInformationIntegrationState> emit) {
     if (_userDetails.profilePhoto == null) {
-      emit(TransitionningToProfilePicture());
+      emit(TransitioningToProfilePicture());
     } else if (!_userDetails.hasVerifiedIdentity) {
-      emit(TransitionningToIdVerification());
+      emit(TransitioningToIdVerification());
     } else {
       emit(InfoComplete());
     }

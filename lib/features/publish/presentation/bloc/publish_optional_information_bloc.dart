@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/cubits/user_cubit.dart';
 import 'package:click_and_fish/core/entities/user_details.dart';
+import 'package:click_and_fish/core/usecases/usecase.dart';
 import 'package:click_and_fish/features/publish/domain/usecases/check_optional_information.dart';
 import 'package:click_and_fish/features/publish/domain/usecases/mark_optional_information.dart';
 import 'package:equatable/equatable.dart';
@@ -26,13 +27,12 @@ class PublishOptionalInformationBloc extends Bloc<PublishOptionalInformationEven
   final CheckOptionalInformation checkOptionalInformation;
   final MarkOptionalInformation markOptionalInformation;
 
-  FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<PublishOptionalInformationState> emit) {
+  FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<PublishOptionalInformationState> emit) async {
     emit(PublishOptionalInformationInitial());
-    // TODO: add checking and marking flag mechanism
-    // await markOptionalInformation(NoParams());
+    await markOptionalInformation(NoParams());
     if (userCubit.state is UserLoggedIn) {
       if (_isComplete) {
-        emit(TransitionningToIntegrationView());
+        emit(TransitioningToIntegrationView());
       } else {
         emit(
           DisplayingMissingInformation(

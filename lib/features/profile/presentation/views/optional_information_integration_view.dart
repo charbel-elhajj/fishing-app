@@ -18,12 +18,12 @@ class OptionalInformationIntegrationView extends StatelessWidget {
       create: (context) => getIt<OptionalInformationIntegrationBloc>()..add(PageLoaded()),
       child: BlocListener<OptionalInformationIntegrationBloc, OptionalInformationIntegrationState>(
         listener: (context, state) {
-          if (state is TransitionningToProfilePicture) {
+          if (state is TransitioningToProfilePicture) {
             Navigator.of(context).pushReplacementNamed(
               ProfilePictureInputView.routeName,
               arguments: [ProfilePictureUpdateSource.optionInfo],
             );
-          } else if (state is TransitionningToIdVerification) {
+          } else if (state is TransitioningToIdVerification) {
             Navigator.of(context).pushReplacementNamed(
               IdentityVerificationView.routeName,
               arguments: [IdentityProofSubmissionProofSource.optionInfo],

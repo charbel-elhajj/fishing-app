@@ -23,12 +23,20 @@ class EmailConfirmationBloc extends Bloc<EmailConfirmationEvent, EmailConfirmati
   final SendEmailConfirmation sendEmailConfirmation;
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<EmailConfirmationState> emit) {
+    sendEmailConfirmation(NoParams());
     final email = authenticationService.email;
 
     emit(EmailConfirmationShowingForm(email: email));
   }
 
-  FutureOr<void> _onButtonPushed(ButtonPushed event, Emitter<EmailConfirmationState> emit) {}
+  FutureOr<void> _onButtonPushed(ButtonPushed event, Emitter<EmailConfirmationState> emit) async {
+    await authenticationService.refreshToken();
+    final isVerified = await authenticationService.isEmailVerified;
+
+    if (isVerified) {
+      emit(EmailConfirmed());
+    }
+  }
 
   FutureOr<void> _onResendEmailPushed(ResendEmailPushed event, Emitter<EmailConfirmationState> emit) async {
     final currentState = state as EmailConfirmationShowingForm;

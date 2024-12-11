@@ -46,11 +46,9 @@ class PhoneConfirmationBloc extends Bloc<PhoneConfirmationEvent, PhoneConfirmati
           (l) => emit(PhoneConfirmationFailure(
             dialCode: dialCode,
             phone: phone,
-            error: 'server',
+            error: 'incorrect',
           )),
-          (r) => r
-              ? emit(PhoneConfirmationSuccess(dialCode: dialCode, phone: phone))
-              : emit(PhoneConfirmationFailure(dialCode: dialCode, phone: phone, error: 'incorrect')),
+          (r) => emit(PhoneConfirmationSuccess(dialCode: dialCode, phone: phone)),
         );
       } else {
         emit(PhoneConfirmationFailure(dialCode: dialCode, phone: phone));

@@ -9,7 +9,7 @@ class ConnectionMethodState extends Equatable {
 
 class ConnectionLoading extends ConnectionMethodState {}
 
-class Transitionning extends ConnectionMethodState {}
+class Transitioning extends ConnectionMethodState {}
 
 class ConnectionMethodInitial extends ConnectionMethodState {
   final String action;

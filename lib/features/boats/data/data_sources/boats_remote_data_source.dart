@@ -1,6 +1,9 @@
+import 'package:click_and_fish/core/error/exceptions.dart';
 import 'package:click_and_fish/core/models/boat_request_model.dart';
 import 'package:click_and_fish/core/models/boat_type_model.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
+import 'package:click_and_fish/core/utils/convert_to_multipart_file.dart';
+import 'package:dio/dio.dart';
 
 abstract class BoatsRemoteDataSource {
   Future<List<BoatTypeModel>> fetchBoatTypes();
@@ -15,19 +18,25 @@ class BoatsRemoteDataSourceImpl implements BoatsRemoteDataSource {
 
   @override
   Future<List<BoatTypeModel>> fetchBoatTypes() async {
-    await Future.delayed(Duration(seconds: 1));
+    final response = await client.get(RequestOptions(path: '/boats/types'));
 
-    return [
-      BoatTypeModel(id: '1', displayName: 'Semi rigide'),
-      BoatTypeModel(id: '2', displayName: 'Coque open'),
-      BoatTypeModel(id: '3', displayName: 'Coque cabine'),
-      BoatTypeModel(id: '4', displayName: 'Barque'),
-      BoatTypeModel(id: '5', displayName: 'Voilier'),
-    ];
+    if (response.data != null) {
+      final jsonList = response.data as List;
+
+      return jsonList.map((e) => e as BoatTypeModel).toList();
+    } else {
+      throw ServerException();
+    }
   }
 
   @override
   Future<void> submitBoat(BoatRequestModel request) async {
-    await Future.delayed(const Duration(seconds: 2));
+    final data = request.toJson();
+    data['photos'] = request.photos?.map(convertToMultipartFile).toList();
+
+    await client.post(RequestOptions(
+      path: '/boats/',
+      data: data,
+    ));
   }
 }

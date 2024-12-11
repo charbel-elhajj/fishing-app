@@ -17,22 +17,11 @@ class SignupRepositoryImpl implements SignupRepository {
   });
 
   @override
-  Future<Either<Failure, bool>> checkPhoneExitance(String phoneNumber) async {
+  Future<Either<Failure, Null>> sendPhoneConfirmation(String dialCode, String phone, String code) async {
     try {
-      final result = await remoteDataSource.checkPhoneExitance(phoneNumber);
+      await remoteDataSource.sendPhoneConfirmation(dialCode, phone, code);
 
-      return Right(result);
-    } on Exception catch (_) {
-      return Left(ServerFailure());
-    }
-  }
-
-  @override
-  Future<Either<Failure, bool>> sendPhoneConfirmation(String dialCode, String phone, String code) async {
-    try {
-      final result = await remoteDataSource.sendPhoneConfirmation(dialCode, phone, code);
-
-      return Right(result);
+      return Right(null);
     } on Exception catch (_) {
       return Left(ServerFailure());
     }
@@ -75,6 +64,17 @@ class SignupRepositoryImpl implements SignupRepository {
   Future<Either<Failure, Null>> sendConfirmationSms(String dialCode, String phone) async {
     try {
       await remoteDataSource.sendConfirmationSms(dialCode, phone);
+
+      return Right(null);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Null>> sendEmailConfirmation() async {
+    try {
+      await remoteDataSource.sendEmailConfirmation();
 
       return Right(null);
     } on Exception catch (_) {

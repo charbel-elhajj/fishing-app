@@ -7,7 +7,7 @@ part 'trip_request_model.g.dart';
 @JsonSerializable()
 class TripRequestModel {
   final String? boatId;
-  final AddressRequestModel? address;
+  final String? placeId;
   final int? startTime;
   final int? endTime;
   final List<String>? fishingTypes;
@@ -25,7 +25,7 @@ class TripRequestModel {
 
   TripRequestModel({
     required this.boatId,
-    required this.address,
+    required this.placeId,
     required this.startTime,
     required this.endTime,
     required this.fishingTypes,

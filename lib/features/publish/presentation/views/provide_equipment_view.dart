@@ -3,7 +3,7 @@ import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/widgets/custom_divider.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/selection_list_tile.dart';
-import 'package:click_and_fish/features/publish/presentation/views/max_children_input_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/equipment_pricing_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/trip_publish_form_verification_view.dart';
 import 'package:flutter/material.dart';
 
@@ -33,7 +33,7 @@ class ProvideEquipmentView extends StatelessWidget {
               title: 'provide_equipment.yes'.tr(context),
               onTap: () {
                 final updatedRequest = request.copyWith(providesEquipment: true);
-                Navigator.of(context).pushNamed(MaxChildrenInputView.routeName, arguments: [updatedRequest]);
+                Navigator.of(context).pushNamed(EquipmentPricingView.routeName, arguments: [updatedRequest]);
               },
             ),
             const CustomDivider(),

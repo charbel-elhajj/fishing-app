@@ -28,7 +28,7 @@ class AgreementsBloc extends Bloc<AgreementsEvent, AgreementsState> {
       );
 
       final currentState = state;
-      emit(Transitionning());
+      emit(Transitioning());
       emit(currentState);
     }
   }

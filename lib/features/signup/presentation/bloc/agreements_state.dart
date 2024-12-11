@@ -7,7 +7,7 @@ class AgreementsState extends Equatable {
   List<Object> get props => [];
 }
 
-class Transitionning extends AgreementsState {}
+class Transitioning extends AgreementsState {}
 
 class AgreementsSubmittingChoice extends AgreementsState {
   final bool hasSubscribedToNewsLetter;

@@ -9,10 +9,10 @@ class PublishIntegrationState extends Equatable {
 
 class PublishIntegrationInitial extends PublishIntegrationState {}
 
-class TransitionningToMandatoryInformationForm extends PublishIntegrationState {}
+class TransitioningToMandatoryInformationForm extends PublishIntegrationState {}
 
-class TransitionningToOptionalInformationForm extends PublishIntegrationState {}
+class TransitioningToOptionalInformationForm extends PublishIntegrationState {}
 
-class TransitionningToBankInformationForm extends PublishIntegrationState {}
+class TransitioningToBankInformationForm extends PublishIntegrationState {}
 
-class TransitionningToPublishInformation extends PublishIntegrationState {}
+class TransitioningToPublishInformation extends PublishIntegrationState {}

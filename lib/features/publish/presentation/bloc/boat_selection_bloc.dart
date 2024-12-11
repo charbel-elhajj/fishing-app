@@ -21,7 +21,7 @@ class BoatSelectionBloc extends Bloc<BoatSelectionEvent, BoatSelectionState> {
   final UserCubit userCubit;
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<BoatSelectionState> emit) {
-    emit(ChoosingBoat(boats: _userDetails.boats));
+    emit(ChoosingBoat(boats: _userDetails.boats ?? []));
   }
 
   FutureOr<void> _onBoatSelected(BoatSelected event, Emitter<BoatSelectionState> emit) {

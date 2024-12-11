@@ -1,6 +1,8 @@
+import 'package:click_and_fish/core/error/exceptions.dart';
 import 'package:click_and_fish/core/models/trip_request_model.dart';
 import 'package:click_and_fish/core/models/trip_type_model.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
+import 'package:dio/dio.dart';
 
 abstract class PublishRemoteDataSource {
   Future<List<TripTypeModel>> fetchFishingTypes();
@@ -17,20 +19,25 @@ class PublishRemoteDataSourceImpl implements PublishRemoteDataSource {
 
   @override
   Future<List<TripTypeModel>> fetchFishingTypes() async {
-    await Future.delayed(const Duration(seconds: 1));
+    final response = await client.get(RequestOptions(path: '/trips/types'));
 
-    return [
-      TripTypeModel(id: '1', displayName: 'Pêche au leurre, traine'),
-      TripTypeModel(id: '2', displayName: 'Pêche à la ligne'),
-      TripTypeModel(id: '3', displayName: 'Pêche au thon'),
-      TripTypeModel(id: '4', displayName: 'Pêche au calamar'),
-      TripTypeModel(id: '5', displayName: 'Chasse sous marine'),
-    ];
+    if (response.data != null) {
+      final jsonList = response.data as List;
+
+      return jsonList.map((e) => e as TripTypeModel).toList();
+    } else {
+      throw ServerException();
+    }
   }
 
   @override
   Future<void> submitTripForm(TripRequestModel request) async {
-    await Future.delayed(const Duration(seconds: 1));
+    final data = request.toJson();
+
+    await client.post(RequestOptions(
+      path: '/trips/',
+      data: data,
+    ));
   }
 
   @override

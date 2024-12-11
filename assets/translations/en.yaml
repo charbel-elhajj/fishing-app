@@ -316,8 +316,8 @@ publish_info:
   mid_shore:
     title: "Mid-shore : "
     body: "Between 6 and 60 miles from a shelter"
-  cta: "Publier a Sortie"
-  submit_cta: "Publier the Sortie"
+  cta: "Publish a Trip"
+  submit_cta: "Publish the Trip"
   conditions: "I certify that I have the necessary safety equipment for the trip I intend to publish."
   error_dialog:
     content: "An error occured while publishing your trip. Please try again later."
@@ -562,3 +562,8 @@ publish_feedback:
 feedback_success:
   title: "Thank you for your help!\nYour feedback will be processed by our team."
   cta: "Finish"
+
+equipment_pricing:
+  title: "Free or paid?"
+  free: "Free"
+  paid: "Paid"

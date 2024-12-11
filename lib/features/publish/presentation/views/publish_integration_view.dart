@@ -19,12 +19,12 @@ class PublishIntegrationView extends StatelessWidget {
         create: (context) => getIt<PublishIntegrationBloc>()..add(PageLoaded()),
         child: BlocListener<PublishIntegrationBloc, PublishIntegrationState>(
           listener: (context, state) {
-            if (state is TransitionningToMandatoryInformationForm) {
+            if (state is TransitioningToMandatoryInformationForm) {
               Navigator.pushReplacementNamed(context, PublishMandatoryInformationView.routeName);
-            } else if (state is TransitionningToOptionalInformationForm) {
+            } else if (state is TransitioningToOptionalInformationForm) {
               Navigator.pushReplacementNamed(context, PublishOptionalInformationView.routeName);
-            } else if (state is TransitionningToBankInformationForm) {
-            } else if (state is TransitionningToPublishInformation) {
+            } else if (state is TransitioningToBankInformationForm) {
+            } else if (state is TransitioningToPublishInformation) {
               Navigator.pushReplacementNamed(context, PublishInformationView.routeName);
             }
           },

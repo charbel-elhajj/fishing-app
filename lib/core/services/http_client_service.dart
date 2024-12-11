@@ -13,17 +13,17 @@ class HttpClientService {
     required this.authenticationService,
     this.userAgent,
     this.locale,
-    List<Interceptor> inteterceptors = const [],
+    List<Interceptor> interceptors = const [],
   }) : httpClient = Dio(
           BaseOptions(
             baseUrl: url,
           ),
-        )..interceptors.addAll(inteterceptors);
+        )..interceptors.addAll(interceptors);
 
-  Future<Options> _generateRequestionOptions(RequestOptions config) async {
-    final jwt = await _validAccesToken;
+  Future<Options> _generateRequestOptions(RequestOptions config) async {
+    final jwt = await _validAccessToken;
     if (await jwt != null) {
-      config.headers['Authorization'] = 'Bearer ${jwt!}';
+      config.headers['Authorization'] = 'Bearer $jwt';
     }
 
     if (userAgent != null) {
@@ -41,7 +41,7 @@ class HttpClientService {
     return httpClient.post(
       config.path,
       data: config.data,
-      options: await _generateRequestionOptions(config),
+      options: await _generateRequestOptions(config),
     );
   }
 
@@ -49,7 +49,7 @@ class HttpClientService {
     return httpClient.patch(
       config.path,
       data: config.data,
-      options: await _generateRequestionOptions(config),
+      options: await _generateRequestOptions(config),
     );
   }
 
@@ -57,14 +57,14 @@ class HttpClientService {
     return httpClient.put(
       config.path,
       data: config.data,
-      options: await _generateRequestionOptions(config),
+      options: await _generateRequestOptions(config),
     );
   }
 
   Future<Response> get(RequestOptions config) async {
     return httpClient.get(
       config.path,
-      options: await _generateRequestionOptions(config),
+      options: await _generateRequestOptions(config),
     );
   }
 
@@ -72,9 +72,9 @@ class HttpClientService {
     return httpClient.delete(
       config.path,
       data: config.data,
-      options: await _generateRequestionOptions(config),
+      options: await _generateRequestOptions(config),
     );
   }
 
-  Future<String?> get _validAccesToken => authenticationService.getValidAccessToken();
+  Future<String?> get _validAccessToken => authenticationService.getValidAccessToken();
 }

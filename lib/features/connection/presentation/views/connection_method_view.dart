@@ -27,7 +27,7 @@ class ConnectionMethodView extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: BlocListener<ConnectionMethodBloc, ConnectionMethodState>(
             listener: (context, state) {
-              if (state is Transitionning) {
+              if (state is Transitioning) {
                 Navigator.pushNamedAndRemoveUntil(context, SignupIntegrationView.routeName, (_) => false);
               }
             },

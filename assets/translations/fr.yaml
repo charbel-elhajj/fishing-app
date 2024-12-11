@@ -562,3 +562,8 @@ publish_feedback:
 feedback_success:
   title: "Merci pour votre aide!\nVotre retour va être analysé par notre équipe."
   cta: "Terminer"
+
+equipment_pricing:
+  title: "Gratuit ou payant ?"
+  free: "Gratuit"
+  paid: "Payant"

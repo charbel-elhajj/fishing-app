@@ -10,7 +10,7 @@ class TripAddressState extends Equatable {
 class Loading extends TripAddressState {}
 
 class ShowingSearchResults extends TripAddressState {
-  final List<Address> addresses;
+  final List<AddressPrediction> addresses;
   final TripRequest request;
 
   ShowingSearchResults({

@@ -22,7 +22,7 @@ class AgreementsView extends StatelessWidget {
       create: (context) => getIt<AgreementsBloc>(),
       child: BlocListener<AgreementsBloc, AgreementsState>(
         listener: (context, state) {
-          if (state is Transitionning) {
+          if (state is Transitioning) {
             Navigator.of(context).pushNamed(PhoneNumberView.routeName, arguments: [PhoneNumberInputSource.signup]);
           }
         },

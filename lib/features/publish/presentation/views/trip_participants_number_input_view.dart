@@ -16,7 +16,7 @@ class TripParticipantsNumberInputView extends StatelessWidget {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
     final request = args?[0] as TripRequest;
     final userDetails = (BlocProvider.of<UserCubit>(context).state as UserLoggedIn).userDetails;
-    final boat = userDetails.boats.where((boat) => boat.id == request.boatId).first;
+    final boat = userDetails.boats!.where((boat) => boat.id == request.boatId).first;
     final maxSeats = boat.nbSeats - 1;
 
     return Scaffold(

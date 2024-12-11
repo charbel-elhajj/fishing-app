@@ -139,9 +139,7 @@ class AuthenticationService {
 
   void _deleteToken() {
     jwt = null;
-    localStorageService.delete(accessTokenKey);
-    localStorageService.delete(refreshTokenKey);
-    localStorageService.delete(idTokenKey);
+    localStorageService.deleteAll();
   }
 
   Map<String, dynamic> _parseJwt(String token) {
@@ -220,15 +218,13 @@ class AuthenticationService {
   }
 
   bool get isEmailVerified {
-    return true;
-    // TODO: remove mock
-    // if (jwt != null) {
-    //   final decodedToken = _parseJwt(jwt!);
+    if (jwt != null) {
+      final decodedToken = _parseJwt(jwt!);
 
-    //   return decodedToken['email_verified'] ?? false;
-    // } else {
-    //   return false;
-    // }
+      return decodedToken['email_verified'] ?? false;
+    } else {
+      return false;
+    }
   }
 
   String? get email {

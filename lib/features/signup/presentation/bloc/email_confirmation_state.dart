@@ -9,6 +9,8 @@ class EmailConfirmationState extends Equatable {
 
 class Loading extends EmailConfirmationState {}
 
+class EmailConfirmed extends EmailConfirmationState {}
+
 class EmailConfirmationShowingForm extends EmailConfirmationState {
   final String? email;
   final bool hasError;

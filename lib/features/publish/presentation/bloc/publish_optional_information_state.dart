@@ -22,4 +22,4 @@ class DisplayingMissingInformation extends PublishOptionalInformationState {
   List<Object> get props => [hasPhoto, isVerified];
 }
 
-class TransitionningToIntegrationView extends PublishOptionalInformationState {}
+class TransitioningToIntegrationView extends PublishOptionalInformationState {}

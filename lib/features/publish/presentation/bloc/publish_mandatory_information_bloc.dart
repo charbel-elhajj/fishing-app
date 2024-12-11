@@ -26,13 +26,13 @@ class PublishMandatoryInformationBloc extends Bloc<PublishMandatoryInformationEv
     emit(PublishMandatoryInformationInitial());
     if (userCubit.state is UserLoggedIn) {
       if (_isComplete) {
-        emit(TransitionningToIntegrationView());
+        emit(TransitioningToIntegrationView());
       } else {
         emit(
           DisplayingMissingInformation(
             emailVerified: authenticationService.isEmailVerified,
             hasPhone: _userDetails.hasPhoneNumber,
-            hasBoat: _userDetails.boats.isNotEmpty,
+            hasBoat: _userDetails.hasBoats,
           ),
         );
       }
@@ -42,6 +42,5 @@ class PublishMandatoryInformationBloc extends Bloc<PublishMandatoryInformationEv
   }
 
   UserDetails get _userDetails => (userCubit.state as UserLoggedIn).userDetails;
-  bool get _isComplete =>
-      authenticationService.isEmailVerified && _userDetails.hasPhoneNumber && _userDetails.boats.isNotEmpty;
+  bool get _isComplete => authenticationService.isEmailVerified && _userDetails.hasPhoneNumber && _userDetails.hasBoats;
 }

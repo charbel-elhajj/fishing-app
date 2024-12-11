@@ -20,7 +20,7 @@ class SearchRequested extends TripAddressEvent {
 }
 
 class AddressSelected extends TripAddressEvent {
-  final Address address;
+  final AddressPrediction address;
 
   AddressSelected(this.address);
 }

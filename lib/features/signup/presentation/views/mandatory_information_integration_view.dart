@@ -19,19 +19,19 @@ class MandatoryInformationIntegrationView extends StatelessWidget {
       create: (context) => getIt<MandatoryInformationIntegrationBloc>()..add(PageLoaded()),
       child: BlocListener<MandatoryInformationIntegrationBloc, MandatoryInformationIntegrationState>(
         listener: (context, state) {
-          if (state is TransitionningToEmail) {
+          if (state is TransitioningToEmail) {
             Navigator.pushReplacementNamed(
               context,
               EmailConfirmationView.routeName,
               arguments: [EmailConfirmationSource.mandatoryInfo],
             );
-          } else if (state is TransitionningToPhone) {
+          } else if (state is TransitioningToPhone) {
             Navigator.pushReplacementNamed(
               context,
               PhoneNumberView.routeName,
               arguments: [PhoneNumberInputSource.mandatoryInfo],
             );
-          } else if (state is TransitionningToBoat) {
+          } else if (state is TransitioningToBoat) {
             Navigator.pushReplacementNamed(
               context,
               BoatTypeSelectionView.routeName,

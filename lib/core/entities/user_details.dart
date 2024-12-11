@@ -12,7 +12,7 @@ class UserDetails extends Equatable {
   final Levels level;
   final String country;
   final String language;
-  final List<Boat> boats;
+  final List<Boat>? boats;
   final String? profilePhoto;
   final bool hasVerifiedIdentity;
   final BankInformation? bankInformation;
@@ -49,4 +49,6 @@ class UserDetails extends Equatable {
       ];
 
   bool get hasPhoneNumber => phone != null && dialCode != null;
+
+  bool get hasBoats => boats?.isNotEmpty ?? false;
 }

@@ -61,7 +61,7 @@ class ConnectionMethodBloc extends Bloc<ConnectionMethodEvent, ConnectionMethodS
 
     result.fold(
       (l) => emit(currentState),
-      (r) => emit(Transitionning()),
+      (r) => emit(Transitioning()),
     );
   }
 }

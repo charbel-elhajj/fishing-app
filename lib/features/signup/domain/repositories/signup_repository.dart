@@ -5,9 +5,9 @@ import 'package:click_and_fish/core/entities/user_request.dart';
 import 'package:click_and_fish/core/error/failures.dart';
 
 abstract class SignupRepository {
-  Future<Either<Failure, bool>> checkPhoneExitance(String phone);
+  Future<Either<Failure, Null>> sendPhoneConfirmation(String dialCode, String phone, String code);
 
-  Future<Either<Failure, bool>> sendPhoneConfirmation(String dialCode, String phone, String code);
+  Future<Either<Failure, Null>> sendEmailConfirmation();
 
   Future<Either<Failure, Null>> requestSignup(UserRequest request);
 

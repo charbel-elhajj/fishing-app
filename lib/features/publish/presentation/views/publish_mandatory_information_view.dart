@@ -24,7 +24,7 @@ class PublishMandatoryInformationView extends StatelessWidget {
           create: (context) => getIt<PublishMandatoryInformationBloc>()..add(PageLoaded()),
           child: BlocListener<PublishMandatoryInformationBloc, PublishMandatoryInformationState>(
             listener: (context, state) {
-              if (state is TransitionningToIntegrationView) {
+              if (state is TransitioningToIntegrationView) {
                 Navigator.of(context).pushReplacementNamed(PublishIntegrationView.routeName);
               }
             },
