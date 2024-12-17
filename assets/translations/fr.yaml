@@ -567,3 +567,17 @@ equipment_pricing:
   title: "Gratuit ou payant ?"
   free: "Gratuit"
   paid: "Payant"
+
+boat_type: 
+  semi_rigid: "Semi rigide"
+  open_shell: "Coque open"
+  cabin_hull: "Coque cabine"
+  barque: "Barque"
+  sail_boat: "Voilier"
+
+trip_type: 
+  lure_fishing: "Pêche au leurre, traîne"
+  line_fishing: "Pêche à la ligne"
+  tuna_fishing: "Pêche au thon"
+  squid_fishing: "Pêche au calamar"
+  underwater_hunting: "Chasse sous marine"

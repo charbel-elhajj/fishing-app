@@ -8,9 +8,7 @@ part of 'trip_request_model.dart';
 
 TripRequestModel _$TripRequestModelFromJson(Map json) => TripRequestModel(
       boatId: json['boatId'] as String?,
-      address: json['address'] == null
-          ? null
-          : AddressRequestModel.fromJson(Map<String, dynamic>.from(json['address'] as Map)),
+      placeId: json['placeId'] as String?,
       startTime: (json['startTime'] as num?)?.toInt(),
       endTime: (json['endTime'] as num?)?.toInt(),
       fishingTypes: (json['fishingTypes'] as List<dynamic>?)?.map((e) => e as String).toList(),
@@ -27,7 +25,7 @@ TripRequestModel _$TripRequestModelFromJson(Map json) => TripRequestModel(
 
 Map<String, dynamic> _$TripRequestModelToJson(TripRequestModel instance) => <String, dynamic>{
       'boatId': instance.boatId,
-      'address': instance.address?.toJson(),
+      'placeId': instance.placeId,
       'startTime': instance.startTime,
       'endTime': instance.endTime,
       'fishingTypes': instance.fishingTypes,

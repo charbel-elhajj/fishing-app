@@ -8,7 +8,7 @@ part 'trip_type_model.g.dart';
 class TripTypeModel extends TripType {
   TripTypeModel({
     required super.id,
-    required super.displayName,
+    required super.translationKey,
   });
 
   factory TripTypeModel.fromJson(Map<String, dynamic> json) {

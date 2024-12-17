@@ -76,7 +76,7 @@ class FishingTypeSelectionView extends StatelessWidget {
                 onValueChanged: (type, value) {
                   BlocProvider.of<FishingTypeSelectionBloc>(context).add(TypeValueChanged(type, value));
                 },
-                displayElement: (type) => type.displayName,
+                displayElement: (type) => 'trip_type.${type.translationKey}'.tr(context),
               ),
             ),
           ],

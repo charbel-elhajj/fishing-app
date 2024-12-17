@@ -567,3 +567,17 @@ equipment_pricing:
   title: "Free or paid?"
   free: "Free"
   paid: "Paid"
+
+boat_type: 
+  semi_rigid: "Semi rigid"
+  open_shell: "Open shell"
+  cabin_hull: "Cabine hull"
+  barque: "Barque"
+  sail_boat: "Sail boat"
+
+trip_type: 
+  lure_fishing: "Lure fishing"
+  line_fishing: "Line fishing"
+  tuna_fishing: "Tuna fishing"
+  squid_fishing: "Squid fishing"
+  underwater_hunting: "Underwater hunting"

@@ -1,4 +1,3 @@
-import 'package:click_and_fish/core/models/address_request_model.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:json_annotation/json_annotation.dart';
 

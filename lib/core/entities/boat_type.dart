@@ -1,9 +1,9 @@
 class BoatType {
   final String id;
-  final String displayName;
+  final String translationKey;
 
   BoatType({
     required this.id,
-    required this.displayName,
+    required this.translationKey,
   });
 }

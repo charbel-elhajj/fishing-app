@@ -15,7 +15,7 @@ class PhoneConfirmationForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController codeController;
   final PhoneConfirmationState state;
-  final maxLength = 4;
+  final maxLength = 6;
 
   @override
   Widget build(BuildContext context) {

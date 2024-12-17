@@ -66,7 +66,7 @@ class BoatTypeSelectionView extends StatelessWidget {
                           onSelection: (value) => BlocProvider.of<BoatTypeSelectionBloc>(context).add(
                             BoatTypeSelected(value),
                           ),
-                          display: (v) => v.displayName,
+                          display: (v) => 'boat_type.${v.translationKey}'.tr(context),
                           items: state.types,
                         ),
                       ),
