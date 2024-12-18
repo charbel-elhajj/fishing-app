@@ -7,7 +7,11 @@ class PublishFeedbackEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class PageLoaded extends PublishFeedbackEvent {}
+class PageLoaded extends PublishFeedbackEvent {
+  final String tripId;
+
+  PageLoaded(this.tripId);
+}
 
 class FeedbackSubmitted extends PublishFeedbackEvent {
   final String feedback;

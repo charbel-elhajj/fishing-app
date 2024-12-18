@@ -21,8 +21,11 @@ class PublishFeedbackView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final args = ModalRoute.of(context)!.settings.arguments as List?;
+    final tripId = args?[0] as String;
+
     return BlocProvider(
-      create: (context) => getIt<PublishFeedbackBloc>()..add(PageLoaded()),
+      create: (context) => getIt<PublishFeedbackBloc>()..add(PageLoaded(tripId)),
       child: Scaffold(
         body: BlocListener<PublishFeedbackBloc, PublishFeedbackState>(
           listener: (context, state) {

@@ -29,7 +29,10 @@ class PublishInformationView extends StatelessWidget {
           child: BlocListener<PublishInformationBloc, PublishInformationState>(
             listener: (context, state) {
               if (state is PublishSuccess) {
-                BlocProvider.of<RedirectionCubit>(context).navigateTo(PublishFeedbackView.routeName);
+                BlocProvider.of<RedirectionCubit>(context).navigateTo(
+                  PublishFeedbackView.routeName,
+                  arguments: [state.tripId],
+                );
               } else if (state is PublishFailure) {
                 showDialog(
                   context: context,

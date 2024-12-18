@@ -11,7 +11,11 @@ class PublishInformationInitial extends PublishInformationState {}
 
 class Loading extends PublishInformationState {}
 
-class PublishSuccess extends PublishInformationState {}
+class PublishSuccess extends PublishInformationState {
+  final String tripId;
+
+  PublishSuccess({required this.tripId});
+}
 
 class PublishFailure extends PublishInformationState {}
 

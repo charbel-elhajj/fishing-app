@@ -4,13 +4,13 @@ import 'package:dartz/dartz.dart';
 import 'package:click_and_fish/core/error/failures.dart';
 import 'package:click_and_fish/core/usecases/usecase.dart';
 
-class SubmitTripForm extends UseCase<Null, TripRequest> {
+class SubmitTripForm extends UseCase<String, TripRequest> {
   SubmitTripForm({required this.repository});
 
   final PublishRepository repository;
 
   @override
-  Future<Either<Failure, Null>> call(TripRequest params) async {
+  Future<Either<Failure, String>> call(TripRequest params) async {
     return repository.submitTripForm(params);
   }
 }

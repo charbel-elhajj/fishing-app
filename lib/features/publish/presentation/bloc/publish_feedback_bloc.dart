@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:click_and_fish/core/entities/feedback_request.dart';
+import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:click_and_fish/features/publish/domain/usecases/submit_feedback.dart';
 import 'package:confetti/confetti.dart';
 import 'package:equatable/equatable.dart';
@@ -11,7 +13,7 @@ part 'publish_feedback_state.dart';
 class PublishFeedbackBloc extends Bloc<PublishFeedbackEvent, PublishFeedbackState> {
   PublishFeedbackBloc({
     required this.submitFeedback,
-  }) : super(PublishFeedbackInitial()) {
+  }) : super(Loading()) {
     on<PageLoaded>(_onPageLoaded);
     on<FeedbackSubmitted>(_onFeedbackSubmitted);
   }
@@ -23,10 +25,10 @@ class PublishFeedbackBloc extends Bloc<PublishFeedbackEvent, PublishFeedbackStat
     controller.play();
     controller.addListener(() {
       if (controller.state == ConfettiControllerState.stoppedAndCleared) {
-        emit(PublishFeedbackInitial());
+        emit(PublishFeedbackInitial(tripId: event.tripId));
       }
     });
-    emit(ConfettiPlaying(controller));
+    emit(ConfettiPlaying(tripId: event.tripId, confettiController: controller));
   }
 
   @override
@@ -38,9 +40,15 @@ class PublishFeedbackBloc extends Bloc<PublishFeedbackEvent, PublishFeedbackStat
   }
 
   FutureOr<void> _onFeedbackSubmitted(FeedbackSubmitted event, Emitter<PublishFeedbackState> emit) async {
-    if (event.feedback.isNotEmpty) {
+    if (event.feedback.isNotEmpty && state is PublishFeedbackInitial) {
       emit(Loading());
-      await submitFeedback(event.feedback);
+      final currentState = state as PublishFeedbackInitial;
+      final request = FeedbackRequest(
+        content: event.feedback,
+        tripId: currentState.tripId,
+        feedbackScope: FeedbackScope.tripCreation,
+      );
+      await submitFeedback(request);
       emit(SubmitSuccess());
     }
   }

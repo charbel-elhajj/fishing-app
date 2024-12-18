@@ -1,3 +1,4 @@
+import 'package:click_and_fish/core/entities/feedback_request.dart';
 import 'package:click_and_fish/core/entities/trip_request.dart';
 import 'package:click_and_fish/core/entities/trip_type.dart';
 import 'package:click_and_fish/core/error/failures.dart';
@@ -10,7 +11,7 @@ abstract class PublishRepository {
 
   Future<Either<Failure, List<TripType>>> fetchFishingTypes();
 
-  Future<Either<Failure, Null>> submitTripForm(TripRequest request);
+  Future<Either<Failure, String>> submitTripForm(TripRequest request);
 
-  Future<Either<Failure, Null>> submitFeedback(String feedback);
+  Future<Either<Failure, Null>> submitFeedback(FeedbackRequest feedback);
 }

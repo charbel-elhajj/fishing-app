@@ -1,4 +1,5 @@
 import 'package:click_and_fish/core/error/failures.dart';
+import 'package:click_and_fish/core/models/feedback_request_model.dart';
 import 'package:click_and_fish/core/models/trip_request_model.dart';
 import 'package:click_and_fish/core/models/trip_type_model.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_local_data_source.dart';
@@ -49,18 +50,18 @@ class PublishRepositoryImpl implements PublishRepository {
   }
 
   @override
-  Future<Either<Failure, Null>> submitTripForm(TripRequestModel request) async {
+  Future<Either<Failure, String>> submitTripForm(TripRequestModel request) async {
     try {
-      await remoteDataSource.submitTripForm(request);
+      final id = await remoteDataSource.submitTripForm(request);
 
-      return Right(null);
+      return Right(id);
     } on Exception catch (_) {
       return Left(ServerFailure());
     }
   }
 
   @override
-  Future<Either<Failure, Null>> submitFeedback(String feedback) async {
+  Future<Either<Failure, Null>> submitFeedback(FeedbackRequestModel feedback) async {
     try {
       await remoteDataSource.submitFeedback(feedback);
 

@@ -38,7 +38,7 @@ class PublishInformationBloc extends Bloc<PublishInformationEvent, PublishInform
             emit(PublishInformationInitial());
           },
           (r) {
-            emit(PublishSuccess());
+            emit(PublishSuccess(tripId: r));
             emit(PublishInformationInitial());
           },
         );

@@ -7,16 +7,24 @@ class PublishFeedbackState extends Equatable {
   List<Object> get props => [];
 }
 
-class PublishFeedbackInitial extends PublishFeedbackState {}
+class PublishFeedbackInitial extends PublishFeedbackState {
+  final String tripId;
+
+  PublishFeedbackInitial({required this.tripId});
+}
 
 class ConfettiPlaying extends PublishFeedbackInitial {
   final ConfettiController confettiController;
-  ConfettiPlaying(this.confettiController);
+
+  ConfettiPlaying({
+    required super.tripId,
+    required this.confettiController,
+  });
 
   @override
   List<Object> get props => [confettiController];
 }
 
-class SubmitSuccess extends PublishFeedbackInitial {}
+class SubmitSuccess extends PublishFeedbackState {}
 
-class Loading extends PublishFeedbackInitial {}
+class Loading extends PublishFeedbackState {}
