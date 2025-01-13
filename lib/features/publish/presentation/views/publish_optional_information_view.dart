@@ -23,7 +23,11 @@ class PublishOptionalInformationView extends StatelessWidget {
         body: BlocProvider(
           create: (context) => getIt<PublishOptionalInformationBloc>()..add(PageLoaded()),
           child: BlocListener<PublishOptionalInformationBloc, PublishOptionalInformationState>(
-            listener: (context, state) {},
+            listener: (context, state) {
+              if (state is TransitioningToIntegrationView) {
+                Navigator.of(context).pushReplacementNamed(PublishIntegrationView.routeName);
+              }
+            },
             child: BlocBuilder<PublishOptionalInformationBloc, PublishOptionalInformationState>(
               builder: (context, state) {
                 if (state is DisplayingMissingInformation) {

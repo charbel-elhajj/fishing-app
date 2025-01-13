@@ -22,27 +22,22 @@ class PublishFeedbackBloc extends Bloc<PublishFeedbackEvent, PublishFeedbackStat
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<PublishFeedbackState> emit) {
     final controller = ConfettiController(duration: const Duration(seconds: 2));
+    emit(PublishFeedbackInitial(tripId: event.tripId, confettiController: controller));
     controller.play();
-    controller.addListener(() {
-      if (controller.state == ConfettiControllerState.stoppedAndCleared) {
-        emit(PublishFeedbackInitial(tripId: event.tripId));
-      }
-    });
-    emit(ConfettiPlaying(tripId: event.tripId, confettiController: controller));
   }
 
   @override
   Future<void> close() {
-    if (state is ConfettiPlaying) {
-      (state as ConfettiPlaying).confettiController.dispose();
+    if (state is PublishFeedbackInitial) {
+      (state as PublishFeedbackInitial).confettiController.dispose();
     }
     return super.close();
   }
 
   FutureOr<void> _onFeedbackSubmitted(FeedbackSubmitted event, Emitter<PublishFeedbackState> emit) async {
     if (event.feedback.isNotEmpty && state is PublishFeedbackInitial) {
-      emit(Loading());
       final currentState = state as PublishFeedbackInitial;
+      emit(Loading());
       final request = FeedbackRequest(
         content: event.feedback,
         tripId: currentState.tripId,

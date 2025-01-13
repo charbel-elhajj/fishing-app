@@ -33,8 +33,7 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
         'code': code,
       };
 
-      final response = await client.post(RequestOptions(path: '/users/phone/verify', data: formData));
-      print(response);
+      await client.post(RequestOptions(path: '/users/phone/verify', data: formData));
     } on Exception catch (_) {
       throw ServerException();
     }
@@ -82,8 +81,7 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
         'dialCode': dialCode,
       };
 
-      final response = await client.post(RequestOptions(path: '/users/phone/sendVerificationCode', data: formData));
-      print(response);
+      await client.post(RequestOptions(path: '/users/phone/sendVerificationCode', data: formData));
     } on Exception catch (_) {
       throw ServerException();
     }

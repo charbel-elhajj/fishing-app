@@ -28,8 +28,17 @@ class PublishOptionalInformationBloc extends Bloc<PublishOptionalInformationEven
   final MarkOptionalInformation markOptionalInformation;
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<PublishOptionalInformationState> emit) async {
-    emit(PublishOptionalInformationInitial());
+    final result = await checkOptionalInformation(NoParams());
     await markOptionalInformation(NoParams());
+
+    result.fold(
+      (l) => _redirectToOptionalInformationForm(emit),
+      (r) => r ? emit(TransitioningToIntegrationView()) : _redirectToOptionalInformationForm(emit),
+    );
+  }
+
+  void _redirectToOptionalInformationForm(Emitter<PublishOptionalInformationState> emit) {
+    emit(PublishOptionalInformationInitial());
     if (userCubit.state is UserLoggedIn) {
       if (_isComplete) {
         emit(TransitioningToIntegrationView());

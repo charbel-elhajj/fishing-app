@@ -86,5 +86,20 @@ class TripRequest implements TripRequestModel {
   }
 
   @override
-  Map<String, dynamic> toJson() => {};
+  Map<String, dynamic> toJson() => {
+        'boatId': this.boatId,
+        'placeId': this.placeId,
+        'startTime': this.startTime,
+        'endTime': this.endTime,
+        'fishingTypes': this.fishingTypes,
+        'description': this.description,
+        'acceptedLevels': levelToStringListNullable(this.acceptedLevels),
+        'nbSeats': this.nbSeats,
+        'seatPrice': this.seatPrice,
+        'acceptsChildren': this.acceptsChildren,
+        'maxChildren': this.maxChildren,
+        'childSeatPrice': this.childSeatPrice,
+        'providesEquipment': this.providesEquipment,
+        'equipmentPrice': this.equipmentPrice,
+      };
 }

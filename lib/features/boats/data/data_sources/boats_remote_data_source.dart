@@ -23,7 +23,7 @@ class BoatsRemoteDataSourceImpl implements BoatsRemoteDataSource {
     if (response.data != null) {
       final jsonList = response.data as List;
 
-      return jsonList.map((e) => e as BoatTypeModel).toList();
+      return jsonList.map((e) => BoatTypeModel.fromJson(e)).toList();
     } else {
       throw ServerException();
     }
@@ -32,7 +32,7 @@ class BoatsRemoteDataSourceImpl implements BoatsRemoteDataSource {
   @override
   Future<void> submitBoat(BoatRequestModel request) async {
     final data = request.toJson();
-    data['photos'] = request.photos?.map(convertToMultipartFile).toList();
+    data.update('photos', (e) => request.photos?.map(convertToMultipartFile).toList() ?? []);
 
     await client.post(RequestOptions(
       path: '/boats/',

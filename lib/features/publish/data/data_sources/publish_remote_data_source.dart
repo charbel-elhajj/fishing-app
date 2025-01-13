@@ -2,6 +2,7 @@ import 'package:click_and_fish/core/error/exceptions.dart';
 import 'package:click_and_fish/core/models/feedback_request_model.dart';
 import 'package:click_and_fish/core/models/trip_request_model.dart';
 import 'package:click_and_fish/core/models/trip_type_model.dart';
+import 'package:click_and_fish/core/models/user_details_model.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
 import 'package:dio/dio.dart';
 
@@ -11,6 +12,8 @@ abstract class PublishRemoteDataSource {
   Future<String> submitTripForm(TripRequestModel request);
 
   Future<void> submitFeedback(FeedbackRequestModel feedback);
+
+  Future<UserDetailsModel> retrieveUserDetails();
 }
 
 class PublishRemoteDataSourceImpl implements PublishRemoteDataSource {
@@ -25,7 +28,7 @@ class PublishRemoteDataSourceImpl implements PublishRemoteDataSource {
     if (response.data != null) {
       final jsonList = response.data as List;
 
-      return jsonList.map((e) => e as TripTypeModel).toList();
+      return jsonList.map((e) => TripTypeModel.fromJson(e as Map<String, dynamic>)).toList();
     } else {
       throw ServerException();
     }
@@ -46,6 +49,18 @@ class PublishRemoteDataSourceImpl implements PublishRemoteDataSource {
       final json = response.data as Map<String, dynamic>;
 
       return json['id'] as String;
+    } else {
+      throw ServerException();
+    }
+  }
+
+  @override
+  Future<UserDetailsModel> retrieveUserDetails() async {
+    final response = await client.get(RequestOptions(path: '/users/details'));
+
+    if (response.data != null) {
+      final json = response.data as Map<String, dynamic>;
+      return UserDetailsModel.fromJson(json);
     } else {
       throw ServerException();
     }

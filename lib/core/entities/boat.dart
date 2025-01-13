@@ -3,7 +3,7 @@ import 'package:click_and_fish/core/entities/measure.dart';
 
 class Boat {
   final String id;
-  final BoatType boatType;
+  final BoatType type;
   final String brandAndModel;
   final int constructionYear;
   final Measure length;
@@ -13,7 +13,7 @@ class Boat {
 
   Boat({
     required this.id,
-    required this.boatType,
+    required this.type,
     required this.brandAndModel,
     required this.constructionYear,
     required this.length,

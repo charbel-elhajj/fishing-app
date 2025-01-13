@@ -174,6 +174,7 @@ Future<void> init() async {
       authenticationService: GetIt.I(),
       userCubit: GetIt.I(),
       redirectionCubit: GetIt.I(),
+      checkOptionalInformation: GetIt.I(),
     ),
   );
   GetIt.I.registerFactory(
@@ -195,6 +196,7 @@ Future<void> init() async {
     () => MandatoryInformationIntegrationBloc(
       authenticationService: GetIt.I(),
       userCubit: GetIt.I(),
+      retrieveUserDetails: GetIt.I(),
     ),
   );
   GetIt.I.registerFactory(
@@ -214,12 +216,13 @@ Future<void> init() async {
   GetIt.I.registerFactory(
     () => OptionalInformationIntegrationBloc(
       userCubit: GetIt.I(),
+      retrieveUserDetails: GetIt.I(),
     ),
   );
   GetIt.I.registerFactory(() => ProfilePictureInputBloc(submitProfilePicture: GetIt.I()));
   GetIt.I.registerFactory(() => IdentityVerificationBloc(userCubit: GetIt.I()));
   GetIt.I.registerFactory(() => IdentityProofUploadBloc(submitIdentityProof: GetIt.I()));
-  GetIt.I.registerFactory(() => BoatSelectionBloc(userCubit: GetIt.I()));
+  GetIt.I.registerFactory(() => BoatSelectionBloc(userCubit: GetIt.I(), retrieveUserDetails: GetIt.I()));
   GetIt.I.registerFactory(() => TripAddressBloc(searchAddress: GetIt.I()));
   GetIt.I.registerFactory(TripStartTimeBloc.new);
   GetIt.I.registerFactory(TripEndTimeBloc.new);
@@ -353,7 +356,7 @@ Future<void> init() async {
     ),
   );
   GetIt.I.registerLazySingleton(LocationService.new);
-  GetIt.I.registerLazySingleton(AddressSearchService.new);
+  GetIt.I.registerLazySingleton(() => AddressSearchService(client: GetIt.I()));
 
   //! External Dependencies
   GetIt.I.registerSingleton<FlutterAppAuth>(FlutterAppAuth());

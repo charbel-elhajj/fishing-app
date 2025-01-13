@@ -7,7 +7,8 @@ part 'boat_request_model.g.dart';
 
 @JsonSerializable()
 class BoatRequestModel {
-  final String typeId;
+  @JsonKey(fromJson: _typeFromJson, toJson: _typeToJson)
+  final String type;
   final String brandAndModel;
   final int constructionYear;
   final MeasureModel length;
@@ -17,7 +18,7 @@ class BoatRequestModel {
   final List<File>? photos;
 
   BoatRequestModel({
-    required this.typeId,
+    required this.type,
     required this.brandAndModel,
     required this.constructionYear,
     required this.length,
@@ -29,6 +30,10 @@ class BoatRequestModel {
   factory BoatRequestModel.fromJson(Map<String, dynamic> json) {
     return _$BoatRequestModelFromJson(json);
   }
+
+  static String _typeFromJson(Map<String, String> json) => json['id']!;
+
+  static Map<String, String> _typeToJson(String type) => {'id': type};
 
   Map<String, dynamic> toJson() => _$BoatRequestModelToJson(this);
 }

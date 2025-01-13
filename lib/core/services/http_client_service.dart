@@ -61,10 +61,11 @@ class HttpClientService {
     );
   }
 
-  Future<Response> get(RequestOptions config) async {
+  Future<Response> get(RequestOptions config, [Map<String, String>? queryParameters]) async {
     return httpClient.get(
       config.path,
       options: await _generateRequestOptions(config),
+      queryParameters: queryParameters,
     );
   }
 

@@ -79,20 +79,18 @@ class PublishFeedbackView extends StatelessWidget {
                             const SizedBox(height: 16.0),
                           ],
                         ),
-                        if (state is ConfettiPlaying) ...[
-                          Align(
-                            alignment: Alignment.topCenter,
-                            child: ConfettiWidget(
-                              confettiController: state.confettiController,
-                              blastDirectionality: BlastDirectionality.explosive,
-                              blastDirection: pi / 2,
-                              maxBlastForce: 3,
-                              minBlastForce: 2,
-                              emissionFrequency: 0.5,
-                              numberOfParticles: 10,
-                            ),
+                        Align(
+                          alignment: Alignment.topCenter,
+                          child: ConfettiWidget(
+                            confettiController: state.confettiController,
+                            blastDirectionality: BlastDirectionality.explosive,
+                            blastDirection: pi / 2,
+                            maxBlastForce: 3,
+                            minBlastForce: 2,
+                            emissionFrequency: 0.5,
+                            numberOfParticles: 10,
                           ),
-                        ]
+                        ),
                       ],
                     );
                   } else {

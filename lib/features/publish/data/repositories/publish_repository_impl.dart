@@ -2,6 +2,7 @@ import 'package:click_and_fish/core/error/failures.dart';
 import 'package:click_and_fish/core/models/feedback_request_model.dart';
 import 'package:click_and_fish/core/models/trip_request_model.dart';
 import 'package:click_and_fish/core/models/trip_type_model.dart';
+import 'package:click_and_fish/core/models/user_details_model.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_local_data_source.dart';
 import 'package:click_and_fish/features/publish/data/data_sources/publish_remote_data_source.dart';
 import 'package:click_and_fish/features/publish/domain/repositories/publish_repository.dart';
@@ -66,6 +67,17 @@ class PublishRepositoryImpl implements PublishRepository {
       await remoteDataSource.submitFeedback(feedback);
 
       return Right(null);
+    } on Exception catch (_) {
+      return Left(ServerFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserDetailsModel>> retrieveUserDetails() async {
+    try {
+      final response = await remoteDataSource.retrieveUserDetails();
+
+      return Right(response);
     } on Exception catch (_) {
       return Left(ServerFailure());
     }

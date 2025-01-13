@@ -16,12 +16,12 @@ class RetrieveLoginToken extends UseCase<Null, NoParams> {
       final token = await authenticationService.redirectToLogIn();
 
       if (token == null) {
-        return Left(AthenticationFailure());
+        return Left(AuthenticationFailure());
       }
 
       return Right(null);
     } on Exception catch (_) {
-      return Left(AthenticationFailure());
+      return Left(AuthenticationFailure());
     }
   }
 }

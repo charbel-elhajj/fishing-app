@@ -3,7 +3,7 @@ import 'package:click_and_fish/core/entities/measure_request.dart';
 import 'package:click_and_fish/core/models/boat_request_model.dart';
 
 class BoatRequest implements BoatRequestModel {
-  final String typeId;
+  final String type;
   final String brandAndModel;
   final int constructionYear;
   final MeasureRequest length;
@@ -12,7 +12,7 @@ class BoatRequest implements BoatRequestModel {
   final List<File>? photos;
 
   BoatRequest({
-    required this.typeId,
+    required this.type,
     required this.brandAndModel,
     required this.constructionYear,
     required this.length,
@@ -22,5 +22,13 @@ class BoatRequest implements BoatRequestModel {
   });
 
   @override
-  Map<String, dynamic> toJson() => {};
+  Map<String, dynamic> toJson() => {
+        'type': {'id': this.type},
+        'brandAndModel': this.brandAndModel,
+        'constructionYear': this.constructionYear,
+        'length': this.length.toJson(),
+        'motor': this.motor,
+        'nbSeats': this.nbSeats,
+        'photos': this.photos
+      };
 }

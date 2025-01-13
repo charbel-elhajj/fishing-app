@@ -8,7 +8,7 @@ part 'boat_model.g.dart';
 @JsonSerializable()
 class BoatModel implements Boat {
   final String id;
-  final BoatTypeModel boatType;
+  final BoatTypeModel type;
   final String brandAndModel;
   final int constructionYear;
   final MeasureModel length;
@@ -18,7 +18,7 @@ class BoatModel implements Boat {
 
   BoatModel({
     required this.id,
-    required this.boatType,
+    required this.type,
     required this.brandAndModel,
     required this.constructionYear,
     required this.length,

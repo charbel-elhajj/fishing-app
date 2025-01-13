@@ -37,4 +37,8 @@ class UserCubit extends Cubit<UserState> {
   void signin(UserDetails userDetails) {
     emit(UserLoggedIn(userDetails: userDetails));
   }
+
+  void refresh(UserDetails userDetails) {
+    emit(UserLoggedIn(userDetails: userDetails));
+  }
 }

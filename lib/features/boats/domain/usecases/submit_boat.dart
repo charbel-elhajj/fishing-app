@@ -14,7 +14,7 @@ class SubmitBoat extends UseCase<Null, BoatFormRequest> {
   Future<Either<Failure, Null>> call(BoatFormRequest params) async {
     if (params.hasMandatoryParameters) {
       final request = BoatRequest(
-        typeId: params.typeId!,
+        type: params.typeId!,
         brandAndModel: params.brandAndModel!,
         constructionYear: params.constructionYear!,
         length: params.length!,

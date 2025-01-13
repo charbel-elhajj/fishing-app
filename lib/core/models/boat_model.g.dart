@@ -8,7 +8,7 @@ part of 'boat_model.dart';
 
 BoatModel _$BoatModelFromJson(Map json) => BoatModel(
       id: json['id'] as String,
-      boatType: BoatTypeModel.fromJson(Map<String, dynamic>.from(json['boatType'] as Map)),
+      type: BoatTypeModel.fromJson(Map<String, dynamic>.from(json['type'] as Map)),
       brandAndModel: json['brandAndModel'] as String,
       constructionYear: (json['constructionYear'] as num).toInt(),
       length: MeasureModel.fromJson(Map<String, dynamic>.from(json['length'] as Map)),
@@ -19,7 +19,7 @@ BoatModel _$BoatModelFromJson(Map json) => BoatModel(
 
 Map<String, dynamic> _$BoatModelToJson(BoatModel instance) => <String, dynamic>{
       'id': instance.id,
-      'boatType': instance.boatType.toJson(),
+      'type': instance.type.toJson(),
       'brandAndModel': instance.brandAndModel,
       'constructionYear': instance.constructionYear,
       'length': instance.length.toJson(),

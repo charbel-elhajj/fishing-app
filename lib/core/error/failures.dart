@@ -20,7 +20,7 @@ class LocalCommmunicationFailure extends Failure {}
 
 class IncompleteSignupFormFailure extends Failure {}
 
-class AthenticationFailure extends Failure {}
+class AuthenticationFailure extends Failure {}
 
 class EndSessionFailure extends Failure {}
 
