@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
+import 'package:click_and_fish/core/entities/user_details.dart';
 import 'package:click_and_fish/core/services/authentication_service.dart';
-import 'package:click_and_fish/features/signup/domain/entities/user.dart';
 import 'package:equatable/equatable.dart';
 import 'package:click_and_fish/core/entities/user_request.dart';
 
@@ -34,7 +34,11 @@ class UserCubit extends Cubit<UserState> {
     emit(UserInitial());
   }
 
-  void signin(User user) {
-    emit(UserLoggedIn(user: user));
+  void signin(UserDetails userDetails) {
+    emit(UserLoggedIn(userDetails: userDetails));
+  }
+
+  void refresh(UserDetails userDetails) {
+    emit(UserLoggedIn(userDetails: userDetails));
   }
 }

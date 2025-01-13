@@ -20,8 +20,14 @@ class LocalCommmunicationFailure extends Failure {}
 
 class IncompleteSignupFormFailure extends Failure {}
 
-class AthenticationFailure extends Failure {}
+class AuthenticationFailure extends Failure {}
 
 class EndSessionFailure extends Failure {}
 
 class ProfileDeletionFailure extends Failure {}
+
+class SendEmailConfirmationFailure extends Failure {}
+
+class MissingParamsFailure extends Failure {}
+
+class AddressSearchFailure extends Failure {}

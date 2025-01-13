@@ -96,7 +96,7 @@ class ProfileDetails extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          'profile_details.descripton'.tr(context, translationParams: {'name': name}),
+          'profile_details.description'.tr(context, translationParams: {'name': name}),
           type: TextType.h4,
           copyWith: TextStyle(
             fontWeight: FontWeight.bold,

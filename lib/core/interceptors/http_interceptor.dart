@@ -13,5 +13,5 @@ class HttpInterceptor extends Interceptor {
     super.onError(err, handler);
   }
 
-  static const List<int> unauthorizedCodes = [401, 403];
+  static const unauthorizedCodes = [401, 403];
 }

@@ -18,3 +18,5 @@ const lightBackgroundGreyColor = Color(0xfff7f9f8);
 const transparentColor = Colors.transparent;
 const ratingColor = Color(0xFFFFC500);
 const blackTextColor = Color(0xFF344054);
+final blackTransparentColor = Colors.black.withOpacity(0.5);
+final transparentPrimaryColor = primaryColor.withAlpha(26);

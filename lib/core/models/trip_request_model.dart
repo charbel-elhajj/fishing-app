@@ -1,32 +1,30 @@
-import 'package:click_and_fish/core/entities/trip_request.dart';
-import 'package:click_and_fish/core/models/address_model.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'trip_request_model.g.dart';
 
 @JsonSerializable()
-class TripRequestModel implements TripRequest {
-  final String boatId;
-  final AddressModel address;
-  final int startTime;
-  final int endTime;
-  final List<String> fishingTypes;
+class TripRequestModel {
+  final String? boatId;
+  final String? placeId;
+  final int? startTime;
+  final int? endTime;
+  final List<String>? fishingTypes;
   final String? description;
 
-  @JsonKey(fromJson: stringToLevelList, toJson: levelToStringList)
-  final List<Levels> acceptedLevels;
-  final int nbSeats;
-  final int seatPrice;
-  final bool acceptsChildren;
-  final int maxChildren;
+  @JsonKey(fromJson: stringToLevelListNullable, toJson: levelToStringListNullable)
+  final List<Levels>? acceptedLevels;
+  final int? nbSeats;
+  final int? seatPrice;
+  final bool? acceptsChildren;
+  final int? maxChildren;
   final int? childSeatPrice;
-  final bool providesEquipment;
+  final bool? providesEquipment;
   final int? equipmentPrice;
 
   TripRequestModel({
     required this.boatId,
-    required this.address,
+    required this.placeId,
     required this.startTime,
     required this.endTime,
     required this.fishingTypes,

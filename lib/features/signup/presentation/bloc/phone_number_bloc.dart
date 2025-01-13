@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:click_and_fish/features/signup/domain/entities/phone.dart';
+import 'package:click_and_fish/features/signup/domain/usecases/send_confirmation_sms.dart';
 import 'package:equatable/equatable.dart';
 import 'package:click_and_fish/core/cubits/user_cubit.dart';
 import 'package:click_and_fish/core/utils/constants.dart';
-import 'package:click_and_fish/features/signup/domain/usecases/check_phone_exists.dart';
 import 'package:flutter/material.dart';
 
 part 'phone_number_event.dart';
@@ -12,7 +13,7 @@ part 'phone_number_state.dart';
 
 class PhoneNumberBloc extends Bloc<PhoneNumberEvent, PhoneNumberState> {
   PhoneNumberBloc({
-    required this.checkPhoneExists,
+    required this.sendConfirmationSms,
     required this.userCubit,
   }) : super(PhoneNumberFillingForm(
           dialCode: defaultDialCode,
@@ -22,7 +23,7 @@ class PhoneNumberBloc extends Bloc<PhoneNumberEvent, PhoneNumberState> {
     on<CountryCodeChanged>(_onCountryCodeChanged);
   }
 
-  final CheckPhoneExists checkPhoneExists;
+  final SendConfirmationSms sendConfirmationSms;
   final UserCubit userCubit;
 
   FutureOr<void> _onFormSubmitted(FormSubmitted event, Emitter<PhoneNumberState> emit) async {
@@ -33,26 +34,20 @@ class PhoneNumberBloc extends Bloc<PhoneNumberEvent, PhoneNumberState> {
 
       if (isValid) {
         emit(PhoneNumberLoading());
-        final phoneNumber = '+$dialCode${event.phone}';
-        final result = await checkPhoneExists(phoneNumber);
+        final phoneNumber = Phone(dialCode: dialCode, phone: event.phone);
+        final result = await sendConfirmationSms(phoneNumber);
         result.fold(
           (l) => emit(PhoneNumberFailure(
             dialCode: dialCode,
             countryCode: countryCode,
             error: 'unknown',
           )),
-          (r) => r
-              ? _saveForm(
-                  emit,
-                  phone: event.phone,
-                  dialCode: dialCode,
-                  countryCode: countryCode,
-                )
-              : emit(PhoneNumberFailure(
-                  dialCode: dialCode,
-                  countryCode: countryCode,
-                  error: 'already_exists',
-                )),
+          (r) => _saveForm(
+            emit,
+            phone: event.phone,
+            dialCode: dialCode,
+            countryCode: countryCode,
+          ),
         );
       } else {
         emit(PhoneNumberFailure(dialCode: dialCode, countryCode: countryCode, error: 'required_field'));
@@ -77,10 +72,8 @@ class PhoneNumberBloc extends Bloc<PhoneNumberEvent, PhoneNumberState> {
       final user = (userCubit.state as UserSigningUp).user;
 
       userCubit.updateUserRequest(user.copyWith(phone: phone, dialCode: dialCode));
-      emit(PhoneNumberSuccess(dialCode: dialCode, countryCode: countryCode));
-    } else {
-      emit(PhoneNumberFailure(dialCode: dialCode, countryCode: countryCode, error: 'unknown'));
     }
+
     emit(PhoneNumberSuccess(dialCode: dialCode, countryCode: countryCode));
   }
 }

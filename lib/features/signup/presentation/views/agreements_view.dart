@@ -1,6 +1,7 @@
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/utils/constants.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/custom_checkbox.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/linked_checkbox.dart';
@@ -21,8 +22,8 @@ class AgreementsView extends StatelessWidget {
       create: (context) => getIt<AgreementsBloc>(),
       child: BlocListener<AgreementsBloc, AgreementsState>(
         listener: (context, state) {
-          if (state is Transitionning) {
-            Navigator.of(context).pushNamed(PhoneNumberView.routeName);
+          if (state is Transitioning) {
+            Navigator.of(context).pushNamed(PhoneNumberView.routeName, arguments: [PhoneNumberInputSource.signup]);
           }
         },
         child: Scaffold(

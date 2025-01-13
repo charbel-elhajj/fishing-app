@@ -2,14 +2,19 @@ import 'package:enum_to_string/enum_to_string.dart';
 import 'package:click_and_fish/core/style/colors.dart';
 import 'package:click_and_fish/core/style/text_style.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class SafetyItemsListTile extends StatelessWidget {
-  const SafetyItemsListTile({required this.type, super.key});
+  const SafetyItemsListTile({
+    required this.type,
+    this.infoCallback,
+    super.key,
+    this.imageKeyOverride,
+  });
 
-  final SafetyItemType type;
+  final Enum type;
+  final void Function()? infoCallback;
+  final String? imageKeyOverride;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,7 @@ class SafetyItemsListTile extends StatelessWidget {
       child: Row(
         children: [
           Image.asset(
-            'assets/images/png/$translationKey.png',
+            'assets/images/png/${imageKeyOverride ?? translationKey}.png',
             width: 36.0,
           ),
           SizedBox(
@@ -36,6 +41,10 @@ class SafetyItemsListTile extends StatelessWidget {
                     text: 'publish_info.$translationKey.body'.tr(context),
                     style: bodyStyle,
                   ),
+                  if (infoCallback != null)
+                    WidgetSpan(
+                      child: Icon(Icons.info_outline_rounded, size: 16),
+                    ),
                 ],
               ),
             ),
@@ -47,5 +56,3 @@ class SafetyItemsListTile extends StatelessWidget {
 
   String get translationKey => EnumToString.convertToString(type);
 }
-
-enum SafetyItemType { jacket, kit, extinguisher, communication }

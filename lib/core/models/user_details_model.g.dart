@@ -10,16 +10,19 @@ UserDetailsModel _$UserDetailsModelFromJson(Map json) => UserDetailsModel(
       firstName: json['firstName'] as String,
       lastName: json['lastName'] as String,
       birthDate: (json['birthDate'] as num).toInt(),
-      phone: json['phone'] as String?,
-      dialCode: json['dialCode'] as String?,
       level: stringToLevel(json['level'] as String),
       country: json['country'] as String,
       language: json['language'] as String,
-      boats:
-          (json['boats'] as List<dynamic>).map((e) => BoatModel.fromJson(Map<String, dynamic>.from(e as Map))).toList(),
-      profilePhoto: json['profilePhoto'] as String,
       hasVerifiedIdentity: json['hasVerifiedIdentity'] as bool,
-      bankInformation: BankInformationModel.fromJson(Map<String, dynamic>.from(json['bankInformation'] as Map)),
+      boats: (json['boats'] as List<dynamic>?)
+          ?.map((e) => BoatModel.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList(),
+      bankInformation: json['bankInformation'] == null
+          ? null
+          : BankInformationModel.fromJson(Map<String, dynamic>.from(json['bankInformation'] as Map)),
+      phone: json['phone'] as String?,
+      dialCode: json['dialCode'] as String?,
+      profilePhoto: json['profilePhoto'] as String?,
     );
 
 Map<String, dynamic> _$UserDetailsModelToJson(UserDetailsModel instance) => <String, dynamic>{
@@ -31,8 +34,8 @@ Map<String, dynamic> _$UserDetailsModelToJson(UserDetailsModel instance) => <Str
       'level': levelToString(instance.level),
       'country': instance.country,
       'language': instance.language,
-      'boats': instance.boats.map((e) => e.toJson()).toList(),
+      'boats': instance.boats?.map((e) => e.toJson()).toList(),
       'profilePhoto': instance.profilePhoto,
       'hasVerifiedIdentity': instance.hasVerifiedIdentity,
-      'bankInformation': instance.bankInformation.toJson(),
+      'bankInformation': instance.bankInformation?.toJson(),
     };

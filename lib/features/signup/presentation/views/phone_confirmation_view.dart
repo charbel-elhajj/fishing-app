@@ -1,10 +1,13 @@
 import 'package:click_and_fish/core/utils/extensions.dart';
+import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/signup/presentation/bloc/phone_confirmation_bloc.dart';
+import 'package:click_and_fish/features/signup/presentation/views/mandatory_information_integration_view.dart';
 import 'package:click_and_fish/features/signup/presentation/views/name_input_view.dart';
 import 'package:click_and_fish/features/signup/presentation/widgets/phone_confirmation_cta.dart';
 import 'package:click_and_fish/features/signup/presentation/widgets/phone_confirmation_form.dart';
+import 'package:click_and_fish/features/signup/presentation/widgets/resend_sms_link.dart';
 import 'package:click_and_fish/injection_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,16 +23,27 @@ class PhoneConfirmationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as List;
-    final phone = args[0] as String;
+    final dialCode = args[0] as String;
+    final phone = args[1] as String;
+    final source = args[2] as PhoneNumberInputSource;
 
     return BlocProvider(
-      create: (context) => getIt<PhoneConfirmationBloc>()..add(PageLoaded(phone)),
+      create: (context) => getIt<PhoneConfirmationBloc>()..add(PageLoaded(dialCode, phone)),
       child: Scaffold(
         appBar: AppBar(),
         body: BlocListener<PhoneConfirmationBloc, PhoneConfirmationState>(
           listener: (context, state) {
             if (state is PhoneConfirmationSuccess) {
-              Navigator.of(context).pushNamed(NameInputView.routeName);
+              switch (source) {
+                case PhoneNumberInputSource.mandatoryInfo:
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pushReplacementNamed(MandatoryInformationIntegrationView.routeName);
+                case PhoneNumberInputSource.profile:
+                  Navigator.of(context).pop();
+                  Navigator.of(context).pop();
+                case PhoneNumberInputSource.signup:
+                  Navigator.of(context).pushNamed(NameInputView.routeName);
+              }
             }
           },
           child: BlocBuilder<PhoneConfirmationBloc, PhoneConfirmationState>(
@@ -47,7 +61,7 @@ class PhoneConfirmationView extends StatelessWidget {
                       const SizedBox(height: 16.0),
                       CustomText(
                         'phone_confirmation.body_text'.tr(context, translationParams: {
-                          'phone': state.phone,
+                          'phone': state.fullNumber,
                         }),
                         type: TextType.body,
                       ),
@@ -57,6 +71,8 @@ class PhoneConfirmationView extends StatelessWidget {
                         formKey: _formKey,
                         codeController: _confirmationCodeController,
                       ),
+                      const SizedBox(height: 16.0),
+                      ResendSmsLink(canSendSms: state.canSendSms, hasError: state.smsError),
                       Expanded(child: Container()),
                       Padding(
                         padding: const EdgeInsets.only(bottom: 16.0),

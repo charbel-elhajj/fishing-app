@@ -8,23 +8,23 @@ part 'boat_model.g.dart';
 @JsonSerializable()
 class BoatModel implements Boat {
   final String id;
-  final BoatTypeModel boatType;
+  final BoatTypeModel type;
   final String brandAndModel;
   final int constructionYear;
   final MeasureModel length;
   final String motor;
   final int nbSeats;
-  final List<String>? Photo;
+  final List<String>? photos;
 
   BoatModel({
     required this.id,
-    required this.boatType,
+    required this.type,
     required this.brandAndModel,
     required this.constructionYear,
     required this.length,
     required this.motor,
     required this.nbSeats,
-    required this.Photo,
+    required this.photos,
   });
 
   factory BoatModel.fromJson(Map<String, dynamic> json) {

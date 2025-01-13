@@ -1,9 +1,9 @@
 class TripType {
   final String id;
-  final String displayName;
+  final String translationKey;
 
   TripType({
     required this.id,
-    required this.displayName,
+    required this.translationKey,
   });
 }

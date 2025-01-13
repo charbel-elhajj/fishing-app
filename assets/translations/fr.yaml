@@ -41,7 +41,7 @@ reset_password:
   error: 
     validator: "Format erroné"
     server: "Une erreur est survenue"
-    unknown: "Une erreur est survenue"
+    unknown: "Une erreur est survenue lors de l'envoie de SMS"
   cta: "Envoyer"
 
 reset_password_sent:
@@ -68,7 +68,7 @@ reset_password_validation:
   password_placeholder: "Nouveau Mot de Passe"
   password_confirmation_placeholder: "Confirmer le Mot de Passe"
   error: 
-    validator: "Format éronné"
+    validator: "Format erroné"
     unequal_password: "Les entrées sont différentes"
     unknown: "Une erreur est survenue"
   cta: "Réinitialiser le Mot de Passe"
@@ -83,18 +83,18 @@ signup_method_selection:
   with_google: "Continuer avec Google"
   with_facebook: "Continuer avec Facebook"
   login_link: "Connexion"
-  i_have_read_and_accept: "J'ai lu et accépté "
+  i_have_read_and_accept: "J'ai lu et accepté "
   conditions_of_use: "les conditions générales d'utilisation"
   personal_data_processing: "les politiques de confidentialité"
-  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Fishmate."
+  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Click&Fish."
 
 email_signup:
   title: "Quel est votre email ?"
   email_placeholder: "Email"
-  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Fishmate."
-  disclaimer_text: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Fishmate ou en cliquant sur le lien dans la newsletter."
+  news_letter_text: "Je ne souhaite pas recevoir d'informations, de bons plans et de cadeaux de Click&Fish."
+  disclaimer_text: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Click&Fish ou en cliquant sur le lien dans la newsletter."
   error: 
-    validator: "Format éronné"
+    validator: "Format erroné"
     already_exists: "Ce compte existe déjà"
     unknown: "Une erreur est survenue"
   cta: "Suivant"
@@ -113,20 +113,13 @@ phone_input:
   search_text: "Pays"
   invalid_number: "Numéro invalide"
 
-email_confirmation:
-  title: "Veuillez saisir le code envoyé par Email."
-  code_placeholder: "Code à 6 chiffres"
-  body_text: "Nous avons envoyé un code à l’adresse: {email}"
-  error: 
-    validator: "Saisissez un code à 6 chiffres"
-    server: "Une erreur est survenue"
-    incorrect: "Le code est incorrect"
-  cta: "Suivant"
-
 phone_confirmation:
   title: "Veuillez saisir le code envoyé par SMS."
   code_placeholder: "Code à 6 chiffres"
   body_text: "Nous avons envoyé un code au numéro: {phone}"
+  already_sent: "Un SMS a été envoyé"
+  sms_error: "Un problème est survenu lors de l'envoie de SMS"
+  sms_link: "Renvoyer le code"
   error: 
     validator: "Saisissez un code à 6 chiffres"
     server: "Une erreur est survenue"
@@ -139,7 +132,7 @@ password_creation:
   password_placeholder: "Nouveau Mot de Passe"
   password_confirmation_placeholder: "Confirmer le Mot de Passe"
   error: 
-    validator: "Format éronné"
+    validator: "Format erroné"
     unequal_password: "Les entrées sont différentes"
     unknown: "Une erreur est survenue"
   cta: "Suivant"
@@ -190,11 +183,11 @@ signup_submission:
   title: "Aidez-nous à vous protéger contre les arnaques"
   body:
     text_1: "Protégez-vous des conducteurs malveillants avec ces règles :"
-    text_2: "- Ne cliquez jamais sur des liens envoyés par des conducteurs pour transférer de l'argent. Ils peuvent rediriger vers des sites frauduleux qui ressemblent à Fishmate."
+    text_2: "- Ne cliquez jamais sur des liens envoyés par des conducteurs pour transférer de l'argent. Ils peuvent rediriger vers des sites frauduleux qui ressemblent à Click&Fish."
     text_3: "- Payez votre sortie uniquement via notre application et nulle part ailleurs."
   cta: "C'est compris!"
   error_dialog:
-    message: "Une erreur est survenue au cours de l'inscription. Veuillez réessayer utltérieurement."
+    message: "Une erreur est survenue au cours de l'inscription. Veuillez réessayer ultérieurement."
     ok: "OK"
 
 bottom_nav_bar:
@@ -206,10 +199,10 @@ bottom_nav_bar:
 
 search:
   title: "Partagez une sortie de pêche"
-  location: "Choose a location"
+  location: "Saisissez une localisation"
   date: "Date"
-  people: "The number of persons"
-  children: "The number of children"
+  people: "Le nombre de personnes"
+  children: "Le nombre d'enfants"
   cta: "Rechercher"
   dialog:
     people_title: "Nombre de places que vous souhaitez reserver"
@@ -272,7 +265,7 @@ profile:
     help: "Aide"
     conditions_of_use: "Conditions générales"
     personal_data_processing: "Protection des données"
-    licences: "Licences"
+    licenses: "Licences"
     logout: "Déconnexion"
     close_account: "Fermer le compte"
 
@@ -281,7 +274,7 @@ profile_details:
   age: '{value} ans'
   level: "Niveau d'expérience : "
   profile_verification: "Vérification du profile de {name}"
-  descripton: 'Faites connaissance avec {name}'
+  description: 'Faites connaissance avec {name}'
   member_since: 'Membre depuis {date}'
   published_trips: '{value} trajets publiés'
   report_profile: 'Signaler ce profil'
@@ -299,7 +292,9 @@ chat_main:
 
 publish_info:
   title: "Ajouter une Nouvelle Sortie de Pêche"
+  submit_title: "Informations importantes"
   subtitle: "Pour assurer la sécurité de votre sortie, veuillez inclure les détails sur les équipements de sécurité à bord, tels que :"
+  submit_subtitle: "Pour assurer la sécurité des futurs participants, veuillez vous assurer que vous disposez bien des équipements de sécurité nécessaire."
   jacket:
     title: "Gilets de sauvetage : "
     body: "Nombre de gilets de sauvetage disponibles pour les participants."
@@ -312,15 +307,277 @@ publish_info:
   communication:
     title: "Système de communication : "
     body: "un moyen de communication fonctionnel (radio ou téléphone portable étanche)."
-  cta: "Publier Un Sortie"
+  basic:
+    title: "Basique : "
+    body: "Jusqu'à 2 miles d'un abri"
+  cost:
+    title: "Côtier : "
+    body: "Jusqu'à 6 miles d'un abri"
+  mid_shore:
+    title: "Semi-hauturier : "
+    body: "Entre 6 et 60 miles d'un abri"
+  cta: "Publier une Sortie"
+  submit_cta: "Publier la Sortie"
+  conditions: "Je certifie avoir les équipements de sécurité nécessaires à la sortie que je compte publier."
+  error_dialog:
+    content: "Une erreur est survenue lors de la publication de votre sortie. Veuillez réessayer ultérieurement."
+    cta: "OK"
 
 agreements:
   title: "Créez votre compte"
   news_letter_text: "Je souhaite recevoir des informations, bons plans et cadeaux de Click&Fish."
   disclaimer: "En tant qu'abonné(e), je peux me désinscrire à tout moment en contactant Click&Fish ou en cliquant sur le lien dans la newsletter."
-  i_have_read_and_accept: "J'ai lu et accépté "
+  i_have_read_and_accept: "J'ai lu et accepté "
   conditions_of_use: "les conditions générales d'utilisation"
   personal_data_processing: "les politiques de confidentialité"
   cta: "Suivant"
 
+mandatory_info:
+  title: "Des informations sont manquantes"
+  subtitle: "Avant de pouvoir publier une sortie vous devez effectuer certaines actions"
+  email_verification: "Confirmez votre email"
+  phone: "Confirmez votre numéro de téléphone"
+  boat: "Renseignez un bateau"
+  cta: "Commencer"
 
+email_confirmation:
+  title: "Veuillez cliquer sur le lien que vous avez reçu"
+  description: "Nous avons envoyé un lien à {email}"
+  resend: "Renvoyer le lien"
+  already_sent: "Un email a été envoyé"
+  resend_error: "Une erreur est survenue lors de l'envoie de l'email"
+  cta: "Suivant"
+
+boat_type_selection:
+  title: "Type d'embarcation"
+  load_error: "Une erreur est survenue lors du chargement des types d'embarcation. Veuillez réessayer ultérieurement"
+  popup_cta: "Ok"
+
+boat_brand_input:
+  title: "Marque et modèle"
+  label: "Marque et modèle"
+  cta: "Suivant"
+  error: 
+    mandatory: "Ce champ est obligatoire"
+
+boat_year_input:
+  title: "Année de construction"
+  cta: "Suivant"
+  error: 
+    invalid: "Année invalide"
+
+boat_length_input:
+  title: "Longueur du Bateau"
+  label: "Longueur du Bateau (en centimètre)"
+  cta: "Suivant"
+  error: 
+    invalid: "Longueur invalide"
+
+boat_motor_input:
+  title: "Motorisation"
+  label: "Motorisation"
+  cta: "Suivant"
+  error: 
+    mandatory: "Ce champ est obligatoire"
+
+boat_seats_input:
+  title: "Nombre de places maximum"
+  cta: "Suivant"
+
+upload_box:
+  title: "Cliquez pour télécharger"
+  subtitle: "(Taille maximale du fichier : {size} Mo)"
+
+boat_photos_input:
+  title: "Ajouter des Photos"
+  cta: "Soumettre"
+  skip: "Je le ferais plus tard"
+  load_error: "Une erreur c'est produite lors du téléchargement du fichier"
+  popup_cta: "OK"
+
+file_length:
+  B: o
+  KB: Ko
+  MB: Mo
+  GB: Go
+  TB: To
+
+upload_method:
+  camera: "Appareille photo"
+  gallerie: "Galerie"
+
+boat_photos_preview:
+  title: "Vérifiez les photos"
+  cta: "Soumettre"
+  delete:
+    title: "Êtes-vous sûr de vouloir supprimer cette image ?"
+    main_cta: "je ne veux pas"
+    secondary_cta: "Oui, je suis sûr"
+
+boat_submission:
+  error_dialog:
+    message: "Une erreur est survenue au cours de l'enregistrement du bateau. Veuillez réessayer ultérieurement."
+    ok: "OK"
+  success_dialog:
+    message: "Votre bateau a été enregistré avec succès."
+    ok: "OK"
+
+optional_info:
+  title: "Identité"
+  subtitle: "Augmentez votre crédibilité grace aux étapes suivantes"
+  profile_picture: "Prenez une photo de profile"
+  profile_verification: "Vérifiez votre identité"
+  cta: "Commencer"
+  skip: "Je le ferais plus tard"
+
+profile_picture_input:
+  cta: "Ajouter une photo"
+  hint: "Regardez bien devant vous."
+  change_cta: "Changer la photo"
+  continue: "Continuer"
+  error_dialog: 
+    message: "Une erreur s'est produite lors de l'ajout de la photo de profile."
+    cta: "OK"
+  submit: 
+    error_dialog: 
+      message: "Une erreur s'est produite lors du téléchargement de votre photo de profile."
+      cta: "OK"
+    success_dialog: 
+      message: "Votre photo de profile a été mise à jour avec succès."
+      cta: "OK"
+
+id_verification_name:
+  title: "Dites nous d'abord votre nom tels qu'il apparaît exactement sur votre document."
+  first_name_placeholder: "Prénom"
+  last_name_placeholder: "Nom"
+  error: 
+    mandatory: "Ce champ est obligatoire"
+    unknown: "Une erreur est survenue"
+  cta: "Suivant"
+
+id_proof_upload:
+  title: "Quel document souhaitez vous télécharger ?"
+  passport:
+    title: "Passeport"
+    subtitle: "Page avec photo"
+  idCard:
+    title: "Carte d'identité"
+    subtitle: "Uniquement les cartes d'identité de l'UE"
+  driversLicense:
+    title: "Permis de conduire"
+    subtitle: "Recto et verso"
+  submit: 
+    error_dialog: 
+      message: "Une erreur s'est produite lors du téléchargement de votre document."
+      cta: "OK"
+    success_dialog: 
+      message: "Votre document a été envoyé avec succès."
+      cta: "OK"
+
+boat_selection:
+  title: "Sélectionnez une embarcation"
+  add: "Ajouter une embarcation"
+
+trip_address:
+  title: "D'où partez-vous"
+  hint: "Saisissez un lieux précis"
+
+trip_date:
+  title: "Quand partez-vous?"
+
+trip_start_time:
+  title: "A quelle heure partez-vous?"
+  subtitle: "Saisissez l'heure de départ"
+  cta: "Suivant"
+
+trip_end_time:
+  title: "A quelle heure rentrez-vous?"
+  subtitle: "Saisissez l'heure de retour"
+  cta: "Suivant"
+  error_dialog: 
+    message: "L'heure de retour ne peut pas être inférieur à celle de départ."
+    cta: "OK"
+
+fishing_type:
+  title: "Quel type de pêche comptez vous faire?"
+  cta: "Suivant"
+  error_dialog: 
+    message: "Une erreur est survenue lors du chargement des types de pêche."
+    cta: "OK"
+
+trip_description:
+  title: "Ajoutez des détails"
+  hint: "Décrivez le type de pêche que vous comptez pratiquer, le déroulé de votre sortie, ect."
+  cta: "Suivant"
+  skip: "Ignorer"
+
+trip_level:
+  title: "Quels niveau d'expérience acceptez-vous?"
+  cta: "Suivant"
+  
+trip_participants_number:
+  title: "Combien de personnes voulez-vous acceptez?"
+  cta: "Suivant"
+
+trip_price:
+  title: "Fixez le Prix de la participation par place"
+  cta: "Suivant"
+
+accept_children:
+  title: "Acceptez vous les enfants?"
+  subtitle: "(moins de 14 ans)"
+  yes: "Oui"
+  no: "Non"
+
+max_children:
+  title: "Nombre maximum d'enfants à bord ?"
+  cta: "Suivant"
+
+children_seat_pricing:
+  title: "Quel tarif pour un enfant?"
+  normal: "Tarif adulte"
+  special: "Tarif réduit"
+  free: "Gratuit"
+
+children_seat_price:
+  title: "Définir le tarif"
+  cta: "Suivant"
+
+provide_equipment:
+  title: "Fournissez vous de matériel"
+  yes: "Oui"
+  no: "Non"
+
+publish_form_verification:
+  error_dialog:
+    title: "Des information sont manquantes."
+    cta: "OK"
+
+publish_feedback:
+  title: "Bravo vous venez de publier votre première sortie!"
+  hint: "Avez vous des recommandations à nous faire?"
+  send_cta: "Envoyer"
+  skip_cta: "Tout s'est bien passé!"
+
+feedback_success:
+  title: "Merci pour votre aide!\nVotre retour va être analysé par notre équipe."
+  cta: "Terminer"
+
+equipment_pricing:
+  title: "Gratuit ou payant ?"
+  free: "Gratuit"
+  paid: "Payant"
+
+boat_type: 
+  semi_rigid: "Semi rigide"
+  open_shell: "Coque open"
+  cabin_hull: "Coque cabine"
+  barque: "Barque"
+  sail_boat: "Voilier"
+
+trip_type: 
+  lure_fishing: "Pêche au leurre, traîne"
+  line_fishing: "Pêche à la ligne"
+  tuna_fishing: "Pêche au thon"
+  squid_fishing: "Pêche au calamar"
+  underwater_hunting: "Chasse sous marine"

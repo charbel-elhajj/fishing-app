@@ -18,24 +18,24 @@ class UserDetailsModel implements UserDetails {
   final Levels level;
   final String country;
   final String language;
-  final List<BoatModel> boats;
-  final String profilePhoto;
+  final List<BoatModel>? boats;
+  final String? profilePhoto;
   final bool hasVerifiedIdentity;
-  final BankInformationModel bankInformation;
+  final BankInformationModel? bankInformation;
 
   UserDetailsModel({
     required this.firstName,
     required this.lastName,
     required this.birthDate,
-    required this.phone,
-    required this.dialCode,
     required this.level,
     required this.country,
     required this.language,
-    required this.boats,
-    required this.profilePhoto,
     required this.hasVerifiedIdentity,
-    required this.bankInformation,
+    this.boats,
+    this.bankInformation,
+    this.phone,
+    this.dialCode,
+    this.profilePhoto,
   });
 
   factory UserDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -43,4 +43,15 @@ class UserDetailsModel implements UserDetails {
   }
 
   Map<String, dynamic> toJson() => _$UserDetailsModelToJson(this);
+
+  @override
+  List<Object?> get props => throw UnimplementedError();
+
+  @override
+  bool? get stringify => false;
+
+  @override
+  bool get hasPhoneNumber => phone != null && dialCode != null;
+
+  bool get hasBoats => boats?.isNotEmpty ?? false;
 }

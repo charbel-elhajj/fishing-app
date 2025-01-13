@@ -21,7 +21,7 @@ class CheckValidToken extends UseCase<Null, NoParams> {
         return Right(null);
       }
     } on Exception catch (_) {
-      return Left(AthenticationFailure());
+      return Left(AuthenticationFailure());
     }
   }
 }

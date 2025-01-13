@@ -7,7 +7,7 @@ part 'boat_type_model.g.dart';
 class BoatTypeModel extends BoatType {
   BoatTypeModel({
     required super.id,
-    required super.displayName,
+    required super.translationKey,
   });
 
   factory BoatTypeModel.fromJson(Map<String, dynamic> json) {

@@ -1,12 +1,21 @@
+import 'dart:io';
+
+import 'package:click_and_fish/core/error/exceptions.dart';
 import 'package:click_and_fish/core/services/http_client_service.dart';
 import 'package:click_and_fish/core/utils/enums.dart';
+import 'package:click_and_fish/features/profile/domain/entities/identity_proof_request.dart';
 import 'package:click_and_fish/features/profile/domain/entities/profile.dart';
 import 'package:dio/dio.dart';
+import 'package:enum_to_string/enum_to_string.dart';
 
 abstract class ProfileRemoteDataSource {
   Future<Profile> fetchProfile();
 
   Future<void> deleteProfile();
+
+  Future<void> submitProfilePicture(File file);
+
+  Future<void> submitIdentityProof(IdentityProofRequest proof);
 }
 
 class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
@@ -44,5 +53,37 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
   @override
   Future<void> deleteProfile() {
     return client.delete(RequestOptions(path: '/users/'));
+  }
+
+  @override
+  Future<void> submitProfilePicture(File file) async {
+    final filePath = file.path;
+    try {
+      final multipartFile = await MultipartFile.fromFile(filePath, filename: filePath.split('/').last);
+      final formData = FormData.fromMap({'file': multipartFile});
+
+      await client.post(RequestOptions(path: '/users/profilePhoto', data: formData));
+    } on Exception catch (_) {
+      throw ServerException();
+    }
+  }
+
+  @override
+  Future<void> submitIdentityProof(IdentityProofRequest proof) async {
+    final filePath = proof.file?.path;
+
+    try {
+      final multipartFile =
+          filePath != null ? await MultipartFile.fromFile(filePath, filename: filePath.split('/').last) : null;
+      final formData = {
+        'fullName': proof.fullName,
+        'idProofType': EnumToString.convertToString(proof.idProofType),
+        'file': multipartFile,
+      };
+
+      await client.post(RequestOptions(path: '/users/identity', data: formData));
+    } on Exception catch (_) {
+      throw ServerException();
+    }
   }
 }

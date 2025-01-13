@@ -3,13 +3,15 @@ import 'package:click_and_fish/core/style/text_style.dart';
 import 'package:flutter/material.dart';
 
 class CustomSearchBar extends StatelessWidget {
-  const CustomSearchBar({super.key, this.onSubmitted});
+  const CustomSearchBar({super.key, this.onSubmitted, this.hintText});
 
   final void Function(String value)? onSubmitted;
+  final String? hintText;
 
   @override
   Widget build(BuildContext context) {
     return SearchBar(
+      hintText: hintText,
       onSubmitted: onSubmitted,
       backgroundColor: WidgetStatePropertyAll(lightBackgroundGreyColor),
       surfaceTintColor: WidgetStatePropertyAll(transparentColor),
