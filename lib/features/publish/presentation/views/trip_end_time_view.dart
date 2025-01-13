@@ -2,7 +2,6 @@ import 'package:click_and_fish/core/entities/trip_request.dart';
 import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/widgets/custom_text.dart';
 import 'package:click_and_fish/core/widgets/custom_time_picker.dart';
-import 'package:click_and_fish/core/widgets/generic_error_dialog.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/trip_end_time_bloc.dart';
 import 'package:click_and_fish/features/publish/presentation/views/fishing_type_selection_view.dart';
@@ -20,11 +19,9 @@ class TripEndTimeView extends StatelessWidget {
     final args = ModalRoute.of(context)!.settings.arguments as List?;
     final request = args?[0] as TripRequest;
     final selectedDate = args?[1] as DateTime;
-    final hour = args?[2] as int;
-    final minute = args?[3] as int;
 
     return BlocProvider(
-      create: (context) => getIt<TripEndTimeBloc>()..add(PageLoaded(request, selectedDate, hour, minute)),
+      create: (context) => getIt<TripEndTimeBloc>()..add(PageLoaded(request, selectedDate)),
       child: Scaffold(
         appBar: AppBar(),
         body: BlocListener<TripEndTimeBloc, TripEndTimeState>(
@@ -33,15 +30,6 @@ class TripEndTimeView extends StatelessWidget {
               Navigator.pushNamed(context, FishingTypeSelectionView.routeName, arguments: [
                 state.request,
               ]);
-            } else if (state is TimeSelectionError) {
-              showDialog(
-                context: context,
-                builder: (_) => GenericErrorDialog(
-                  bodyText: 'trip_end_time.error_dialog.message'.tr(context),
-                  ctaText: 'trip_end_time.error_dialog.cta'.tr(context),
-                  dismissCallback: Navigator.of(context).pop,
-                ),
-              );
             }
           },
           child: Padding(

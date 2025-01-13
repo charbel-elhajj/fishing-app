@@ -28,8 +28,6 @@ class TripPriceInputView extends StatelessWidget {
         },
         title: 'trip_price.title'.tr(context),
         ctaText: 'trip_price.cta'.tr(context),
-        min: 20,
-        max: 50,
         unit: currency,
       ),
     );

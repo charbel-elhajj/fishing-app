@@ -24,6 +24,8 @@ class MaxChildrenInputView extends StatelessWidget {
           Navigator.of(context).pushNamed(ChildrenSeatPricingView.routeName, arguments: [updatedRequest]);
         },
         title: 'max_children.title'.tr(context),
+        subtitle: 'max_children.description'.tr(context),
+        maxText: 'max_children.max_description'.tr(context),
         ctaText: 'max_children.cta'.tr(context),
         min: min,
         max: max,

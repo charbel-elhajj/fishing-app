@@ -17,8 +17,8 @@ class TripEndTimeBloc extends Bloc<TripEndTimeEvent, TripEndTimeState> {
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<TripEndTimeState> emit) {
     emit(
       TripEndTimeInitial(
-        hour: event.startHour,
-        minute: event.startMinute,
+        hour: 12,
+        minute: 0,
         request: event.request,
         selectedDate: event.selectedDate,
       ),
@@ -31,19 +31,10 @@ class TripEndTimeBloc extends Bloc<TripEndTimeEvent, TripEndTimeState> {
       final endTime = currentState.selectedDate
           .copyWith(hour: currentState.hour, minute: currentState.minute)
           .millisecondsSinceEpoch;
-      if (endTime <= currentState.request.startTime!) {
-        emit(TimeSelectionError());
-        emit(currentState);
-      } else {
-        final request = currentState.request.copyWith(endTime: endTime);
+      final request = currentState.request.copyWith(endTime: endTime);
 
-        emit(
-          TimeSelectionSuccess(
-            request: request,
-          ),
-        );
-        emit(currentState);
-      }
+      emit(TimeSelectionSuccess(request: request));
+      emit(currentState);
     }
   }
 

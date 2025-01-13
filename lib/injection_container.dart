@@ -1,3 +1,4 @@
+import 'package:click_and_fish/core/cubits/bottom_navigation_bar_cubit.dart';
 import 'package:click_and_fish/core/cubits/deep_link_cubit.dart';
 import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/cubits/settings_cubit.dart';
@@ -119,6 +120,7 @@ Future<void> init() async {
   GetIt.I.registerLazySingleton(() => UserCubit(authenticationService: GetIt.I()));
   GetIt.I.registerLazySingleton(SettingsCubit.new);
   GetIt.I.registerLazySingleton(DeepLinkCubit.new);
+  GetIt.I.registerLazySingleton(BottomNavigationBarCubit.new);
   GetIt.I.registerLazySingleton(
     () => RedirectionCubit(
       authenticationService: GetIt.I(),
@@ -175,6 +177,7 @@ Future<void> init() async {
       userCubit: GetIt.I(),
       redirectionCubit: GetIt.I(),
       checkOptionalInformation: GetIt.I(),
+      bottomNavigationBarCubit: GetIt.I(),
     ),
   );
   GetIt.I.registerFactory(

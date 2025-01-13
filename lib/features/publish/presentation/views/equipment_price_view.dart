@@ -28,7 +28,6 @@ class EquipmentPriceView extends StatelessWidget {
         },
         title: 'children_seat_price.title'.tr(context),
         ctaText: 'children_seat_price.cta'.tr(context),
-        min: 10,
         unit: currency,
       ),
     );

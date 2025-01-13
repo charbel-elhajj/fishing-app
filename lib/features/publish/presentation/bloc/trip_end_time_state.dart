@@ -44,5 +44,3 @@ class TimeSelectionSuccess extends TripEndTimeState {
 
   TimeSelectionSuccess({required this.request});
 }
-
-class TimeSelectionError extends TripEndTimeState {}

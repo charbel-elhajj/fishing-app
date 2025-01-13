@@ -11,7 +11,7 @@ part 'publish_information_state.dart';
 class PublishInformationBloc extends Bloc<PublishInformationEvent, PublishInformationState> {
   PublishInformationBloc({
     required this.submitTripForm,
-  }) : super(PublishInformationInitial()) {
+  }) : super(Loading()) {
     on<TripReceived>(_onTripReceived);
     on<TripSubmitted>(_onTripSubmitted);
     on<ConditionsChecked>(_onConditionsChecked);
@@ -35,11 +35,9 @@ class PublishInformationBloc extends Bloc<PublishInformationEvent, PublishInform
         result.fold(
           (l) {
             emit(PublishFailure());
-            emit(PublishInformationInitial());
           },
           (r) {
             emit(PublishSuccess(tripId: r));
-            emit(PublishInformationInitial());
           },
         );
       } else {

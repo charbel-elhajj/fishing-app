@@ -8,7 +8,7 @@ import 'package:click_and_fish/core/services/http_client_service.dart';
 abstract class SignupRemoteDataSource {
   Future<void> sendPhoneConfirmation(String dialCode, String phone, String code);
 
-  Future<void> requestSignup(UserRequestModel request);
+  Future<UserDetailsModel> requestSignup(UserRequestModel request);
 
   Future<UserModel> retrieveUser();
 
@@ -40,13 +40,16 @@ class SignupRemoteDataSourceImpl implements SignupRemoteDataSource {
   }
 
   @override
-  Future<void> requestSignup(UserRequestModel request) async {
+  Future<UserDetailsModel> requestSignup(UserRequestModel request) async {
     final data = request.toJson();
+    final response = await client.post(RequestOptions(path: '/users/', data: data));
 
-    await client.post(RequestOptions(
-      path: '/users/',
-      data: data,
-    ));
+    if (response.data != null) {
+      final json = response.data as Map<String, dynamic>;
+      return UserDetailsModel.fromJson(json);
+    } else {
+      throw ServerException();
+    }
   }
 
   @override

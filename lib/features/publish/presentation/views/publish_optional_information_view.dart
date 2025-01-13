@@ -66,7 +66,6 @@ class PublishOptionalInformationView extends StatelessWidget {
                           child: OutlinedButton(
                             onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(
                               OptionalInformationIntegrationView.routeName,
-                              onPop: (_) => BlocProvider.of<PublishOptionalInformationBloc>(context).add(PageLoaded()),
                             ),
                             child: Text('optional_info.cta'.tr(context)),
                           ),

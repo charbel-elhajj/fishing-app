@@ -16,7 +16,14 @@ class TripLevelSelectionBloc extends Bloc<TripLevelSelectionEvent, TripLevelSele
   }
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<TripLevelSelectionState> emit) {
-    emit(TripLevelSelectionInitial(selectedLevels: [], request: event.request));
+    emit(TripLevelSelectionInitial(
+      selectedLevels: [
+        Levels.beginner,
+        Levels.intermediate,
+        Levels.advanced,
+      ],
+      request: event.request,
+    ));
   }
 
   FutureOr<void> _onSubmitChoice(SubmitChoice event, Emitter<TripLevelSelectionState> emit) {

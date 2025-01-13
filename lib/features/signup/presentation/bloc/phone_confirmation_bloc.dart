@@ -47,11 +47,16 @@ class PhoneConfirmationBloc extends Bloc<PhoneConfirmationEvent, PhoneConfirmati
             dialCode: dialCode,
             phone: phone,
             error: 'incorrect',
+            canSendSms: currentState.canSendSms,
           )),
           (r) => emit(PhoneConfirmationSuccess(dialCode: dialCode, phone: phone)),
         );
       } else {
-        emit(PhoneConfirmationFailure(dialCode: dialCode, phone: phone));
+        emit(PhoneConfirmationFailure(
+          dialCode: dialCode,
+          phone: phone,
+          canSendSms: currentState.canSendSms,
+        ));
       }
     }
   }

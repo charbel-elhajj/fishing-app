@@ -34,16 +34,21 @@ class BoatSelectionList extends StatelessWidget {
             );
           }
 
+          final imageName = ['barque', 'sail_boat', 'semi_rigid'].contains(boats[i].type.translationKey)
+              ? boats[i].type.translationKey
+              : 'default';
+
           return ListTile(
             trailing: Icon(
               Icons.keyboard_arrow_right,
               color: primaryColor,
               size: 32,
             ),
-            leading: Icon(
-              Icons.water,
+            leading: Image.asset(
+              'assets/images/png/$imageName.png',
+              width: 40,
+              fit: BoxFit.fitWidth,
               color: lightGreyColor,
-              size: 32,
             ),
             title: CustomText(boats[i].brandAndModel),
             onTap: () => selectionCallback(i),

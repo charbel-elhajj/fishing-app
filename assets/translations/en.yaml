@@ -517,6 +517,7 @@ trip_level:
 
 trip_participants_number:
   title: "How many people are you willing to receive?"
+  max_description: "You reached the maximum capacity."
   cta: "Next"
 
 trip_price:
@@ -531,12 +532,14 @@ accept_children:
 
 max_children:
   title: "Max number of children on board?"
+  description: "(The maximum is two children for one adult)"
+  max_description: "You reached the maximum capacity\nOr\nYou reach the maximum number of children per adult."
   cta: "Next"
 
 children_seat_pricing:
   title: "How will you price children seats?"
-  normal: "Normal pricing"
-  special: "Special Pricing"
+  normal: "Normal pricing ({amount})"
+  special: "Special Pricing (to define)"
   free: "Free"
 
 children_seat_price:
@@ -557,7 +560,7 @@ publish_feedback:
   title: "Congratulations on your first trip!"
   hint: "Do you have any suggestions for us?"
   send_cta: "Send"
-  skip_cta: "All went well!"
+  skip_cta: "Ignore"
 
 feedback_success:
   title: "Thank you for your help!\nYour feedback will be processed by our team."

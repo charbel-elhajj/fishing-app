@@ -29,8 +29,11 @@ class ChildrenSeatPricingView extends StatelessWidget {
               type: TextType.h1,
             ),
             const SizedBox(height: 32.0),
+            // TODO: dynamically set the currency
             SelectionListTile(
-              title: 'children_seat_pricing.normal'.tr(context),
+              title: 'children_seat_pricing.normal'.tr(context, translationParams: {
+                'amount': '${request.seatPrice} €',
+              }),
               onTap: () {
                 final updatedRequest = request.copyWith(childSeatPrice: request.seatPrice);
                 Navigator.of(context).pushNamed(ProvideEquipmentView.routeName, arguments: [updatedRequest]);

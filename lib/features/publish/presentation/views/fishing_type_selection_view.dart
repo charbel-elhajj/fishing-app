@@ -27,9 +27,6 @@ class FishingTypeSelectionView extends StatelessWidget {
         builder: (context, state) {
           return Scaffold(
             appBar: AppBar(),
-            floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-            floatingActionButtonAnimator: FloatingActionButtonAnimator.noAnimation,
-            floatingActionButton: state is FishingTypeSelectionInitial ? _buildCta(context) : null,
             body: BlocListener<FishingTypeSelectionBloc, FishingTypeSelectionState>(
               listener: (context, state) {
                 if (state is LoadError) {
@@ -79,6 +76,8 @@ class FishingTypeSelectionView extends StatelessWidget {
                 displayElement: (type) => 'trip_type.${type.translationKey}'.tr(context),
               ),
             ),
+            _buildCta(context),
+            const SizedBox(height: 16.0),
           ],
         ),
       );
@@ -87,15 +86,12 @@ class FishingTypeSelectionView extends StatelessWidget {
     }
   }
 
-  Padding _buildCta(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: SizedBox(
-        width: double.infinity,
-        child: OutlinedButton(
-          onPressed: () => BlocProvider.of<FishingTypeSelectionBloc>(context).add(SubmitChoice()),
-          child: Text('fishing_type.cta'.tr(context)),
-        ),
+  Widget _buildCta(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton(
+        onPressed: () => BlocProvider.of<FishingTypeSelectionBloc>(context).add(SubmitChoice()),
+        child: Text('fishing_type.cta'.tr(context)),
       ),
     );
   }

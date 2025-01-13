@@ -72,7 +72,6 @@ class PublishMandatoryInformationView extends StatelessWidget {
                           child: OutlinedButton(
                             onPressed: () => BlocProvider.of<RedirectionCubit>(context).navigateTo(
                               MandatoryInformationIntegrationView.routeName,
-                              onPop: (_) => BlocProvider.of<PublishMandatoryInformationBloc>(context).add(PageLoaded()),
                             ),
                             child: Text('mandatory_info.cta'.tr(context)),
                           ),
