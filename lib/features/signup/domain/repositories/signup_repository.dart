@@ -9,7 +9,7 @@ abstract class SignupRepository {
 
   Future<Either<Failure, Null>> sendEmailConfirmation();
 
-  Future<Either<Failure, Null>> requestSignup(UserRequest request);
+  Future<Either<Failure, UserDetails>> requestSignup(UserRequest request);
 
   Future<Either<Failure, User>> retrieveUser();
 

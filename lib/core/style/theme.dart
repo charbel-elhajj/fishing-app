@@ -70,7 +70,16 @@ final theme = ThemeData(
     ),
     textButtonTheme: TextButtonThemeData(
       style: ButtonStyle(
-        shape: WidgetStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+        shape: WidgetStateProperty.all(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(
+              style: BorderStyle.solid,
+              color: primaryColor,
+            ),
+          ),
+        ),
+        padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 16)),
         textStyle: WidgetStateProperty.all(bodyStyle),
         backgroundColor: WidgetStateProperty.all(inversePrimaryColor),
       ),

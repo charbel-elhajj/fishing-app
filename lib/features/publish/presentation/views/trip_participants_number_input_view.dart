@@ -27,6 +27,7 @@ class TripParticipantsNumberInputView extends StatelessWidget {
           Navigator.of(context).pushNamed(TripPriceInputView.routeName, arguments: [updatedRequest]);
         },
         title: 'trip_participants_number.title'.tr(context),
+        maxText: 'trip_participants_number.max_description'.tr(context),
         ctaText: 'trip_participants_number.cta'.tr(context),
         min: 1,
         max: maxSeats,

@@ -1,6 +1,7 @@
+import 'package:click_and_fish/core/cubits/redirection_cubit.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/publish/presentation/bloc/publish_integration_bloc.dart';
-import 'package:click_and_fish/features/publish/presentation/views/publish_information_view.dart';
+import 'package:click_and_fish/features/publish/presentation/views/boat_selection_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_mandatory_information_view.dart';
 import 'package:click_and_fish/features/publish/presentation/views/publish_optional_information_view.dart';
 import 'package:click_and_fish/injection_manager.dart';
@@ -25,7 +26,7 @@ class PublishIntegrationView extends StatelessWidget {
               Navigator.pushReplacementNamed(context, PublishOptionalInformationView.routeName);
             } else if (state is TransitioningToBankInformationForm) {
             } else if (state is TransitioningToPublishInformation) {
-              Navigator.pushReplacementNamed(context, PublishInformationView.routeName);
+              BlocProvider.of<RedirectionCubit>(context).navigateTo(BoatSelectionView.routeName);
             }
           },
           child: Center(child: Loader()),

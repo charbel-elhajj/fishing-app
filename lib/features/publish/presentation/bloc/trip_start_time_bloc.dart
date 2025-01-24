@@ -15,12 +15,10 @@ class TripStartTimeBloc extends Bloc<TripStartTimeEvent, TripStartTimeState> {
   }
 
   FutureOr<void> _onPageLoaded(PageLoaded event, Emitter<TripStartTimeState> emit) {
-    final now = DateTime.now();
-
     emit(
       TripStartTimeInitial(
-        hour: now.hour,
-        minute: now.minute,
+        hour: 6,
+        minute: 0,
         request: event.request,
         selectedDate: event.selectedDate,
       ),

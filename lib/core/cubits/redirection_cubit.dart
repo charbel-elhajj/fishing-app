@@ -20,8 +20,8 @@ class RedirectionCubit extends Cubit<RedirectionState> {
     emit(RedirectionInitial());
   }
 
-  void navigateTo(String route, {dynamic arguments, void Function(Object? result)? onPop}) {
-    emit(NavigatingToView(route: route, arguments: arguments, onPop: onPop));
+  void navigateTo(String route, {dynamic arguments}) {
+    emit(NavigatingToView(route: route, arguments: arguments));
     emit(RedirectionInitial());
   }
 }

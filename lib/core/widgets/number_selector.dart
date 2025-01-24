@@ -6,6 +6,8 @@ class NumberSelector extends StatefulWidget {
     required this.callback,
     required this.title,
     required this.ctaText,
+    this.subtitle,
+    this.maxText,
     this.max,
     this.min = 0,
     this.unit,
@@ -17,8 +19,10 @@ class NumberSelector extends StatefulWidget {
 
   final void Function(int value) callback;
   final String title;
+  final String? subtitle;
   final String ctaText;
   final int? max;
+  final String? maxText;
   final int min;
   final String? unit;
 }
@@ -40,38 +44,61 @@ class _NumberSelectorState extends State<NumberSelector> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomText(
-            widget.title,
-            type: TextType.h1,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconButton(
-                onPressed: () {
-                  setState(() {
-                    if (_canRemove) {
-                      _currentValue--;
-                    }
-                  });
-                },
-                icon: Icon(Icons.remove_circle_outline, size: 32),
-              ),
               CustomText(
-                '$_currentValue${widget.unit ?? ''}',
-                copyWith: TextStyle(fontSize: 32),
+                widget.title,
                 type: TextType.h1,
               ),
-              IconButton(
-                onPressed: () {
-                  setState(() {
-                    if (_canAdd) {
-                      _currentValue++;
-                    }
-                  });
-                },
-                icon: Icon(Icons.add_circle_outline, size: 32),
+              if (widget.subtitle != null)
+                CustomText(
+                  widget.subtitle!,
+                  type: TextType.body,
+                ),
+            ],
+          ),
+          Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _canRemove
+                      ? IconButton(
+                          onPressed: () {
+                            setState(() {
+                              if (_canRemove) {
+                                _currentValue--;
+                              }
+                            });
+                          },
+                          icon: Icon(Icons.remove_circle_outline, size: 32),
+                        )
+                      : const SizedBox(width: 32),
+                  CustomText(
+                    '$_currentValue${widget.unit ?? ''}',
+                    copyWith: TextStyle(fontSize: 32),
+                    type: TextType.h1,
+                  ),
+                  _canAdd
+                      ? IconButton(
+                          onPressed: () {
+                            setState(() {
+                              if (_canAdd) {
+                                _currentValue++;
+                              }
+                            });
+                          },
+                          icon: Icon(Icons.add_circle_outline, size: 32),
+                        )
+                      : const SizedBox(width: 32),
+                ],
               ),
+              if (!_canAdd && widget.maxText != null)
+                CustomText(
+                  widget.maxText!,
+                  type: TextType.body,
+                ),
             ],
           ),
           Padding(

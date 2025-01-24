@@ -19,7 +19,6 @@ class ChildrenSeatPriceView extends StatelessWidget {
     final country = BlocProvider.of<SettingsCubit>(context).state.country;
     final currency = currencies[country];
     final max = request.seatPrice!;
-    final min = max < 15 ? max : 15;
 
     return Scaffold(
       appBar: AppBar(),
@@ -30,7 +29,6 @@ class ChildrenSeatPriceView extends StatelessWidget {
         },
         title: 'children_seat_price.title'.tr(context),
         ctaText: 'children_seat_price.cta'.tr(context),
-        min: min,
         max: max,
         unit: currency,
       ),

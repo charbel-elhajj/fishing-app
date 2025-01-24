@@ -7,8 +7,6 @@ class PublishInformationState extends Equatable {
   List<Object> get props => [];
 }
 
-class PublishInformationInitial extends PublishInformationState {}
-
 class Loading extends PublishInformationState {}
 
 class PublishSuccess extends PublishInformationState {

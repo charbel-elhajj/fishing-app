@@ -27,7 +27,10 @@ class SignupSubmissionBloc extends Bloc<SignupSubmissionEvent, SignupSubmissionS
 
       result.fold(
         (l) => emit(SignupSubmissionFailure()),
-        (r) => emit(SignupSubmissionSuccess()),
+        (r) async {
+          userCubit.signin(r);
+          emit(SignupSubmissionSuccess());
+        },
       );
     } else {
       emit(SignupSubmissionFailure());

@@ -27,12 +27,7 @@ class TripStartTimeView extends StatelessWidget {
         body: BlocListener<TripStartTimeBloc, TripStartTimeState>(
           listener: (context, state) {
             if (state is TimeSelectionSuccess) {
-              Navigator.pushNamed(context, TripEndTimeView.routeName, arguments: [
-                state.request,
-                state.selectedDate,
-                state.hour,
-                state.minute,
-              ]);
+              Navigator.pushNamed(context, TripEndTimeView.routeName, arguments: [state.request, state.selectedDate]);
             }
           },
           child: Padding(

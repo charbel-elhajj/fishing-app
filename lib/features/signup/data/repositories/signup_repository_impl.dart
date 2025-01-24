@@ -28,11 +28,11 @@ class SignupRepositoryImpl implements SignupRepository {
   }
 
   @override
-  Future<Either<Failure, Null>> requestSignup(UserRequestModel request) async {
+  Future<Either<Failure, UserDetailsModel>> requestSignup(UserRequestModel request) async {
     try {
-      await remoteDataSource.requestSignup(request);
+      final result = await remoteDataSource.requestSignup(request);
 
-      return Right(null);
+      return Right(result);
     } on Exception catch (_) {
       return Left(ServerFailure());
     }

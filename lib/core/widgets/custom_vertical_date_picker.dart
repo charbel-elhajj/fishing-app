@@ -9,6 +9,8 @@ class CustomVerticalDatePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = DateRangePickerController();
+
     return SfDateRangePicker(
       backgroundColor: transparentColor,
       headerStyle: DateRangePickerHeaderStyle(backgroundColor: whiteColor),
@@ -16,7 +18,13 @@ class CustomVerticalDatePicker extends StatelessWidget {
       navigationDirection: DateRangePickerNavigationDirection.vertical,
       navigationMode: DateRangePickerNavigationMode.scroll,
       minDate: DateTime.now(),
-      onSelectionChanged: (args) => onSelectionChanged(args.value),
+      controller: controller,
+      onSelectionChanged: (args) {
+        if (args.value != null) {
+          onSelectionChanged(args.value);
+          controller.selectedDate = null;
+        }
+      },
     );
   }
 }

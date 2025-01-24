@@ -10,10 +10,8 @@ class TripEndTimeEvent extends Equatable {
 class PageLoaded extends TripEndTimeEvent {
   final TripRequest request;
   final DateTime selectedDate;
-  final int startHour;
-  final int startMinute;
 
-  PageLoaded(this.request, this.selectedDate, this.startHour, this.startMinute);
+  PageLoaded(this.request, this.selectedDate);
 }
 
 class TimeSelected extends TripEndTimeEvent {}

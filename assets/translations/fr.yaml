@@ -147,7 +147,7 @@ name_input:
   cta: "Suivant"
 
 birth_date:
-  title: "What is your birth date ?"
+  title: "Quelle est votre date de naissance ?"
   error: 
     mandatory: "Ce champ est obligatoire"
     unknown: "Une erreur est survenue"
@@ -517,6 +517,7 @@ trip_level:
   
 trip_participants_number:
   title: "Combien de personnes voulez-vous acceptez?"
+  max_description: "Vous avez atteint la capacité maximum de votre bateau."
   cta: "Suivant"
 
 trip_price:
@@ -531,12 +532,14 @@ accept_children:
 
 max_children:
   title: "Nombre maximum d'enfants à bord ?"
+  description: "(Limite de deux enfants par adulte)"
+  max_description: "Vous avez atteint la capacité maximum de votre bateau\nOu\nVous avez atteint la limite d'enfants par adulte."
   cta: "Suivant"
 
 children_seat_pricing:
   title: "Quel tarif pour un enfant?"
-  normal: "Tarif adulte"
-  special: "Tarif réduit"
+  normal: "Tarif adulte ({amount})"
+  special: "Tarif réduit (à définir)"
   free: "Gratuit"
 
 children_seat_price:
@@ -557,7 +560,7 @@ publish_feedback:
   title: "Bravo vous venez de publier votre première sortie!"
   hint: "Avez vous des recommandations à nous faire?"
   send_cta: "Envoyer"
-  skip_cta: "Tout s'est bien passé!"
+  skip_cta: "Ignorer"
 
 feedback_success:
   title: "Merci pour votre aide!\nVotre retour va être analysé par notre équipe."
