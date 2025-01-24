@@ -42,7 +42,6 @@ class PublishRemoteDataSourceImpl implements PublishRemoteDataSource {
       path: '/trips/',
       data: data,
     ));
-
     // TODO: use full trip object when complete
 
     if (response.data != null) {
