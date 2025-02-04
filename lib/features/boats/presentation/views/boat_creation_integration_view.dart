@@ -1,7 +1,6 @@
 import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/widgets/generic_error_dialog.dart';
-import 'package:click_and_fish/core/widgets/generic_success_dialog.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/boats/domain/entities/boat_form_request.dart';
 import 'package:click_and_fish/features/boats/presentation/bloc/boat_creation_integration_bloc.dart';
@@ -27,7 +26,7 @@ class BoatCreationIntegrationView extends StatelessWidget {
       child: BlocListener<BoatCreationIntegrationBloc, BoatCreationIntegrationState>(
         listener: (context, state) {
           if (state is Succeeded) {
-            _showSuccessDialog(context, source);
+            _redirectAfterSuccess(context, source);
           } else if (state is ShowingError) {
             _showErrorDialog(context);
           }
@@ -41,6 +40,17 @@ class BoatCreationIntegrationView extends StatelessWidget {
     );
   }
 
+  void _redirectAfterSuccess(BuildContext context, BoatCreationSource source) {
+    Navigator.of(context).popUntil(ModalRoute.withName(BoatTypeSelectionView.routeName));
+    switch (source) {
+      case BoatCreationSource.mandatoryInfo:
+        Navigator.of(context).pushReplacementNamed(MandatoryInformationIntegrationView.routeName);
+      case BoatCreationSource.profile:
+      case BoatCreationSource.publish:
+        Navigator.of(context).pop();
+    }
+  }
+
   void _showErrorDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -50,27 +60,6 @@ class BoatCreationIntegrationView extends StatelessWidget {
         dismissCallback: () {
           Navigator.pop(context);
           Navigator.pop(context);
-        },
-      ),
-      barrierDismissible: false,
-    );
-  }
-
-  void _showSuccessDialog(BuildContext context, BoatCreationSource source) {
-    showDialog(
-      context: context,
-      builder: (_) => GenericSuccessDialog(
-        bodyText: 'boat_submission.success_dialog.message'.tr(context),
-        ctaText: 'boat_submission.success_dialog.ok'.tr(context),
-        dismissCallback: () {
-          Navigator.of(context).popUntil(ModalRoute.withName(BoatTypeSelectionView.routeName));
-          switch (source) {
-            case BoatCreationSource.mandatoryInfo:
-              Navigator.of(context).pushReplacementNamed(MandatoryInformationIntegrationView.routeName);
-            case BoatCreationSource.profile:
-            case BoatCreationSource.publish:
-              Navigator.of(context).pop();
-          }
         },
       ),
       barrierDismissible: false,

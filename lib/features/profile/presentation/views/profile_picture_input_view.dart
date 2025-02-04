@@ -3,7 +3,6 @@ import 'package:click_and_fish/core/utils/extensions.dart';
 import 'package:click_and_fish/core/utils/navigation_enums.dart';
 import 'package:click_and_fish/core/utils/show_selection_modal.dart';
 import 'package:click_and_fish/core/widgets/generic_error_dialog.dart';
-import 'package:click_and_fish/core/widgets/generic_success_dialog.dart';
 import 'package:click_and_fish/core/widgets/loader.dart';
 import 'package:click_and_fish/features/profile/presentation/bloc/profile_picture_input_bloc.dart';
 import 'package:click_and_fish/features/profile/presentation/views/optional_information_integration_view.dart';
@@ -31,7 +30,7 @@ class ProfilePictureInputView extends StatelessWidget {
           } else if (state is SubmitError) {
             _showSubmitErrorDialog(context);
           } else if (state is SubmitSuccess) {
-            _showSuccessDialog(context, source);
+            _redirectAfterSuccess(source, context);
           }
         },
         child: BlocBuilder<ProfilePictureInputBloc, ProfilePictureInputState>(
@@ -98,6 +97,15 @@ class ProfilePictureInputView extends StatelessWidget {
     );
   }
 
+  void _redirectAfterSuccess(ProfilePictureUpdateSource source, BuildContext context) {
+    switch (source) {
+      case ProfilePictureUpdateSource.optionInfo:
+        Navigator.of(context).pushReplacementNamed(OptionalInformationIntegrationView.routeName);
+      case ProfilePictureUpdateSource.profile:
+        Navigator.pop(context);
+    }
+  }
+
   void _showSelectionModal(BuildContext context) {
     showSelectionModal(
       context,
@@ -127,26 +135,6 @@ class ProfilePictureInputView extends StatelessWidget {
         ctaText: 'profile_picture_input.submit.error_dialog.cta'.tr(context),
         dismissCallback: () {
           Navigator.pop(context);
-        },
-      ),
-    );
-  }
-
-  void _showSuccessDialog(BuildContext context, ProfilePictureUpdateSource source) {
-    showDialog(
-      barrierDismissible: false,
-      context: context,
-      builder: (_) => GenericSuccessDialog(
-        bodyText: 'profile_picture_input.submit.success_dialog.message'.tr(context),
-        ctaText: 'profile_picture_input.submit.success_dialog.cta'.tr(context),
-        dismissCallback: () {
-          Navigator.pop(context);
-          switch (source) {
-            case ProfilePictureUpdateSource.optionInfo:
-              Navigator.of(context).pushReplacementNamed(OptionalInformationIntegrationView.routeName);
-            case ProfilePictureUpdateSource.profile:
-              Navigator.pop(context);
-          }
         },
       ),
     );
