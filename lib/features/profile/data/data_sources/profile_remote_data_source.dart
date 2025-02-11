@@ -75,11 +75,11 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     try {
       final multipartFile =
           filePath != null ? await MultipartFile.fromFile(filePath, filename: filePath.split('/').last) : null;
-      final formData = {
+      final formData = FormData.fromMap({
         'fullName': proof.fullName,
         'idProofType': EnumToString.convertToString(proof.idProofType),
         'file': multipartFile,
-      };
+      });
 
       await client.post(RequestOptions(path: '/users/identity', data: formData));
     } on Exception catch (_) {

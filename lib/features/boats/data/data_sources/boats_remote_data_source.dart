@@ -32,11 +32,12 @@ class BoatsRemoteDataSourceImpl implements BoatsRemoteDataSource {
   @override
   Future<void> submitBoat(BoatRequestModel request) async {
     final data = request.toJson();
-    data.update('photos', (e) => request.photos?.map(convertToMultipartFile).toList() ?? []);
+    final photos = await Future.wait(request.photos?.map((f) async => convertToMultipartFile(f)).toList() ?? []);
+    data.update('photos', (_) => photos);
 
     await client.post(RequestOptions(
       path: '/boats/',
-      data: data,
+      data: FormData.fromMap(data),
     ));
   }
 }
